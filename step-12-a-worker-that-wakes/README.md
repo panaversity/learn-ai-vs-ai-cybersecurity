@@ -55,6 +55,8 @@ An alert queue with a dead-letter queue, a consumer that files each alert once; 
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 The recorded day replays into Sentinel and every alert is filed or grouped exactly once, explained in plain words, in the right company; replaying it a second time files nothing new; and a run killed halfway resumes and finishes.
@@ -124,19 +126,25 @@ Add a cron trigger every 15 minutes that, per company, groups alerts from the sa
 Replay sentinel/test/samples/recorded-day.jsonl (500 synthetic alerts for Valmora and 50 for Northwind Test) through ingest. Show me how many cases were filed, grouped and refused, and three explanations. Then replay the same day again and show that nothing new is filed. Then send 5,000 duplicates in a minute and show the queue, the dead-letter queue and the cost.
 ```
 
-**8. AI versus AI drill.** Sentinel explains a recorded day of alerts (milestone 2 has no attacker yet).
+**8. Go further (optional, not graded).** Build a worker that wakes, in Go. For learning only, never deployed: Sentinel itself stays in TypeScript.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Add a worker to the Go Sentinel: a fixed number of goroutines take alerts from a Neon table used as a queue, file each alert once even when it arrives twice, and give up after three failures into a dead-letter table. Add the 15-minute sweep with a ticker, and a small investigation loop with the official Anthropic Go SDK, with a limit on steps and a daily budget. Replay the recorded day, stop the process halfway and start it again, and show me that nothing was lost or filed twice. Then list what Queues, Durable Objects and Pi Durable did for us that we now had to write. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. AI versus AI drill.** Sentinel explains a recorded day of alerts (milestone 2 has no attacker yet).
 
 ```text
 Compare Sentinel's explanations of the recorded day with the answer file in sentinel/test/samples/recorded-day-key.md. Score each case right, partly right or wrong, list every wrong one with why, and record the score and the model cost in NOTES.md.
 ```
 
-**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-12-a-worker-that-wakes. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-12-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-12-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 

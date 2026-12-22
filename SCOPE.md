@@ -50,6 +50,10 @@ host clab-valmora-*
 # host sentinel-step-14.your-subdomain.workers.dev
 # Set-up only (never a target)
 setup registry.npmjs.org
+setup proxy.golang.org
+setup sum.golang.org
+setup go.dev
+setup pkg.go.dev
 setup github.com
 setup objects.githubusercontent.com
 setup ghcr.io

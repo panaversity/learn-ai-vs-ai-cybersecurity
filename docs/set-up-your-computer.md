@@ -38,6 +38,10 @@ Claude does these with you in Step 00, and you approve each command:
 
 **Memory rules of thumb** (from the Mac test): the core lab uses about 1.1 GB, and the whole lab with the servers, intrusion detection and Wazuh (step 14 on) about 6.2 GB of Docker's 8 GB. So on a 16 GB laptop, run Wazuh only in the steps that need it (`lab/up.sh --soc`), and close other heavy apps.
 
+## OpenCode, for the security work
+
+Install OpenCode as well. We recommend it as the best coding agent for the cybersecurity work: you choose the model, it can run free or entirely on your laptop, and its rails are ready in your fork ([all the reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). [Set it up](set-up-opencode.md) and pass its fence tests before you use it in the lab.
+
 ## Optional extras
 
 - **Cisco Packet Tracer** (free with a Cisco Networking Academy account) for typing IOS by hand: optional exam practice, never graded.

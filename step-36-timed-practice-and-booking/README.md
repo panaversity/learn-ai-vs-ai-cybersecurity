@@ -47,6 +47,8 @@ Four timed sittings, each scored by your scorer and recorded: Paper N Mock A and
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🧭 **Use Claude for this step.** **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 Both mocks of each paper are sat under exam conditions and scored; the gate is met (or the revision plan for any paper that missed it is written); and your bookings are recorded.

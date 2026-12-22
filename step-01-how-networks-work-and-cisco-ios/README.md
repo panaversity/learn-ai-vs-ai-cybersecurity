@@ -57,6 +57,8 @@ Packet captures of your own lab traffic (a DNS lookup, a web request over TLS, a
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 You can open a capture of the lab and say, for any packet, which layer each field belongs to and why it is there, and you catch at least one thing Claude got wrong or left vague. Every router answers SSH with a named user and refuses Telnet, and its saved configuration survives a restart.

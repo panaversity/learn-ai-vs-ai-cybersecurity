@@ -4,6 +4,8 @@
 
 **After this class:** finish the steps at home, record the defence, and submit milestone 3.
 
+> 🛡️ **Best coding agent for the security work in this class: [OpenCode](../set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; it can run free or entirely on your laptop; and its rails are ready in your fork ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+
 ## Before class: read
 
 **Step 17.**

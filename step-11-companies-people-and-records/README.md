@@ -56,6 +56,8 @@ Better Auth (sign-in data in D1) with organisations and three roles; Neon tables
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 An analyst at the test company, using every Sentinel tool, can't see, count or guess at one Valmora case, and the cross-tenant suite proves it; an analyst can't do what only an approver can; and every tool call writes an audit row nobody can alter.
@@ -125,13 +127,19 @@ Create two companies, Valmora and Northwind Test, with one analyst, one approver
 Add tests that an analyst can't approve, an approver can't change policy, and every tool call, allowed or refused, writes one audit row with who, what, when and the result. Show me that the Worker's role can't update or delete an audit row.
 ```
 
-**8. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**8. Go further (optional, not graded).** Keep companies apart in Go. For learning only, never deployed: Sentinel itself stays in TypeScript.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Connect the Go Sentinel to a separate Neon branch called sentinel-go with the pgx library, using the same tables, the same forced row-level security and a role that can't bypass it. Write one Go function that opens a transaction and sets app.tenant_id, and make it the only way to reach the database. The company comes from a token issued by the TypeScript Sentinel's sign-in and verified in Go; don't write a second sign-in. Repeat my cross-tenant tests against it and show me every one refused. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-11-companies-people-and-records. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**9. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-11-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-11-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 

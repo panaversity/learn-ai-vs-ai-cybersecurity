@@ -53,6 +53,8 @@ Anyone can configure a network with a good guide and an AI. Troubleshooting is w
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 Five faults found and fixed inside an hour, with AI closed: for each one, the symptom, the commands you named in order and why, the cause, the fix and the proof it works. Your comparison with Claude's diagnosis is honest about where it was faster and where it was wrong.

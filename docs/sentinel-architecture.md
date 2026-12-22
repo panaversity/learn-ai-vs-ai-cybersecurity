@@ -10,7 +10,7 @@ Sentinel is Valmora's security AI Worker: it watches every alert, triages, inves
 | Tools | Its own MCP server (`createMcpHandler`, MCP SDK v2) | 10 | Read alerts, look up an asset, explain an alert; later search logs, propose a block or an isolation. Tested in MCP Inspector, Claude and ChatGPT |
 | Companies and people | Better Auth with organisations (D1 for sign-in data only); Neon with forced row-level security through Hyperdrive; an append-only audit log | 11 | Roles analyst, approver and CISO; Valmora and Northwind Test as two tenants; a cross-tenant suite from here on |
 | Always on | Pi Durable harness; Cloudflare Queues; one WatchDesk Durable Object per company; a cron sweep every 15 minutes | 12 | Alerts wake it; duplicates are filed once; the sweep finds what no single alert shows |
-| The lab bridge | An outbound-only TypeScript process in the lab | 14 | Sends the lab's alerts up; carries out only approved actions from a signed allow-list |
+| The lab bridge | An outbound-only Go program in the lab ([why Go](building-in-go.md#why-the-lab-bridge-is-in-go)) | 14 | Sends the lab's alerts up; carries out only approved actions from a signed allow-list |
 | Incidents | One Cloudflare Workflow per incident, with `waitForEvent` for a person's approval | 31 | Investigate, propose, wait for approval, act, report; survives restarts |
 | The console | An MCP App | 31 | Cases, approvals and the audit trail, in Claude or ChatGPT |
 
@@ -18,7 +18,7 @@ Sentinel is Valmora's security AI Worker: it watches every alert, triages, inves
 flowchart LR
   subgraph LAB["Valmora HQ lab (your laptop, sealed)"]
     W["Wazuh, Suricata, Zeek"]
-    BR["lab bridge (outbound only)"]
+    BR["lab bridge in Go (outbound only)"]
   end
   subgraph CF["Cloudflare (your bootcamp-only account)"]
     Q["Queue: alerts"]

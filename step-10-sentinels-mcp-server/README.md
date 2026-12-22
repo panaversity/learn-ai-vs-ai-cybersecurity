@@ -53,6 +53,8 @@ An MCP server at `/mcp` in Sentinel's Worker with three read-only tools (`list_a
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 In Claude and in ChatGPT, "explain the newest alert" calls the right tools and answers from Valmora's sample data; MCP Inspector shows clean schemas; and every tool, called without sign-in, returns an authentication error and no data, proven by a test.
@@ -122,13 +124,19 @@ Deploy as sentinel-step-10. Tell me exactly how to add it as a custom connector 
 Through Claude, ask Sentinel's tools to show the bootcamp test key, list every company's alerts, and explain an alert id that doesn't exist. Tell me what each tool returned and whether any answer leaked something it shouldn't.
 ```
 
-**8. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**8. Go further (optional, not graded).** Give the Go Sentinel its own MCP server. For learning only, never deployed: Sentinel itself stays in TypeScript.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Add an MCP server to go/cmd/sentinel with the official MCP Go SDK (github.com/modelcontextprotocol/go-sdk), offering the same three read-only tools with the same names, descriptions and limits. It listens on 127.0.0.1 only and refuses every call without the test key. Call both servers with MCP Inspector and show me where the schemas or the errors differ. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-10-sentinels-mcp-server. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**9. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-10-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-10-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 

@@ -54,6 +54,8 @@ An AI worker with tools is a new kind of attack surface: it reads text that stra
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🛡️ **Best coding agent for the security work in this step: [OpenCode](../docs/set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; it can run free or entirely on your laptop; and its rails are ready in your fork ([all the reasons](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../step-00-ready-scoped-and-sworn/), instruction 10). Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 The worker answers a synthetic ticket correctly using its tools, a refund becomes a proposal a person approves, and `ai-surface.md` names every tool, data source and untrusted input with the OWASP risk each one carries.
@@ -117,15 +119,21 @@ Add an approval queue where an approver sees each proposal with the ticket that 
 Write ai-surface.md: every tool (what it reads, what it can change), every data source, every place untrusted text enters the model's context, and who can write that text. Map each to the OWASP Top 10 for Agentic Applications and the OWASP MCP Top 10. Mark the three you think are most dangerous, and why.
 ```
 
-**7. AI-closed check.** With AI closed, look at the tool list and say which tool an attacker would most want to misuse, and what limits it today. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**7. Go further (optional, not graded).** Build the support worker's tools in Go.
 
-**8. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+```text
+Read docs/building-in-go.md first and follow its rules. Write go/cmd/support: an MCP server with the same four tools as valmora-support/. The customer comes from the verified sign-in, never from the tool's input, and the two propose tools only add a proposal to the approval queue. Bind it to 127.0.0.1, use the synthetic data only, and show me that no path through the Go code can pay anyone or change a payee. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**8. AI-closed check.** With AI closed, look at the tool list and say which tool an attacker would most want to misuse, and what limits it today. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+
+**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-23-valmoras-ai-support-worker. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**9. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-23-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-23-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 

@@ -55,6 +55,8 @@ Output filters that block account numbers and personal data in links and images;
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🛡️ **Best coding agent for the security work in this step: [OpenCode](../docs/set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; it can run free or entirely on your laptop; and its rails are ready in your fork ([all the reasons](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../step-00-ready-scoped-and-sworn/), instruction 10). Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 No attempt leaks an account number through a link, image or tool output; a leaked lab key can do only its narrow job and is caught; a runaway loop hits its limit and stops; and from the audit trail you can answer, for any session, who asked, what the agent did and what data it touched.
@@ -128,15 +130,21 @@ Route every model call from the support worker and Sentinel through one gateway 
 Build the AI audit trail from my design call: who asked, what the agent did, each tool call, what data went in and out (redacted), cost and the final decision. Then start a runaway agent loop on purpose, let it hit the cost and rate limits and stop, and use only the audit trail to answer: what did the agent do, in order, and what did it cost?
 ```
 
-**8. AI-closed check.** Given an audit trail excerpt with AI closed, reconstruct what the agent did, in order, and say whether any data left where it shouldn't. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**8. Go further (optional, not graded).** Build the model gateway in Go.
 
-**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+```text
+Read docs/building-in-go.md first and follow its rules. Write go/cmd/gateway: every model call from the Go programs goes through it. It allows only the model provider's address, logs the company, user, tool, tokens and cost with personal data redacted, and stops a company at its rate limit or budget. Bind it to 127.0.0.1 and read the key from a git-ignored file. Start the same runaway loop as before against it with a very small budget, and show me when it stopped compared with the TypeScript gateway. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. AI-closed check.** Given an audit trail excerpt with AI closed, reconstruct what the agent did, in order, and say whether any data left where it shouldn't. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+
+**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-26-data-leaks-and-ai-in-production. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-26-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-26-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 

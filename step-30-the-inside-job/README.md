@@ -54,6 +54,8 @@ Maker-checker for changing transfer limits and approving large payments (the mak
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🛡️ **Best coding agent for the security work in this step: [OpenCode](../docs/set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; it can run free or entirely on your laptop; and its rails are ready in your fork ([all the reasons](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../step-00-ready-scoped-and-sworn/), instruction 10). Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 No one can change a limit or approve a large payment alone, including a CISO; break-glass works, expires and alerts; every admin action is a recorded event and the risky ones are Sentinel cases; and the staff account's attempt is stopped and reported within minutes.
@@ -121,21 +123,27 @@ Turn the audit log's admin actions (role changes, limit changes, break-glass, di
 As a synthetic staff account with maker rights, try to raise a customer's transfer limit and approve it yourself, then try to do it through break-glass without a reason, then try to disable the alert. Show me each attempt stopped and reported, and put each in FINDINGS.md with the fix, test and rule.
 ```
 
-**7. AI versus AI drill.** A full insider scenario: Sentinel spots the account acting alone.
+**7. Go further (optional, not graded).** Build maker-checker in Go.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Write a package go/internal/makerchecker with the same rules as my TypeScript version: one person prepares, a different person approves, and nobody can do both, whatever their roles. Make approval a single database transaction. Test two approvals arriving at the same moment, the maker approving their own change under a second role, and an expired break-glass session, and show me each one's audit row. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**8. AI versus AI drill.** A full insider scenario: Sentinel spots the account acting alone.
 
 ```text
 Approve this drill: Raider uses a synthetic staff account to try the inside job end to end (raise a limit, add a payee, move money, cover tracks). Show me where maker-checker stopped it, what Sentinel raised and when, and anything that got through. Record it in NOTES.md.
 ```
 
-**8. AI-closed check.** Read an audit log excerpt with AI closed and point out the action a single person shouldn't have been able to take alone. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. AI-closed check.** Read an audit log excerpt with AI closed and point out the action a single person shouldn't have been able to take alone. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
-**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-30-the-inside-job. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-30-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-30-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 

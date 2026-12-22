@@ -2,6 +2,8 @@
 
 Each class has a workspace: the reading, the job, a plan for the 3 hours, every instruction and prompt for its steps copied word for word, and the home work. The step README is always the source; if a workspace and a step ever differ, follow the step.
 
+> ⚠️ [Claude may switch models while you work](../when-claude-switches-models.md), and [why OpenCode is the best coding agent for the security work, and how to set it up](../set-up-opencode.md): read both before class 1.
+
 | Class | Workspace | Steps |
 | --- | --- | --- |
 | 1 | [Networks, packets and Cisco IOS](class-01.md) | 00, 01 |

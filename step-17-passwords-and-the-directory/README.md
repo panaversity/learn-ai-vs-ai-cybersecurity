@@ -8,7 +8,7 @@ You take on the two things attackers want most: passwords and the directory that
 
 > 🎯 **Exam map:** CCNA 4 (Network services and security); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> ⚔️ **Milestone 3: ethical hacking on your own lab.** In step 15 you build **Raider**, your own Agentic Offensive Framework: an agent loop you give one goal, that then plans, drives trusted tools and retries on its own, the mirror of the Sentinel you built in Milestone 2 ([the adversary](../docs/the-adversary.md#build-your-own-aof-meet-raider)). You approve the goal and the plan, then let Raider run autonomously at machine speed; the sealed network and the `scope-guard` hook block anything outside the lab, and you only study the real ARTEX, never run it. Every drill ends in the loop: find, attack, fix, prove, detect ([the loop](../docs/the-loop.md)).
+> ⚔️ **Milestone 3: ethical hacking on your own lab.** In step 15 you build **Raider**, your own Agentic Offensive Framework: an agent loop you give one goal, that then plans, drives trusted tools and retries on its own, the mirror of the Sentinel you built in Milestone 2 ([the adversary](../docs/the-adversary.md#build-your-own-aof-meet-raider)). You approve the goal and the plan, then let Raider run autonomously at machine speed; the sealed network keeps every attack inside the lab, Raider checks each command against the scope guard before it runs, and you only study the real ARTEX, never run it. Every drill ends in the loop: find, attack, fix, prove, detect ([the loop](../docs/the-loop.md)).
 
 > 🪟 **Samba by default; Windows optional.** The graded work uses Samba's Active Directory-compatible directory in the lab, and covers only the Kerberos, LDAP and delegation flaws that behave the same in Samba and in Windows. The Windows-only paths (certificate services, Group Policy abuse) are in the **Go further** Windows Active Directory track ([the Windows track](../docs/windows-ad-track.md)).
 
@@ -56,6 +56,8 @@ A password policy and sign-in hardening on Valmora's portal (MFA, passkeys offer
 ## Build it with Claude
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+
+> 🛡️ **Best coding agent for the security work in this step: [OpenCode](../docs/set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; it can run free or entirely on your laptop; and its rails are ready in your fork ([all the reasons](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../step-00-ready-scoped-and-sworn/), instruction 10). Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 

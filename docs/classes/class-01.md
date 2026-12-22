@@ -2,6 +2,8 @@
 
 **Steps:** [00 Ready, Scoped and Sworn](../../step-00-ready-scoped-and-sworn/), [01 How Networks Work, and Cisco IOS](../../step-01-how-networks-work-and-cisco-ios/).
 
+> 🧭 **Use Claude for this class.** The security work starts in step 13, and for that we recommend [OpenCode](../set-up-opencode.md) as the best coding agent ([why](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+
 ## Before class: read
 
 **Step 00.**
@@ -48,7 +50,7 @@
 
 > 🏦 **Valmora's ask:** Farah, Valmora's CISO, will let you near her bank only once you've signed what you will and won't do, written down exactly what you may touch, and shown her that your AI assistant physically can't go anywhere else.
 
-**Before class 1, at home:** instructions 1 to 5. **In class:** the rest.
+**Before class 1, at home:** instructions 1 to 5. **In class:** the rest, except instruction 10 (OpenCode), which you do at home before step 13.
 
 **1. Start the step.** Fork this repo on GitHub, clone your fork with GitHub Desktop, then create a new Claude project for the bootcamp with your fork's folder added ([working with Claude](../working-with-claude.md)). Open a thread for Step 00 in the Code tab on that folder.
 
@@ -104,15 +106,21 @@ Test the three fences and record each result in NOTES.md. First, try to run nmap
 Run lab/down.sh and time it from start to finish. Then run lab/status.sh to show nothing is left running. Then start the lab again with lab/up.sh and check it. Record both times in NOTES.md.
 ```
 
-**10. AI-closed check.** With AI closed, answer in `NOTES.md`: which three things stop Claude from attacking your home router, and what each one would miss on its own. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**10.** Set up OpenCode and test the same fence there. It is the agent we recommend for the security work from step 13 ([why](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Allow about 30 minutes. In a class, do it at home, before step 13 at the latest. Claude guides you through sections 1 to 4 of the page; then you paste the six fence tests from [section 5](../set-up-opencode.md#5-prove-the-fence) into OpenCode yourself. If you will use only Claude, write that in `NOTES.md` with your reason and skip this.
 
-**11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+```text
+Guide me through sections 1 to 4 of docs/set-up-opencode.md for my computer, one screen at a time, and wait for me after each one. Run the commands yourself, after I approve them, in the place where the lab runs. Check that OpenCode is version 2 or later and that node --version works there. Don't change anything in .opencode/ and don't type any key or password. Then stop: I'll paste the fence tests from section 5 into OpenCode myself. When I bring you the six results, compare each one with the table in section 5, tell me plainly if any is wrong, and record them in NOTES.md with the OpenCode version and the model.
+```
+
+**11. AI-closed check.** With AI closed, answer in `NOTES.md`: which three things stop Claude from attacking your home router, and what each one would miss on its own. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+
+**12. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-00-ready-scoped-and-sworn. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**12. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-00-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**13. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-00-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Done today when
 

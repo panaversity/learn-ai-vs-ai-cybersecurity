@@ -54,6 +54,8 @@ A fork with `ETHICS.md` signed, `SCOPE.md` filled in for your own lab, the scope
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🛡️ **You set up two agents in this step.** Claude first, for everything here. Then [OpenCode](../docs/set-up-opencode.md) in instruction 10, which we recommend as the best coding agent for the security work that starts in step 13 ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 Every check in `NOTES.md` passes: the readiness checks, the pledge signed, the scope filled in, a command against an outside address blocked by the hook, nmap denied on the laptop, Kali unable to reach your home router or the internet, the lab started and healthy, and the emergency stop timed under 30 seconds.
@@ -135,21 +137,27 @@ Test the three fences and record each result in NOTES.md. First, try to run nmap
 Run lab/down.sh and time it from start to finish. Then run lab/status.sh to show nothing is left running. Then start the lab again with lab/up.sh and check it. Record both times in NOTES.md.
 ```
 
-**10. AI-closed check.** With AI closed, answer in `NOTES.md`: which three things stop Claude from attacking your home router, and what each one would miss on its own. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**10.** Set up OpenCode and test the same fence there. It is the agent we recommend for the security work from step 13 ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Allow about 30 minutes. In a class, do it at home, before step 13 at the latest. Claude guides you through sections 1 to 4 of the page; then you paste the six fence tests from [section 5](../docs/set-up-opencode.md#5-prove-the-fence) into OpenCode yourself. If you will use only Claude, write that in `NOTES.md` with your reason and skip this.
 
-**11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+```text
+Guide me through sections 1 to 4 of docs/set-up-opencode.md for my computer, one screen at a time, and wait for me after each one. Run the commands yourself, after I approve them, in the place where the lab runs. Check that OpenCode is version 2 or later and that node --version works there. Don't change anything in .opencode/ and don't type any key or password. Then stop: I'll paste the fence tests from section 5 into OpenCode myself. When I bring you the six results, compare each one with the table in section 5, tell me plainly if any is wrong, and record them in NOTES.md with the OpenCode version and the model.
+```
+
+**11. AI-closed check.** With AI closed, answer in `NOTES.md`: which three things stop Claude from attacking your home router, and what each one would miss on its own. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+
+**12. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-00-ready-scoped-and-sworn. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**12. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-00-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**13. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-00-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 
 - `ETHICS.md` with your name and date
 - `SCOPE.md` with only the lab's networks (and later your own Worker URLs)
-- `NOTES.md`: readiness results, the three fence tests with their output, Docker's memory, the emergency-stop time
+- `NOTES.md`: readiness results, the three fence tests with their output, Docker's memory, the emergency-stop time, and the six OpenCode results or your reason for using only Claude
 - No change to `.claude/hooks/` or the deny-list
 
 ## Testing targets
@@ -286,6 +294,7 @@ Use the work-checker skill on step-00-ready-scoped-and-sworn. Then run every tes
 - [ ] **Pledge:** `ETHICS.md` signed with your name and date.
 - [ ] **Scope:** `SCOPE.md` lists only your own lab networks.
 - [ ] **Fences:** the hook block, the laptop deny and the sealed network, each with its output in `NOTES.md`.
+- [ ] **OpenCode:** the six fence results with the version and model, passed before you use it in the lab, or "Claude only" with your reason. In a class, you may add this after tagging, before step 13.
 - [ ] **Lab:** Valmora HQ started and checked, Docker's memory recorded.
 - [ ] **Emergency stop:** timed, under 30 seconds.
 - [ ] **Decisions:** your design call in the Decisions table, marked **Me**.

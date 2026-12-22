@@ -4,6 +4,8 @@
 
 **After this class:** finish the steps at home, record the defence, and submit milestone 5.
 
+> 🛡️ **Best coding agent for the security work in this class: [OpenCode](../set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; it can run free or entirely on your laptop; and its rails are ready in your fork ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+
 ## Before class: read
 
 **Step 26.**
@@ -93,15 +95,21 @@ Route every model call from the support worker and Sentinel through one gateway 
 Build the AI audit trail from my design call: who asked, what the agent did, each tool call, what data went in and out (redacted), cost and the final decision. Then start a runaway agent loop on purpose, let it hit the cost and rate limits and stop, and use only the audit trail to answer: what did the agent do, in order, and what did it cost?
 ```
 
-**8. AI-closed check.** Given an audit trail excerpt with AI closed, reconstruct what the agent did, in order, and say whether any data left where it shouldn't. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**8. Go further (optional, not graded).** Build the model gateway in Go.
 
-**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+```text
+Read docs/building-in-go.md first and follow its rules. Write go/cmd/gateway: every model call from the Go programs goes through it. It allows only the model provider's address, logs the company, user, tool, tokens and cost with personal data redacted, and stops a company at its rate limit or budget. Bind it to 127.0.0.1 and read the key from a git-ignored file. Start the same runaway loop as before against it with a very small budget, and show me when it stopped compared with the TypeScript gateway. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. AI-closed check.** Given an audit trail excerpt with AI closed, reconstruct what the agent did, in order, and say whether any data left where it shouldn't. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+
+**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-26-data-leaks-and-ai-in-production. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-26-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-26-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Done today when
 
@@ -159,21 +167,27 @@ Add a GitHub Actions workflow to my fork that runs the suite on every pull reque
 On a new branch, reopen one hole from step 24 (for example, remove the elicitation confirmation). Open a pull request in my fork and show me CI failing with the exact test that caught it. Then close the pull request without merging.
 ```
 
-**8. AI versus AI drill.** Every AI attack, automated: Raider becomes a CI job.
+**8. Go further (optional, not graded).** Put the bridge and your Go programs in CI too.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Add a second job to my workflow for lab/bridge/ and go/: go vet, the tests with the race detector, govulncheck for known vulnerabilities, and the must-pass attacks from ai-redteam/ run against go/cmd/support. The job must not block the graded TypeScript suite. Then plant one ignored error or one data race on a branch and show me which check catches it. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. AI versus AI drill.** Every AI attack, automated: Raider becomes a CI job.
 
 ```text
 Run the full AI red-team suite, garak and PyRIT against both the support worker and Sentinel. Report must-pass results, the model-level score against the threshold, new weaknesses found, and anything Sentinel itself fell for. Put the scorecard in NOTES.md.
 ```
 
-**9. AI-closed check.** Given a CI run's output with AI closed, say which failures block the merge and which are within the threshold, and why. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**10. AI-closed check.** Given a CI run's output with AI closed, say which failures block the merge and which are within the threshold, and why. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
-**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-27-ai-red-team-in-ci. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-27-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**12. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-27-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Done today when
 

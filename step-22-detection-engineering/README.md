@@ -55,6 +55,8 @@ A set of Sigma and Suricata rules for the attacks from milestone 3, each mapped 
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🛡️ **Best coding agent for the security work in this step: [OpenCode](../docs/set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; it can run free or entirely on your laptop; and its rails are ready in your fork ([all the reasons](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../step-00-ready-scoped-and-sworn/), instruction 10). Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 Each milestone-3 attack is caught by a rule on replay; a noisy rule is tuned down to one true alert, with your own before-and-after counts recorded, without losing the true catch; and the benchmark reports, honestly, where Sentinel beats rules alone and where it doesn't, with the cost of each.
@@ -134,21 +136,27 @@ Write the benchmark up in NOTES.md: for each attack, which approach caught it an
 Read docs/real-cases.md on ARTEX, Cairn and Strix, the open-source AI attack frameworks seen in real breaches this year; we study them and never run them. Using Raider's recorded drill traffic as the stand-in, write three rules that key on how an AI agent attacks rather than on any one tool: many different techniques against many hosts in minutes, a failed request rewritten and retried at once, and a new credential used almost as soon as it was taken; then a rule for the FBI's sign that matters most here, any lab machine other than Sentinel's bridge or the support worker calling an AI model's API; then a fifth, weaker rule from the FBI's indicators in docs/the-adversary.md (user agents that claim to be an authorized security scan), and say why an attacker can dodge it. Then, from Kali, check that no AI agent console (an unauthenticated web page on ports 8000 or 8080, the way Cairn and Strix ship) is reachable anywhere in Valmora HQ, and add that check to tests/. Show me the rules firing on the replay and the console check passing.
 ```
 
-**9. AI versus AI drill.** Replay milestone 3's attacks and count what you catch.
+**9. Go further (optional, not graded).** Build a detector in Go that hunts for autonomous attack agents.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Write go/cmd/detector: it reads recorded logs from a file as a stream and applies my three rules for spotting an AI attack agent (many techniques against many hosts in minutes, a failed request rewritten and retried at once, a stolen credential used almost as soon as it is taken). Run it on Raider's recorded drill traffic and on a normal lab day, and compare its hits and false alarms with my Sigma and Suricata rules. Use Go's profiler to show me where it spends its time. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**10. AI versus AI drill.** Replay milestone 3's attacks and count what you catch.
 
 ```text
 Replay every milestone-3 attack past your rules and Sentinel. Score detection rate, false alarms and time to respond for each, and list what neither caught, as the milestone's drill. Put the scorecard in NOTES.md.
 ```
 
-**10. AI-closed check.** Given a day of alerts with a false-alarm budget, decide with AI closed which rules to tune, suppress or keep, and justify each. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**11. AI-closed check.** Given a day of alerts with a false-alarm budget, decide with AI closed which rules to tune, suppress or keep, and justify each. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
-**11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**12. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-22-detection-engineering. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**12. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-22-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**13. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-22-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 

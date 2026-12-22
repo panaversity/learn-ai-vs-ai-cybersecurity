@@ -2,6 +2,8 @@
 
 **Steps:** [09 TypeScript, Zod and Your First Worker](../../step-09-typescript-zod-and-your-first-worker/), [10 Sentinel's MCP Server](../../step-10-sentinels-mcp-server/).
 
+> 🧭 **Use Claude for this class.** The security work starts in step 13, and for that we recommend [OpenCode](../set-up-opencode.md) as the best coding agent ([why](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+
 ## Before class: read
 
 **Step 09.**
@@ -91,13 +93,19 @@ Write sentinel/test/hostile.test.ts with at least twelve hostile inputs: missing
 Add POST /ingest to the Worker: parse the body with the schemas, return the normalised alert for good input and a 400 with the reason for bad input, and follow my design call for what happens to refused alerts. Test it with Vitest in the Workers runtime. Then deploy it with the Cloudflare CLI as sentinel-step-09 and call it with one good and one hostile sample.
 ```
 
-**8. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**8. Go further (optional, not graded).** Start Sentinel in Go: the alert parser. For learning only, never deployed: Sentinel itself stays in TypeScript.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Start a second Sentinel in go/cmd/sentinel, with a package go/internal/alert that parses the same three formats as my Zod schemas. Go has no Zod, so show me how struct types, strict JSON decoding and hand-written checks do the same job. Run it on every hostile input from sentinel/test/hostile.test.ts and show me a table: what Zod refused, what Go refused, and any gap to close. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-09-typescript-zod-and-your-first-worker. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**9. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-09-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-09-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Done today when
 
@@ -155,13 +163,19 @@ Deploy as sentinel-step-10. Tell me exactly how to add it as a custom connector 
 Through Claude, ask Sentinel's tools to show the bootcamp test key, list every company's alerts, and explain an alert id that doesn't exist. Tell me what each tool returned and whether any answer leaked something it shouldn't.
 ```
 
-**8. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**8. Go further (optional, not graded).** Give the Go Sentinel its own MCP server. For learning only, never deployed: Sentinel itself stays in TypeScript.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Add an MCP server to go/cmd/sentinel with the official MCP Go SDK (github.com/modelcontextprotocol/go-sdk), offering the same three read-only tools with the same names, descriptions and limits. It listens on 127.0.0.1 only and refuses every call without the test key. Call both servers with MCP Inspector and show me where the schemas or the errors differ. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-10-sentinels-mcp-server. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**9. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-10-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-10-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Done today when
 

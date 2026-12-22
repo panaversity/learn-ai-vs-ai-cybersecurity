@@ -51,6 +51,8 @@ An address plan for HQ and 40 branches (staff, servers, ATMs, guests, voice and 
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 The plan fits 40 branches with room to double, each branch summarises to one IPv4 route and one IPv6 /48, every subnet has a reason for its size, and you subnet a /27 question in under 30 seconds with AI closed, ten times in a row.
@@ -120,15 +122,21 @@ Create tools/subnet/ as a small TypeScript project with Vitest. Write a function
 Give me a timed subnetting drill: ten questions, one at a time, mixing "which subnet is this host in", "how many hosts", "what mask fits N hosts" and "what is the summary". Don't show any working. Time each answer. After ten, show my score and times, then write the next ten aimed at the kinds of question I got wrong. Log each round in NOTES.md.
 ```
 
-**9. AI-closed check.** Ten subnetting questions in a row, each in under 30 seconds, no calculator and no AI. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. Go further (optional, not graded).** Build the subnet calculator in Go. It is the best first Go program here: small, with answers you already know.
 
-**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+```text
+Read docs/building-in-go.md first and follow its rules. Set up go/ in my fork as one Go module, then write go/cmd/subnet: a command that takes an IPv4 address with a prefix and prints the network, broadcast, first and last host and the number of usable hosts, using Go's net/netip package. Test it against the same worked answers as tools/subnet/. Then run both programs on the same twenty inputs and show me any answer that differs. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**10. AI-closed check.** Ten subnetting questions in a row, each in under 30 seconds, no calculator and no AI. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+
+**11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-02-address-plan-and-subnetting. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-02-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**12. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-02-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 

@@ -1,6 +1,6 @@
 # Working with Claude: one project, one thread per step
 
-You do this whole bootcamp by talking to Claude in **Claude Desktop**. You never type in a terminal: Claude runs every command, and you approve each one and ask it to explain anything you can't explain yourself. This page sets that up.
+You do this whole bootcamp by talking to Claude in **Claude Desktop**. You never type in a terminal: Claude runs every command, and you approve each one and ask it to explain anything you can't explain yourself. This page sets that up. For the cybersecurity work itself, the best coding agent is [OpenCode](set-up-opencode.md), and you work in it the same way.
 
 ## Set up once
 
@@ -19,13 +19,16 @@ You do this whole bootcamp by talking to Claude in **Claude Desktop**. You never
 
 ## When something goes wrong
 
+- **Claude switches to an older model, or stops:** its safety checks sometimes flag allowed security work. Follow [Claude may switch models while you work](when-claude-switches-models.md), and use [OpenCode](set-up-opencode.md) for the security work.
 - **A command is blocked by the scope guard:** that is the rail working. Read the reason. If the step needs it, open an issue; never work around it.
 - **The lab misbehaves:** ask Claude to run `lab/status.sh`, then `lab/down.sh` and `lab/up.sh`.
 - **Claude is wrong:** it will be, sometimes. Every step has tests, captures or replays to check it against. Say what the evidence shows and ask it to explain the difference.
 
-## Optional agents
+## OpenCode for the security work, and other agents
 
-Codex and OpenCode can do the same work ([how the agent drives tools](how-the-agent-drives-tools.md#other-agents)). Every step is written and tested for Claude; with another agent, you set up the same rails in its own settings before step 1, and show the Step 00 fence tests pass with it.
+**We recommend OpenCode as the best coding agent for the cybersecurity work.** You choose the model, so one company's safety checks can't stop allowed work. It can run free or entirely on your laptop, it is open source, and its rails are ready in your fork. [Read all the reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work), then [set it up](set-up-opencode.md) before the lab work begins.
+
+Codex is optional ([how the agent drives tools](how-the-agent-drives-tools.md#other-agents)). With any other agent, put the same rails in its own settings and show that the Step 00 fence tests pass before you use it in the lab.
 
 ## Commands you'll see Claude use
 

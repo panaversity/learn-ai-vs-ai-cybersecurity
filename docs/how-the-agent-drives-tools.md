@@ -26,11 +26,12 @@ Taught in Step 00 and checked in every step:
 
 ## Other agents
 
-Every step is written and tested for Claude. **Codex** (OpenAI, in the Codex app or ChatGPT's desktop app) and **OpenCode** (any model, including free and local ones) are optional. They read `AGENTS.md`, and the prompts are plain enough to work in them, but the rails must be set up in each agent's own settings before step 1:
+Every step is written for Claude. For the cybersecurity work we recommend **OpenCode** as the best coding agent: you choose the model, it can run free or on your laptop, and it is open source ([all the reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Codex** (OpenAI, in the Codex app or ChatGPT's desktop app) is optional. Both read `AGENTS.md`, and the prompts are plain enough to work in them, but the rails must be in place before you use them in the lab.
 
-- a scope check before every shell command, using that agent's own hook or plugin mechanism, that calls `.claude/hooks/scope-guard.mjs` (it reads a command on its standard input and answers allow, ask or deny);
-- the same deny-list (no attack tools on the laptop, no commits or pushes);
-- approval for every command.
+- **OpenCode:** the rails are ready-made in `.opencode/`. Follow [Set up OpenCode for cybersecurity work](set-up-opencode.md) and run its fence tests.
+- **Codex, or any other agent:** you set them up in its own settings: a scope check before every shell command that calls `.claude/hooks/scope-guard.mjs`, the same deny-list (no attack tools on the laptop, no commits or pushes), and approval for every command.
+
+The guard reads one JSON object, in the shape Claude Code sends: `{"tool_name": "Bash", "tool_input": {"command": "..."}}`. The tool name must be exactly `Bash`, whatever the other agent calls its shell, because the guard lets every other tool name through. Exit code 0 with no output means allow, exit code 0 with a JSON answer saying `ask` means the command waits for you, and anything else means stop.
 
 Then run Step 00's three fence tests with that agent and record them. Using two agents is encouraged in the drills: one attacks as Raider, the other defends beside Sentinel. Sentinel and Raider run on Claude by default; if you run them on another model, show the same drills pass.
 

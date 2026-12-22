@@ -56,7 +56,7 @@ Write it in the layout of `references/report-template.md` and save it as `STEP/s
 | `stepcheck STEP [--run] [--save FILE]` | Everything for one step: files, NOTES.md, FINDINGS.md, git, secrets, the rails, Sentinel's rules, and with `--run` the tests |
 | `rails` | Only the fork-wide rails: the scope guard, the settings, SCOPE.md |
 | `secrets FOLDER` | Looks for keys, tokens and passwords, and names the file and line |
-| `selftest` | Builds a tiny fork with planted mistakes and shows each is caught (20 tests) |
+| `selftest` | Builds a tiny fork with planted mistakes and shows each is caught (23 tests) |
 
 `STEP` is a step folder (`step-15-recon-and-vulnerability-management`) or the learner's words (`step 15`, `15`). See `references/commands.md` for what each check looks for. Python standard library only.
 

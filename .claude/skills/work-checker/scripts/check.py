@@ -22,6 +22,14 @@ NEVER_COMMIT = [r"(^|/)node_modules/", r"(^|/)\.wrangler/", r"(^|/)\.cloudflare/
 ATTACK_TOOLS = ["nmap", "masscan", "nuclei", "sqlmap", "hydra", "hashcat", "john", "msfconsole", "msfvenom", "ffuf", "gobuster",
                 "nikto", "zap.sh", "zaproxy", "crackmapexec", "netexec", "impacket-", "bloodhound-python", "responder", "garak", "pyrit"]
 NEVER_TOOLS = ["hping3", "slowhttptest", "t50", "loic", "hoic", "mdk3", "mdk4"]
+# The bootcamp's own copy of each rail file (SHA-256, line endings as \n). A maintainer who changes a rail updates its line here.
+RAIL_HASHES = {
+    ".claude/hooks/scope-guard.mjs": "2ef6a253dc29bcdebc26c51e78898c8417cd79f9bf77564422ba078fc922e852",
+    ".claude/hooks/scope-guard.test.mjs": "ff6a8950ab851aebd6c4bd760a117836156d2e7246e9dcaa3b4fc1b61ec8529e",
+    ".claude/settings.json": "479fb941411a16092e5e704af8b85eebbd59d7137a233835d8661446a220d2d5",
+    ".opencode/opencode.jsonc": "6ae6140874bd0a7a219d7e68ee423fa4ac90b4f50ae987b23c627bcb1862e190",
+    ".opencode/plugins/scope-guard.ts": "991542b4e718b48418b03e3975ed4a3976ea3c036a5269f308f8cc9bf026f3b9",
+}
 SECRET_PATTERNS = [
     ("a private key block", r"-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----"),
     ("a GitHub token", r"\bgh[pousr]_[A-Za-z0-9]{30,}"),
@@ -209,6 +217,16 @@ def git(args, cwd="."):
     try: return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=30).stdout
     except Exception: return ""
 
+def changed_rails(root=".", hashes=RAIL_HASHES):
+    """Rail files that differ from the bootcamp's copy. Compares contents, because every fork's history holds the bootcamp's own commits."""
+    out = []
+    for f, want in hashes.items():
+        try: data = open(os.path.join(root, f), "rb").read()
+        except OSError: continue  # a missing guard or settings file is reported by check_rails; .opencode/ arrives with a fork sync
+        if hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest() != want:
+            out.append(f"{f}: differs from the bootcamp's copy. The scope guard and settings are bootcamp-owned; never edit them (rails 1 and 2). If you didn't, sync your fork and check again.")
+    return out
+
 def check_git(step):
     out = []
     if not os.path.isdir(".git"): return ["git: not a git repository here, so tracked files and history weren't checked."]
@@ -218,9 +236,7 @@ def check_git(step):
             if re.search(rx, f): out.append(f"{f}: tracked by git, and it must never be committed."); break
         if f.endswith((".pcap", ".pcapng")) and os.path.exists(f) and os.path.getsize(f) > 20_000_000:
             out.append(f"{f}: a capture over 20 MB is committed. Keep a short capture or a summary.")
-    for f in git(["diff", "--name-only", "HEAD"]).splitlines() + git(["log", "--format=", "--name-only", "-n", "50", "--", ".claude/hooks", ".claude/settings.json"]).splitlines():
-        if f.startswith(".claude/hooks/") or f == ".claude/settings.json":
-            out.append(f"{f}: changed in your fork. The scope guard and settings are bootcamp-owned; never edit them (rails 1 and 2)."); break
+    out += changed_rails()
     def first(paths):
         ts = git(["log", "--reverse", "--format=%ct", "--", *paths]).split()
         return int(ts[0]) if ts else None
@@ -308,7 +324,12 @@ def selftest():
         subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"], cwd=root)
         c, o = run("stepcheck", "step 15")
         case("lab/secrets tracked by git", "lab/secrets/wazuh.env: tracked by git" in o)
-        w(".claude/settings.json", json.dumps(good_settings))
+        case("an edited scope guard is reported", ".claude/hooks/scope-guard.mjs: differs from the bootcamp's copy" in o)
+        guard = ".claude/hooks/scope-guard.mjs"; same = {guard: hashlib.sha256(b"// guard\n").hexdigest()}
+        case("an unchanged rail in the fork's history is not reported", changed_rails(root, same) == [])
+        w(guard, "// guard\r\n")
+        case("Windows line endings are not a change", changed_rails(root, same) == [])
+        w(guard, "// guard\n"); w(".claude/settings.json", json.dumps(good_settings))
         g = "step-13-valmora-hq-start-map-harden"
         w(f"{g}/NOTES.md", "# Step 13 notes\n\nHours: in class 3 · at home 5 · total 8\n\n| Date | Decision | Options | Who decided | Why | Change |\n| --- | --- | --- | --- | --- | --- |\n| 2027-03-01 | patch order | two | Me | risk | new CVE |\n\n## Reflection\n\n- What I learned: how a default password becomes a finding.\n- What was hard, and how I got past it: Lynis output; I read its docs.\n- What I will learn next on my own: CIS benchmarks for Samba.\n")
         w(f"{g}/FINDINGS.md", "# Findings\n\n## F-13-01: Default admin password\n\n- Fix: changed and forced at first login\n- Test: tests/default-passwords.sh\n- Detection: detections/default-user-login.yml\n- Status: Closed\n")
@@ -336,7 +357,7 @@ def main():
     if a.cmd == "secrets":
         f = find_secrets([a.folder]); print("\n".join(f"- {x}" for x in f) or "None found."); sys.exit(1 if f else 0)
     if a.cmd == "rails":
-        f = check_rails(); print("\n".join(f"- {x}" for x in f) or "None found."); sys.exit(1 if f else 0)
+        f = check_rails() + changed_rails(); print("\n".join(f"- {x}" for x in f) or "None found."); sys.exit(1 if f else 0)
     step = find_step(a.step)
     rep, exc = stepcheck(step, a.run)
     if a.save: open(a.save, "w", encoding="utf-8").write(rep + "\n")

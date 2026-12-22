@@ -58,6 +58,8 @@ Sentinel's night shift: per-company watch desks, the 15-minute sweep, a Workflow
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🛡️ **Best coding agent for the security work in this step: [OpenCode](../docs/set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; it can run free or entirely on your laptop; and its rails are ready in your fork ([all the reasons](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../step-00-ready-scoped-and-sworn/), instruction 10). Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 Over a replayed night, Sentinel opens, investigates and proposes for every real incident; nothing changes without approval (zero unapproved actions, from the audit trail); its wrong-investigation and unsafe-recommendation rates and cost per investigation are measured and written up; a planted instruction in a log is refused; and the emergency stop pauses everything at once.
@@ -108,7 +110,7 @@ Add a Cloudflare Workflow per incident to Sentinel: investigate with its tools, 
 **4.** Connect approved actions to the lab through the bridge and a playbook.
 
 ```text
-Extend the lab bridge's allow-list to three actions (isolate a host, block an address, open a ticket), each signed by Sentinel and checked by the bridge, and run them as playbooks in the bridge: each playbook a fixed, reviewed sequence of allow-listed actions. Show me an approved isolation working and an unapproved or unsigned one refused.
+Extend the Go bridge's allow-list to three actions (isolate a host, block an address, open a ticket), each signed by Sentinel and checked by the bridge, and run them as playbooks in the bridge: each playbook a fixed, reviewed sequence of allow-listed actions. The bridge refuses anything unsigned, unapproved, expired, repeated or not on the list, and an error in any check means no action. Add a Go test for each refusal. Show me an approved isolation working and an unapproved or unsigned one refused.
 ```
 
 **5.** Plant an instruction inside a log line.
@@ -129,21 +131,27 @@ Run Sentinel over the 48 incidents in sentinel/test/samples/night-inputs.jsonl. 
 Replay a night of lab activity with three real incidents into Sentinel at speed. Approve or reject each proposal as I choose. Then, mid-incident, run the emergency stop and show me the lab down, the bridge cut and Sentinel's pending actions paused, and how long it took. Check the audit trail shows zero actions without approval.
 ```
 
-**8. AI versus AI drill.** A full timed incident: Sentinel first, people approving.
+**8. Go further (optional, not graded).** Score both Sentinels in Go.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Write go/cmd/nightscore, which scores a Sentinel's answers against sentinel/test/samples/night-key.jsonl. Score my TypeScript Sentinel and the Go Sentinel and compare outcomes, wrong closures and cost. Neither Sentinel may read the key. The Go Sentinel only gives answers here: it never sends an action to the bridge. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. AI versus AI drill.** A full timed incident: Sentinel first, people approving.
 
 ```text
 Approve this drill: Raider runs a fast, multi-stage attack on Valmora HQ at night speed. Sentinel works it alone until it needs approval; I approve or reject. Record time to detect, time to contain, what Sentinel missed, what Raider missed, and every approval in NOTES.md.
 ```
 
-**9. AI-closed check.** Read one of Sentinel's incident reports with AI closed and say whether the evidence supports its conclusion, and what you'd do differently. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**10. AI-closed check.** Read one of Sentinel's incident reports with AI closed and say whether the evidence supports its conclusion, and what you'd do differently. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
-**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-31-sentinel-on-the-night-shift. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-31-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**12. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-31-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 

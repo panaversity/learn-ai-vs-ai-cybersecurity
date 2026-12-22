@@ -12,7 +12,7 @@
 | PCCD-F | Fee to be announced | |
 | Optional | Cisco Packet Tracer and CML-Free are free; the Windows AD track may need a short-lived cloud lab you delete after step 17 | |
 
-**The zero-cost route** (OpenCode with a free hosted or local model for the agent and for Sentinel) is planned to cost nothing, and is still being tested end to end. If you take it, show that Step 00's fence tests and every drill pass on it.
+**The zero-cost route** (OpenCode with a free hosted or local model for the agent and for Sentinel, [set up here](set-up-opencode.md)) is planned to cost nothing, and is still being tested end to end. OpenCode is also [our pick for the security work](set-up-opencode.md#why-opencode-is-our-pick-for-security-work), whatever you pay. If you take this route, show that Step 00's fence tests and every drill pass on it.
 
 ## Bootcamp-only accounts
 

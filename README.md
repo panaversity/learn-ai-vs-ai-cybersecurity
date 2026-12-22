@@ -86,7 +86,9 @@ Sentinel is a serverless AI Worker: it wakes on every alert and on a schedule. E
 | Records | Neon with row-level security, pgvector | Cases, evidence and the audit trail per company; past incidents and runbooks searched by meaning |
 | People | Better Auth with organisations and roles | Analyst, approver and CISO roles; approvals in Claude or ChatGPT, and a Sentinel console as an MCP App |
 
-**The lab bridge.** Your practice bank runs on your laptop and opens no inbound port. A small TypeScript bridge inside the lab makes an outbound, authenticated connection to the company's watch desk, sends alerts up, and carries out only approved actions from a short allow-list (block an address, isolate a host, disable an account), each signed, checked and logged. [Sentinel's architecture](docs/sentinel-architecture.md) has the details and the scorecard Sentinel is graded on.
+**The lab bridge.** Your practice bank runs on your laptop and opens no inbound port. A small Go program inside the lab makes an outbound, authenticated connection to the company's watch desk, sends alerts up, and carries out only approved actions from a short allow-list (block an address, isolate a host, disable an account), each signed, checked and logged. [Sentinel's architecture](docs/sentinel-architecture.md) has the details and the scorecard Sentinel is graded on.
+
+**Two languages, each where it fits.** Sentinel is in **TypeScript**, because it is multi-tenant and runs on Cloudflare, where TypeScript is native. The lab bridge is in **Go**, because it is installed on the client's own network, where one file with nothing else to install is an advantage. ARTEX is written in Go too. Everything else you build is in TypeScript, and most steps where you write a program have an optional, ungraded exercise to build it again in Go ([Building in Go](docs/building-in-go.md)).
 
 ## Your client: Valmora Bank
 
@@ -121,7 +123,7 @@ Nothing physical is needed. Every router, switch and server is a small container
 
 Tested on an Apple Silicon Mac on 20 December 2026: the core lab started in seconds and used about 1.1 GB; with the servers, intrusion detection and Wazuh running, the whole lab used about 6.2 GB. **A laptop with 16 GB of memory is the target minimum**, with Wazuh run only in the steps that need it. Windows laptops (WSL2) and Intel Macs are still being tested. [The practice network](docs/the-practice-network.md) has the topology, the address plan and the test results.
 
-## How you work: only in Claude Desktop
+## How you work: Claude Desktop, with OpenCode for the security work
 
 You never type in a terminal. You create a **Claude project** for the bootcamp in Claude Desktop, add your fork's folder to it, and work in **one thread per step**: the chat to plan, ask and practise for defences, and the **Code** tab when commands must run. Claude runs every command, on the lab's Linux machine (WSL2 on Windows, Docker Desktop or OrbStack on a Mac), and you approve each one and ask Claude to explain it. You review, commit, tag and push in **GitHub Desktop**. [Working with Claude](docs/working-with-claude.md) shows the set-up.
 
@@ -129,11 +131,24 @@ You never type in a terminal. You create a **Claude project** for the bootcamp i
 
 1. **The scope guard.** A hook (`.claude/hooks/scope-guard.mjs`, ready-made) reads `SCOPE.md` and blocks any command aimed at an address outside the lab, whatever the prompt says. You test it in Step 00; you never edit it.
 2. **The allow and deny lists** in `.claude/settings.json` let only harmless read commands (the lab's status, logs, `git diff`, the tests) run without asking, and refuse commits, pushes, mass deletes, reading your secrets, and attack tools run directly on your laptop.
-3. **You approve every command** and ask Claude to explain it first. In a Raider drill, approving the written drill plan is the approval for the commands in it, and the hook and the allow-list still block anything outside the lab or the plan.
+3. **You approve every command** and ask Claude to explain it first. In a Raider drill, approving the written drill plan is the approval for the commands in it, and Raider still checks every command against the scope guard, inside a lab with no route out.
 4. **Claude never commits or pushes,** and never touches a real network.
 5. **The network enforces the scope.** The lab has no route out, so even a command that slips past the hook goes nowhere. One command, `lab/down.sh`, stops the whole lab in seconds.
 
-**Claude is the agent.** Every step is written and tested for Claude in Claude Desktop. **Codex** (OpenAI) and **OpenCode** (any model, including free and local ones) are optional alternatives; the same rails apply through each agent's own settings, and Sentinel and Raider run on Claude by default. Using two agents is encouraged: one attacks as Raider, the other defends as Sentinel, so the drills are truly AI against AI.
+**Two agents, each for what it does best.**
+
+- **Claude, in Claude Desktop,** for planning, networking, building Sentinel and writing up. Every step is written for it.
+- **[OpenCode](docs/set-up-opencode.md), for the cybersecurity work:** attacking your own lab, hunting, detection and response. We recommend it as the best coding agent for this work, because:
+  - **you choose the model,** so one company's safety checks can't stop a step you are allowed to do;
+  - **you stay on the model you picked,** instead of being moved to an older one mid-step;
+  - **it can run entirely on your laptop,** so logs and client evidence never leave your machine;
+  - **you can start for free,** with no card;
+  - **it is open source,** so you can inspect the tool that runs your commands;
+  - **its safety rails are ready in your fork.**
+
+[The full reasons, the limits and the set-up](docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work) are on one page. The OpenCode route is still being tested end to end, so pass its fence tests before any lab command. The same rails apply in both agents. **Codex** (OpenAI) is an optional alternative, and Sentinel and Raider run on Claude by default. Using two agents is encouraged: one attacks as Raider, the other defends as Sentinel, so the drills are truly AI against AI.
+
+> ⚠️ **Claude may switch models while you work.** Its safety checks are strict and sometimes step in even when you are defending. It doesn't mean you broke a rule. **[Set up OpenCode for the cybersecurity work](docs/set-up-opencode.md)** before you need it, read [what to do when Claude switches](docs/when-claude-switches-models.md), and see [the models that score best on security tests](docs/set-up-opencode.md#which-models-are-best-for-security-work).
 
 ### How the agent drives each tool
 
@@ -206,7 +221,7 @@ The book, *The AI Agent Factory*, covers how to govern and secure AI Workers and
 
 1. **Fork** [panaversity/learn-ai-vs-ai-cybersecurity](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity) to your own account.
 2. **Clone your fork** in GitHub Desktop (**File → Clone Repository**) and choose **For my own purposes**.
-3. **Create a Claude project** in Claude Desktop for the bootcamp, add your clone's folder to it, and start a thread for Step 00 ([how](docs/working-with-claude.md)).
+3. **Create a Claude project** in Claude Desktop for the bootcamp, add your clone's folder to it, and start a thread for Step 00 ([how](docs/working-with-claude.md)). Then [set up OpenCode](docs/set-up-opencode.md) for the security work.
 4. **Do [Step 00](step-00-ready-scoped-and-sworn/)**: the readiness checks, your signed pledge, the scope guard, the lab started and the emergency stop tested.
 5. **Keep your fork in sync** before each step: **Sync fork → Update branch** on GitHub, then **Fetch origin** and **Pull origin** in GitHub Desktop.
 6. **Work, tag and submit.** Tag each finished step `step-NN-done` in GitHub Desktop and push it. [SUBMITTING.md](SUBMITTING.md) has the rubric and the form.
@@ -219,7 +234,7 @@ Two skills come with your fork: the [work-checker](docs/work-checker.md), which 
 
 ### What it costs
 
-Every security tool in the default path is free, and Cloudflare's and Neon's free plans cover Sentinel. The tested route uses a paid Claude plan (Pro or above). Sentinel's model calls are the one running cost, kept small by a budget in every step. The optional OpenCode route with a free or local model is planned to cost nothing, and is still being tested end to end. [Costs and accounts](docs/costs-and-accounts.md) has the details, including why you use bootcamp-only Cloudflare and Neon accounts.
+Every security tool in the default path is free, and Cloudflare's and Neon's free plans cover Sentinel. The tested route uses a paid Claude plan (Pro or above). Sentinel's model calls are the one running cost, kept small by a budget in every step. The [OpenCode route with a free or local model](docs/set-up-opencode.md) is planned to cost nothing, and is still being tested end to end. [Costs and accounts](docs/costs-and-accounts.md) has the details, including why you use bootcamp-only Cloudflare and Neon accounts.
 
 ## Roadmap
 
@@ -358,7 +373,7 @@ The labs stay on free tools, but you should recognise the commercial ones.
 | Firewall | nftables, OPNsense | Cisco, Palo Alto Networks, Fortinet |
 | Vulnerability scanning | nmap scripts, Nuclei (OpenVAS optional) | Tenable Nessus, Qualys |
 | SOAR | the lab bridge's playbooks (Shuffle optional) | Cortex XSOAR, Splunk SOAR, Tines |
-| AI security model | Claude (and optional Codex or OpenCode) running Sentinel and Raider | Frontier models built for cyber defence, such as Google's [Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) (December 2026), which only vetted partners can use |
+| AI security model | Claude, or OpenCode with a model you choose, running Sentinel and Raider | Frontier models built for cyber defence, such as Google's [Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) (December 2026), which only vetted partners can use |
 
 Models like these will keep changing. What doesn't change is what you build around them: the scope rules, the approvals, the audit trail and the tests. Sentinel is built so that you can swap the model and run the same benchmark again (step 22).
 

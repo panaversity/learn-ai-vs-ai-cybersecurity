@@ -17,6 +17,8 @@ dist/
 .cloudflare/
 .wrangler/
 coverage/
+go/bin/
+go/out/
 
 # Lab runtime files
 lab/clab-*/

@@ -57,6 +57,8 @@ SPF, DKIM and DMARC on the lab's mail domain, and a triage tool that scores repo
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🛡️ **Best coding agent for the security work in this step: [OpenCode](../docs/set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; it can run free or entirely on your laptop; and its rails are ready in your fork ([all the reasons](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../step-00-ready-scoped-and-sworn/), instruction 10). Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 Mail claiming to be from Valmora's domain fails authentication unless it's genuine; the triage tool ranks the labelled lures well; a committed secret is caught before it lands and a leaked one is found; cloud keys can do only their job; and a vulnerable dependency is found and fixed.
@@ -136,21 +138,27 @@ Review the lab's cloud keys and scope each to only what it needs (for example a 
 Add a dependency with a known vulnerability and a vulnerable base image to a lab project. Run OSV-Scanner on the dependencies and Trivy on the image, show me the findings, then fix both and re-scan. Add these to FINDINGS.md.
 ```
 
-**9. AI versus AI drill.** Raider sends lures and probes the supply chain; your controls should hold.
+**9. Go further (optional, not graded).** Build the phishing-triage tool in Go.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Write go/cmd/mailtriage: it scores a reported email for the same signs as my TypeScript tool and answers block, warn or human-review. Parse mail with Go's net/mail and never open a link. Score it on the same labelled set, sentinel/test/samples/lures.jsonl, and compare its wrong answers with the TypeScript version's. If they differ, find out which one is right. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**10. AI versus AI drill.** Raider sends lures and probes the supply chain; your controls should hold.
 
 ```text
 Approve this drill: Raider writes convincing lures (to the lab mail server only) and looks for leaked secrets and vulnerable dependencies in a lab repo. Show me which lures the triage tool caught, which secrets gitleaks caught, and which dependencies the scanners caught. Record gaps in NOTES.md.
 ```
 
-**10. AI-closed check.** Read an email header with AI closed and say whether SPF and DKIM passed, whether DMARC would accept it, and whether the display name matches the real sender. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**11. AI-closed check.** Read an email header with AI closed and say whether SPF and DKIM passed, whether DMARC would accept it, and whether the display name matches the real sender. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
-**11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**12. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-21-email-cloud-and-supply-chain. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**12. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-21-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**13. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-21-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 

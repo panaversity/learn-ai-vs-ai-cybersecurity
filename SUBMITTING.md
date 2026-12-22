@@ -137,5 +137,6 @@ Talk, don't read. The grader may ask for a short live defence on a call. **Never
 
 - Re-read the step's README and ask Claude, in your thread for that step, to explain what is unclear.
 - Still stuck, or found a link that doesn't work? [Create an issue](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity/issues). Name the step in the title, say what you tried, and never paste a key, a password, a token or anything from a real system.
+- For the security work, the best coding agent is [OpenCode](docs/set-up-opencode.md) ([why](docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). If Claude switches to an older model or stops because of its safety checks, follow [Claude may switch models while you work](docs/when-claude-switches-models.md).
 - If a rail blocks something a step needs, that is a bug in the bootcamp: open an issue, don't work around it.
 - Issues are for questions only. Your work is submitted from your fork, through the form.

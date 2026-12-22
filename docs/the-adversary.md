@@ -58,7 +58,7 @@ Raider is a small agent loop that lives in a `raider/` folder in your fork. You 
 Three things keep it safe, and they are the lesson:
 
 - **It runs only inside the sealed lab.** The containerlab network has no route out (step 00's network seal), so Raider can reach Valmora's machines and nothing else.
-- **The scope guard is the backstop.** The `scope-guard` hook reads `SCOPE.md` and blocks any target outside the lab and any AI red-team tool outside the `valmora-airt` container, even if the loop asks for it. Belt and braces: the seal stops the packets, the hook stops the command.
+- **It checks every command before it runs.** The `scope-guard` hook sees only the commands your coding agent runs, not the ones Raider's own code starts. So Raider sends each command to the same guard itself, and runs it only if the guard says yes; a block, a question or an error means no. You prove it with tests that try to break out. Belt and braces: the seal stops the packets, the check stops the command.
 - **You approve the goal and the plan, then let it run.** You do not approve every command; that would not be an AOF. You approve what Raider is told to achieve and the plan it proposes, and then you watch it run autonomously and read its log afterwards. Every run ends in the loop: find, attack, fix, prove, detect ([the loop](the-loop.md)).
 
 You build Raider in step 15 and drive it harder each milestone, until the capstone (step 33), where it runs a full autonomous campaign against a second company and you score what Sentinel caught.
@@ -71,6 +71,7 @@ The real ARTEX was taken offline by its author in October 2026 after it was link
 
 - **Its techniques.** Walk the FBI's ATT&CK map below and the ASD and Canada reports, and for each technique say whether Raider can reproduce it in your lab and which of your rules would catch it.
 - **Its fingerprints.** Learn the signs of a live ARTEX or AOF console on a network you defend: an exposed operator console on an unexpected port (step 22 checks 8000 and 8080), high-frequency sequential requests, and unexpected outbound calls to AI model APIs. GitGuardian published fingerprints of exposed consoles; you use them to hunt, never to connect to one.
+- **Its language.** ARTEX is written in Go ([FBI](https://www.ic3.gov/CSA/2026/261113.pdf)), while you build Sentinel and the graded Raider in TypeScript, and the lab bridge in Go (step 15 has an optional Go version of Raider, so you can watch a Go attacker the way a defender meets one). The language decides how a program is shipped and run, not how clever it is: both spend most of their time waiting for a model and for tools. What changes for a defender is what lands on the machine. A Go program is usually one file that needs nothing else installed, so don't expect to see Node or Python running; hunt for the behaviour, and let allow-listing (step 20) stop any program nobody approved. [Building in Go](building-in-go.md) compares the two languages, and has optional exercises to build your other defensive tools in Go. Step 16 has you read a trusted Go tool, ffuf.
 - **Its own words.** Read the leaked attacker log (the 166 instructions, "high and critical only", "be thorough, miss nothing") as a defender: what in it would have shown up in your logs, and when.
 
 ## What the FBI and ASD add

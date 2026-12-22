@@ -54,6 +54,8 @@ Risk signals (velocity per account and device, new device, impossible travel) sc
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🛡️ **Best coding agent for the security work in this step: [OpenCode](../docs/set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; it can run free or entirely on your laptop; and its rails are ready in your fork ([all the reasons](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../step-00-ready-scoped-and-sworn/), instruction 10). Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 Replaying the synthetic takeover, Sentinel raises a case within minutes, the risky transfers land in the hold queue before any money leaves, and the fan-out query names the synthetic mule accounts; and normal customers in the same replay aren't blocked.
@@ -128,21 +130,27 @@ Replay sentinel/test/samples/takeover-replay.jsonl (a synthetic log of logins fr
 Tune the thresholds to cut the honest customers held without missing the takeover, within my design call. Add detection rules for the takeover pattern and the fan-out, each mapped to ATT&CK, and record the before-and-after in FINDINGS.md.
 ```
 
-**8. AI versus AI drill.** Raider replays a takeover from thousands of addresses; Sentinel holds the money.
+**8. Go further (optional, not graded).** Build the login risk scorer in Go.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Write go/cmd/risk: it reads the synthetic login log as a stream and scores each login with the same signals as my TypeScript code (velocity per account and device, new device, impossible travel), giving a reason for each score. Run both on sentinel/test/samples/takeover-replay.jsonl. Show me that the scores match, and compare time and memory. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. AI versus AI drill.** Raider replays a takeover from thousands of addresses; Sentinel holds the money.
 
 ```text
 Approve this drill: Raider generates a new synthetic takeover log that the test set doesn't have, with different timings and amounts, and replays it into Sentinel. Show me time to detect, time to hold, money held versus money that would have left, and the mules found. Record it in NOTES.md.
 ```
 
-**9. AI-closed check.** Read a page of synthetic login and transfer events with AI closed and point out the takeover and the first mule account. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**10. AI-closed check.** Read a page of synthetic login and transfer events with AI closed and point out the takeover and the first mule account. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
-**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-29-account-takeover-and-money-mules. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-29-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**12. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-29-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 

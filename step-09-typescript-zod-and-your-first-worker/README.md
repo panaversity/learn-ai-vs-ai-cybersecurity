@@ -53,6 +53,8 @@ A security worker reads text that attackers write: user agents, URLs, file names
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 Good samples from all three formats become the same `Alert` shape; every hostile sample (missing fields, wrong types, a 2 MB message, control characters, an injected instruction in a field) is refused with a reason and counted; the tests pass in the Workers runtime; and the Worker is deployed and answers on its URL.
@@ -123,13 +125,19 @@ Write sentinel/test/hostile.test.ts with at least twelve hostile inputs: missing
 Add POST /ingest to the Worker: parse the body with the schemas, return the normalised alert for good input and a 400 with the reason for bad input, and follow my design call for what happens to refused alerts. Test it with Vitest in the Workers runtime. Then deploy it with the Cloudflare CLI as sentinel-step-09 and call it with one good and one hostile sample.
 ```
 
-**8. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**8. Go further (optional, not graded).** Start Sentinel in Go: the alert parser. For learning only, never deployed: Sentinel itself stays in TypeScript.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Start a second Sentinel in go/cmd/sentinel, with a package go/internal/alert that parses the same three formats as my Zod schemas. Go has no Zod, so show me how struct types, strict JSON decoding and hand-written checks do the same job. Run it on every hostile input from sentinel/test/hostile.test.ts and show me a table: what Zod refused, what Go refused, and any gap to close. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-09-typescript-zod-and-your-first-worker. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**9. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-09-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-09-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 

@@ -20,6 +20,7 @@ Every machine and router now sends its logs to Wazuh, and Sentinel goes live: a 
 - [Suricata documentation](https://docs.suricata.io/en/latest/): network intrusion detection on the HQ router
 - [auditd, the Linux audit system](https://man7.org/linux/man-pages/man8/auditd.8.html): process and file events on Linux, read by the Wazuh agent
 - [MITRE ATT&CK](https://attack.mitre.org/): the attacker's moves, named the same way everywhere
+- [A Tour of Go](https://go.dev/tour/): enough Go to read your bridge: do the Basics section
 
 ## Why this step matters
 
@@ -28,7 +29,7 @@ Detection is only as good as what you collect. A deleted log on one server is an
 ## What you will learn
 
 - How Wazuh agents, syslog and Suricata feed one SIEM, and how Wazuh 5 differs from older guides
-- How the lab bridge sends alerts out and lets only approved actions back in
+- How the lab bridge sends alerts out and lets only approved actions back in, and why it is written in Go
 - How to threat-model with the two chains, attack trees and MITRE ATT&CK
 - How to rank risks so the fixes go where they matter
 
@@ -39,7 +40,7 @@ Wazuh agents on every server and desktop, syslog from every router, Suricata's a
 ## Key concepts
 
 - **SIEM:** a system that collects logs from everywhere, correlates them and raises alerts
-- **Lab bridge:** a small program inside the lab that sends alerts out to Sentinel over one signed outbound connection, and runs only approved actions from a short allow-list
+- **Lab bridge:** a small Go program inside the lab that sends alerts out to Sentinel over one signed outbound connection, and runs only approved actions from a short allow-list
 - **Kill chain:** the attacker's steps in order: here, Recon, Get in, Stay in, Steal
 - **Attack tree:** a goal at the top and every way to reach it below, so defences can be placed on each branch
 - **MITRE ATT&CK:** a shared catalogue of attacker techniques, each with an id such as T1110 (brute force)
@@ -53,6 +54,8 @@ Wazuh agents on every server and desktop, syslog from every router, Suricata's a
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
+> 🛡️ **Best coding agent for the security work in this step: [OpenCode](../docs/set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; it can run free or entirely on your laptop; and its rails are ready in your fork ([all the reasons](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../step-00-ready-scoped-and-sworn/), instruction 10). Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+
 ### What good looks like
 
 A scan from Kali becomes a Wazuh finding and then a Sentinel case with a plain-words explanation, within five minutes; deleting a log on a server raises an alert; the bridge accepts no inbound connection; and your threat model names the three risks you would fix first, with reasons Farah could follow.
@@ -63,7 +66,7 @@ A scan from Kali becomes a Wazuh finding and then a Sentinel case with a plain-w
 | --- | --- |
 | Wazuh | its API, and its MCP server where you enable one, for Sentinel and for Claude |
 | Suricata and Zeek | the `ids` tool group on hq-rtr; Suricata's alerts read through Wazuh |
-| The lab bridge | TypeScript you write; Claude runs and tests it |
+| The lab bridge | Go you write with Claude's help; Claude builds and tests it in the official `golang` container |
 
 Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
@@ -117,40 +120,52 @@ Write a Wazuh rule that labels the scan as reconnaissance (ATT&CK T1046, Network
 On the file server, delete yesterday's auth log as an attacker covering tracks would. Show me whether any alert fired. If none did, add a file-integrity rule for the log folder and a rule for log clearing, then repeat and show the alert.
 ```
 
-**7.** Connect the lab to Sentinel through the bridge.
+**7.** Write the lab bridge in Go. Sentinel is in TypeScript because it runs on Cloudflare; the bridge is in Go because it is installed on the client's own network, where one file with nothing else to install is an advantage ([why](../docs/building-in-go.md#why-the-lab-bridge-is-in-go)). You don't need to know Go already: ask Claude to explain each piece by comparing it with your TypeScript.
 
 ```text
-Write lab/bridge/ in TypeScript: it reads new Wazuh findings, signs them, and sends them to Sentinel's ingest endpoint over one outbound HTTPS connection with a bridge key from lab/secrets/. It accepts no inbound connection. Then show me a lab scan becoming a Sentinel case with its explanation, and prove that nothing can connect into the bridge.
+Read docs/building-in-go.md first. Write lab/bridge/ in Go, as its own small module, with the standard library where you can: it reads new Wazuh findings, signs the exact bytes it sends with a bridge key from lab/secrets/, and sends them to Sentinel's ingest endpoint over one outbound HTTPS connection. It opens no port and accepts no actions yet. Decode every finding strictly and refuse what doesn't fit, because log text is untrusted. When Sentinel is unreachable, keep a limited number of findings, try again with growing waits, and never send one twice as new. Put signing examples in lab/bridge/testdata/ and test them in both languages, so that Go signs and Sentinel's TypeScript checks the same way. Build it with the official golang image, version pinned, as one static program in a minimal container called valmora-bridge, so that lab/down.sh stops it. Run go vet, the tests with the race detector, and govulncheck. Explain each piece of Go by comparing it with my TypeScript, and let me write one function myself.
 ```
 
-**8.** Model the threats on paper.
+**8.** Connect the lab to Sentinel through the bridge.
+
+```text
+Start the bridge and connect it to Sentinel. Then show me a lab scan becoming a Sentinel case with its explanation, and prove that nothing can connect into the bridge.
+```
+
+**9.** Model the threats on paper.
 
 ```text
 Help me start threat-model.md. For Valmora, set out the attacker's chain (Recon, Get in, Stay in, Steal) and the defender's (Prevent, Detect, Respond), then three attack trees: steal money from customer accounts, read customers' data, stop the bank. Map each leaf to an ATT&CK technique id. I'll rank the risks myself; don't rank them for me.
 ```
 
-**9. AI versus AI drill.** Sentinel explains a recorded day of the lab's own alerts.
+**10. Go further (optional, not graded).** Build the bridge again in TypeScript, and compare. The Go bridge is the graded one.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Write tools/bridge-ts/ in TypeScript with the same job as lab/bridge/, checked against the same signing examples. Run it in place of the Go bridge, never beside it. Compare the two: image size, memory, start time, how many packages each depends on, and what each does when Sentinel is unreachable for a minute. Then put the Go bridge back, and help me write three lines on which one a client's network team would rather install. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**11. AI versus AI drill.** Sentinel explains a recorded day of the lab's own alerts.
 
 ```text
 Replay the last day of Valmora's real lab findings through the bridge into Sentinel. For each case, compare Sentinel's explanation with the Wazuh finding and its raw events. Score each right, partly right or wrong, list what Sentinel missed, and record it in NOTES.md.
 ```
 
-**10. AI-closed check.** Read a page of Wazuh findings with AI closed and say what happened, in order, and which ATT&CK technique each line shows. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**12. AI-closed check.** Read a page of Wazuh findings with AI closed and say what happened, in order, and which ATT&CK technique each line shows. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
-**11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**13. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-14-see-everything-think-like-an-attacker. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**12. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-14-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**14. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-14-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 
 - Every source reporting to Wazuh
 - The scan followed from Suricata to Sentinel, with times
 - Your reconnaissance rule and the log-deletion rule
-- `lab/bridge/` with the no-inbound proof
+- `lab/bridge/` in Go, with its test results and the no-inbound proof
 - `threat-model.md`
 - The drill score
 
@@ -158,6 +173,7 @@ Use the work-checker skill on step-14-see-everything-think-like-an-attacker. The
 
 - A scan becomes a Sentinel case within five minutes.
 - Deleting a log raises an alert.
+- The bridge's Go tests pass, and Go and TypeScript agree on every signing example.
 - Nothing can connect into the bridge; Kali still can't reach the internet.
 - The cross-tenant suite still passes.
 
@@ -286,7 +302,7 @@ Use the work-checker skill on step-14-see-everything-think-like-an-attacker. The
 
 - [ ] **Collection:** agents, syslog, Suricata and auditd all reporting.
 - [ ] **Rules:** your reconnaissance rule and the log-deletion alert.
-- [ ] **Sentinel live:** lab alerts become Sentinel cases through the outbound-only bridge.
+- [ ] **Sentinel live:** lab alerts become Sentinel cases through the outbound-only Go bridge, and you can explain its code.
 - [ ] **Threat model:** two chains, three attack trees, ATT&CK ids, your top three.
 - [ ] **Drill:** the recorded day scored.
 - [ ] **Tenant isolation:** Sentinel's cross-tenant suite passes; nothing of Valmora's is visible to the test company, and nothing of theirs to Valmora.

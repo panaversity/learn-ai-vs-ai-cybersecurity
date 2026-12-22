@@ -28,7 +28,7 @@ Taught in Step 00 and checked in every step:
 
 Every step is written for Claude. For the cybersecurity work we recommend **OpenCode** as the best coding agent: you choose the model, it can run free or on your laptop, and it is open source ([all the reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Codex** (OpenAI, in the Codex app or ChatGPT's desktop app) is optional. Both read `AGENTS.md`, and the prompts are plain enough to work in them, but the rails must be in place before you use them in the lab.
 
-- **OpenCode:** the rails are ready-made in `.opencode/`. Follow [Set up OpenCode for cybersecurity work](set-up-opencode.md) and run its fence tests.
+- **OpenCode:** follow [Set up OpenCode for cybersecurity work](set-up-opencode.md). You add a short settings file of your own, then run the fence tests. The scope guard doesn't run in OpenCode, so you check every target yourself.
 - **Codex, or any other agent:** you set them up in its own settings: a scope check before every shell command that calls `.claude/hooks/scope-guard.mjs`, the same deny-list (no attack tools on the laptop, no commits or pushes), and approval for every command.
 
 The guard reads one JSON object, in the shape Claude Code sends: `{"tool_name": "Bash", "tool_input": {"command": "..."}}`. The tool name must be exactly `Bash`, whatever the other agent calls its shell, because the guard lets every other tool name through. Exit code 0 with no output means allow, exit code 0 with a JSON answer saying `ask` means the command waits for you, and anything else means stop.

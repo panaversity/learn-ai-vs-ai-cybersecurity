@@ -40,7 +40,7 @@ Claude does these with you in Step 00, and you approve each command:
 
 ## OpenCode, for the security work
 
-Install OpenCode as well. We recommend it as the best coding agent for the cybersecurity work: you choose the model, it can run free or entirely on your laptop, and its rails are ready in your fork ([all the reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). [Set it up](set-up-opencode.md) and pass its fence tests before you use it in the lab.
+Install OpenCode as well. We recommend it as the best coding agent for the cybersecurity work: you choose the model, and it can run free or entirely on your laptop ([all the reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). [Set it up](set-up-opencode.md) and pass its fence tests before you use it in the lab.
 
 ## Optional extras
 

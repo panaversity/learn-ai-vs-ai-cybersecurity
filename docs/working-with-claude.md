@@ -26,9 +26,9 @@ You do this whole bootcamp by talking to Claude in **Claude Desktop**. You never
 
 ## OpenCode for the security work, and other agents
 
-**We recommend OpenCode as the best coding agent for the cybersecurity work.** You choose the model, so one company's safety checks can't stop allowed work. It can run free or entirely on your laptop, it is open source, and its rails are ready in your fork. [Read all the reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work), then [set it up](set-up-opencode.md) before the lab work begins.
+**We recommend OpenCode as the best coding agent for the cybersecurity work.** You choose the model, so one company's safety checks can't stop allowed work. It can run free or entirely on your laptop, and it is open source. [Read all the reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work), then [set it up](set-up-opencode.md) before the lab work begins.
 
-Codex is optional ([how the agent drives tools](how-the-agent-drives-tools.md#other-agents)). With any other agent, put the same rails in its own settings and show that the Step 00 fence tests pass before you use it in the lab.
+Codex is optional ([how the agent drives tools](how-the-agent-drives-tools.md#other-agents)). With any other agent, set the same limits in its own settings, check every target yourself, and show that the Step 00 fence tests pass before you use it in the lab.
 
 ## Commands you'll see Claude use
 

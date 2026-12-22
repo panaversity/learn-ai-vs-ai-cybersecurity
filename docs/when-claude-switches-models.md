@@ -4,7 +4,7 @@
 
 **You are here to learn to defend, and the checks can still stop you.** Claude's models are strict about safety. Attack and defence use the same words, tools and logs: to write a detection rule you describe the attack, and to prove a fix you run the attack again in your own lab. An automatic check can't always tell a defender from an attacker, so it sometimes steps in even when you are defending.
 
-**So the best coding agent for the cybersecurity work is [OpenCode](set-up-opencode.md),** with a model you choose, hosted or on your own laptop ([our reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). [Set it up with its rails first](set-up-opencode.md): the model changes, the rules don't. Claude stays a good choice for the rest: planning, networking, building Sentinel and writing up, and for security work whenever the checks don't get in the way.
+**So the best coding agent for the cybersecurity work is [OpenCode](set-up-opencode.md),** with a model you choose, hosted or on your own laptop ([our reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). [Set it up with its limits first](set-up-opencode.md): the model changes, the rules don't. Claude stays a good choice for the rest: planning, networking, building Sentinel and writing up, and for security work whenever the checks don't get in the way.
 
 *Checked on 22 December 2026. Models, free offers and safety checks change often, so follow the links for today's facts.*
 
@@ -51,7 +51,7 @@ The checks can't see that the target is a practice bank on your laptop. Anthropi
 
 ## Keep working in OpenCode, for free
 
-**[OpenCode](https://opencode.ai/desktop) is a coding agent like Claude Code.** It works in your fork's folder with many models, including free ones and ones that run entirely on your laptop, with no card and no subscription. Your fork has ready-made rails for it: the same scope guard, the same refusals, and a question before every command.
+**[OpenCode](https://opencode.ai/desktop) is a coding agent like Claude Code.** It works in your fork's folder with many models, including free ones and ones that run entirely on your laptop, with no card and no subscription. You give it a short settings file first, so that it asks before every command and refuses the dangerous ones. The scope guard doesn't run there, so you check every target yourself.
 
 **[Set up OpenCode for cybersecurity work](set-up-opencode.md)** has everything:
 

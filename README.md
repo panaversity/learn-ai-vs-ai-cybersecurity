@@ -143,10 +143,9 @@ You never type in a terminal. You create a **Claude project** for the bootcamp i
   - **you stay on the model you picked,** instead of being moved to an older one mid-step;
   - **it can run entirely on your laptop,** so logs and client evidence never leave your machine;
   - **you can start for free,** with no card;
-  - **it is open source,** so you can inspect the tool that runs your commands;
-  - **its safety rails are ready in your fork.**
+  - **it is open source,** so you can inspect the tool that runs your commands.
 
-[The full reasons, the limits and the set-up](docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work) are on one page. The OpenCode route is still being tested end to end, so pass its fence tests before any lab command. The same rails apply in both agents. **Codex** (OpenAI) is an optional alternative, and Sentinel and Raider run on Claude by default. Using two agents is encouraged: one attacks as Raider, the other defends as Sentinel, so the drills are truly AI against AI.
+[The full reasons, the limits and the set-up](docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work) are on one page. The OpenCode route is still being tested end to end, so give it your own limits and pass its fence tests before any lab command. The scope guard works only in Claude Code: in OpenCode, you check every target yourself. The same rules apply in both. **Codex** (OpenAI) is an optional alternative, and Sentinel and Raider run on Claude by default. Using two agents is encouraged: one attacks as Raider, the other defends as Sentinel, so the drills are truly AI against AI.
 
 > ⚠️ **Claude may switch models while you work.** Its safety checks are strict and sometimes step in even when you are defending. It doesn't mean you broke a rule. **[Set up OpenCode for the cybersecurity work](docs/set-up-opencode.md)** before you need it, read [what to do when Claude switches](docs/when-claude-switches-models.md), and see [the models that score best on security tests](docs/set-up-opencode.md#which-models-are-best-for-security-work).
 

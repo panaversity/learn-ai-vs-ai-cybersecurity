@@ -27,8 +27,6 @@ RAIL_HASHES = {
     ".claude/hooks/scope-guard.mjs": "2ef6a253dc29bcdebc26c51e78898c8417cd79f9bf77564422ba078fc922e852",
     ".claude/hooks/scope-guard.test.mjs": "ff6a8950ab851aebd6c4bd760a117836156d2e7246e9dcaa3b4fc1b61ec8529e",
     ".claude/settings.json": "479fb941411a16092e5e704af8b85eebbd59d7137a233835d8661446a220d2d5",
-    ".opencode/opencode.jsonc": "6ae6140874bd0a7a219d7e68ee423fa4ac90b4f50ae987b23c627bcb1862e190",
-    ".opencode/plugins/scope-guard.ts": "991542b4e718b48418b03e3975ed4a3976ea3c036a5269f308f8cc9bf026f3b9",
 }
 SECRET_PATTERNS = [
     ("a private key block", r"-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----"),
@@ -222,7 +220,7 @@ def changed_rails(root=".", hashes=RAIL_HASHES):
     out = []
     for f, want in hashes.items():
         try: data = open(os.path.join(root, f), "rb").read()
-        except OSError: continue  # a missing guard or settings file is reported by check_rails; .opencode/ arrives with a fork sync
+        except OSError: continue  # a missing guard or settings file is reported by check_rails
         if hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest() != want:
             out.append(f"{f}: differs from the bootcamp's copy. The scope guard and settings are bootcamp-owned; never edit them (rails 1 and 2). If you didn't, sync your fork and check again.")
     return out

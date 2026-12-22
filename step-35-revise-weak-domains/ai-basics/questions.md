@@ -4,7 +4,7 @@
 
 Forty questions on Domain 1 of CompTIA SecAI+ (CY0-001), *Basic AI concepts related to cybersecurity*, which is 17% of that exam and of PCCD-F Paper S. They follow the exam's own three objectives: **1.1** AI types and techniques (questions 1 to 16), **1.2** data security for AI (17 to 28) and **1.3** security through the AI life cycle (29 to 40). They are for learning, so they aren't timed or graded, and none comes from a real exam.
 
-Ask Claude: *"Use the practice-questions skill on step-35-revise-weak-domains/ai-basics."* It asks them one at a time and explains each answer. Don't open `answers.md` first.
+Ask your agent: *"Use the practice-questions skill on step-35-revise-weak-domains/ai-basics."* It asks them one at a time and explains each answer. Don't open `answers.md` first.
 
 **1.** A hospital blocks logins with a list of rules its staff wrote. A vendor offers a system that works out the rules from past logins. What makes the vendor's system machine learning?
 

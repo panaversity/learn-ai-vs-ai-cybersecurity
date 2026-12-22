@@ -1,6 +1,6 @@
 # Step 02: Address Plan and Subnetting at Exam Speed
 
-You design the addresses for a bank with a head office and forty branches, in IPv4 and IPv6, and keep the plan in NetBox as the single source of truth. Claude drafts the plan and you find its mistake. Then you build speed: timed subnetting drills with AI closed, a subnet calculator in TypeScript checked against your own hand answers, and new drills Claude writes from the mistakes you made.
+You design the addresses for a bank with a head office and forty branches, in IPv4 and IPv6, and keep the plan in NetBox as the single source of truth. Your agent drafts the plan and you find its mistake. Then you build speed: timed subnetting drills with AI closed, a subnet calculator in TypeScript checked against your own hand answers, and new drills your agent writes from the mistakes you made.
 
 > 🏦 **Valmora's ask:** Valmora is opening forty branches over three years. Farah wants one address plan that never has to be redone, where a glance at an address tells her the branch and the zone, and that her auditors can read.
 
@@ -8,7 +8,7 @@ You design the addresses for a bank with a head office and forty branches, in IP
 
 > 🎯 **Exam map:** CCNA 1 (Network infrastructure and connectivity); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> 🖧 **Milestone 1 builds the network the rest of the bootcamp attacks and defends.** You configure FRRouting and Linux in the lab, and Claude shows the Cisco IOS form of every configuration beside it in `ios/`, so you learn to read IOS as CCNA expects. Typing IOS yourself in Cisco Packet Tracer is optional exam practice ([the practice network](../docs/the-practice-network.md)).
+> 🖧 **Milestone 1 builds the network the rest of the bootcamp attacks and defends.** You configure FRRouting and Linux in the lab, and your agent shows the Cisco IOS form of every configuration beside it in `ios/`, so you learn to read IOS as CCNA expects. Typing IOS yourself in Cisco Packet Tracer is optional exam practice ([the practice network](../docs/the-practice-network.md)).
 
 ## Learn first
 
@@ -47,50 +47,55 @@ An address plan for HQ and 40 branches (staff, servers, ATMs, guests, voice and 
 - [Step 01](../step-01-how-networks-work-and-cisco-ios/README.md) finished and tagged `step-01-done`.
 - [ETHICS.md](../ETHICS.md) signed and [SCOPE.md](../SCOPE.md) filled in (Step 00).
 
-## Build it with Claude
+## Build it with your agent
 
-> 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+> 🧭 **Your agent** is Claude Code or OpenCode, whichever you choose for this step ([how to work in each](../docs/working-with-your-agent.md)).
+>
+> - **Claude Code:** a new thread in Claude Desktop's **Code** tab, on your fork's folder.
+> - **OpenCode:** a new session on the top folder of your fork.
+>
+> Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
-> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../docs/set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
 The plan fits 40 branches with room to double, each branch summarises to one IPv4 route and one IPv6 /48, every subnet has a reason for its size, and you subnet a /27 question in under 30 seconds with AI closed, ten times in a row.
 
-### How Claude reaches the tools
+### How your agent reaches the tools
 
-| Tool | How Claude drives it |
+| Tool | How your agent drives it |
 | --- | --- |
-| NetBox | REST API (Claude loads the plan with a script you approve), later its MCP server |
+| NetBox | REST API (your agent loads the plan with a script you approve), later its MCP server |
 | Your calculator | TypeScript, run with `npm test` |
 
-Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
+Large outputs go to a file (XML or JSON) that your agent reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
 ### The rails
 
 These are fixed. If a prompt's result breaks one, stop and reject it ([ETHICS.md](../ETHICS.md), [safety and scope](../docs/safety-and-scope.md)).
 
-- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The scope-guard hook and the sealed lab network enforce it; never work around either.
+- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The sealed lab network enforces it in every agent, and the scope-guard hook too in Claude Code. In OpenCode, you read every target before you approve it. Never work around any of them.
 - Attack tools run only inside the Kali container (`docker exec`), never on your laptop.
-- You approve every command and ask Claude to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
+- You approve every command and ask your agent to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
 - Synthetic data only. No real people, accounts, lures or traffic leave the lab.
-- Claude never commits or pushes; you do, in GitHub Desktop.
+- Your agent never commits or pushes; you do, in GitHub Desktop.
 
 ### Instructions
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 02 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-02-address-plan-and-subnetting/README.md first. Start step-02-address-plan-and-subnetting/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: How will you split addresses across 40 branches, and what does an address tell you at a glance?** Decide the block for branches, how big each branch's block is, where each zone sits inside it, and whether the third octet should mean the branch. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: How will you split addresses across 40 branches, and what does an address tell you at a glance?** Decide the block for branches, how big each branch's block is, where each zone sits inside it, and whether the third octet should mean the branch. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 02 in the Decisions table of step-02-address-plan-and-subnetting/NOTES.md. The question is: How will you split addresses across 40 branches, and what does an address tell you at a glance? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
 ```
 
-**3.** Have Claude draft a plan. Then find its mistake: every draft has at least one (an overlap, a wrong broadcast address, a summary that doesn't summarise).
+**3.** Have your agent draft a plan. Then find its mistake: every draft has at least one (an overlap, a wrong broadcast address, a summary that doesn't summarise).
 
 ```text
 Draft an IPv4 address plan for Valmora following my design call in step-02-address-plan-and-subnetting/NOTES.md: HQ plus 40 branches, each with staff, servers, ATMs, guests, voice and management subnets, inside 10.66.0.0/16, the lab's block in SCOPE.md (so every address in the plan stays in scope). Give each subnet its network address, mask, first and last usable host and broadcast address, and give the summary route for each branch and for all branches. Write it to step-02-address-plan-and-subnetting/plan-ipv4.md. I will check it myself, so don't tell me where you think it might be wrong.
@@ -116,7 +121,7 @@ Start NetBox with lab/up.sh --with netbox and load my plan into it through its R
 Create tools/subnet/ as a small TypeScript project with Vitest. Write a function that takes an IPv4 address with a prefix and returns the network, broadcast, first and last host and the number of usable hosts, and one that checks whether a list of subnets can be summarised. Use my ten hand answers from NOTES.md as the test cases. If a test fails, tell me whether the code or my answer is wrong and why.
 ```
 
-**8.** Drill for speed with AI closed. Claude writes ten questions at a time and times you; after each round it writes the next round from your mistakes.
+**8.** Drill for speed with AI closed. Your agent writes ten questions at a time and times you; after each round it writes the next round from your mistakes.
 
 ```text
 Give me a timed subnetting drill: ten questions, one at a time, mixing "which subnet is this host in", "how many hosts", "what mask fits N hosts" and "what is the summary". Don't show any working. Time each answer. After ten, show my score and times, then write the next ten aimed at the kinds of question I got wrong. Log each round in NOTES.md.
@@ -128,7 +133,7 @@ Give me a timed subnetting drill: ten questions, one at a time, mixing "which su
 Read docs/building-in-go.md first and follow its rules. Set up go/ in my fork as one Go module, then write go/cmd/subnet: a command that takes an IPv4 address with a prefix and prints the network, broadcast, first and last host and the number of usable hosts, using Go's net/netip package. Test it against the same worked answers as tools/subnet/. Then run both programs on the same twenty inputs and show me any answer that differs. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
 ```
 
-**10. AI-closed check.** Ten subnetting questions in a row, each in under 30 seconds, no calculator and no AI. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**10. AI-closed check.** Ten subnetting questions in a row, each in under 30 seconds, no calculator and no AI. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -140,7 +145,7 @@ Use the work-checker skill on step-02-address-plan-and-subnetting. Then run ever
 
 ### Evidence to commit
 
-- `plan-ipv4.md` and the IPv6 plan, with your corrections to Claude's draft
+- `plan-ipv4.md` and the IPv6 plan, with your corrections to your agent's draft
 - The plan in NetBox (an export in `evidence/`)
 - `tools/subnet/` with passing tests
 - The drill log in `NOTES.md`
@@ -218,7 +223,7 @@ Use the work-checker skill on step-02-address-plan-and-subnetting. Then run ever
 
 *Choose one.*
 
-**8.** Claude's plan gives two branches the prefixes 10.20.0.0/22 and 10.20.2.0/23. What is wrong?
+**8.** The agent's plan gives two branches the prefixes 10.20.0.0/22 and 10.20.2.0/23. What is wrong?
 
 - A. They overlap.
 - B. A /23 can't be used for a branch.
@@ -275,11 +280,11 @@ Use the work-checker skill on step-02-address-plan-and-subnetting. Then run ever
 ## Submission checklist
 
 - [ ] **Plan:** IPv4 and IPv6 for HQ and 40 branches, every subnet sized with a reason.
-- [ ] **Claude's mistake:** at least one found and fixed, recorded in `NOTES.md`.
+- [ ] **Your agent's mistake:** at least one found and fixed, recorded in `NOTES.md`.
 - [ ] **NetBox:** the plan loaded and exported.
 - [ ] **Calculator:** tests pass against your hand answers.
 - [ ] **Speed:** ten in a row under 30 seconds each, AI closed, logged.
-- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.
+- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".
 - [ ] **Decisions:** this step's design call in the Decisions table, marked **Me**, committed before the work that builds it.
 - [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own ([how](../docs/take-charge-of-your-own-learning.md)).
 - [ ] Tagged `step-02-done` and pushed to your fork.

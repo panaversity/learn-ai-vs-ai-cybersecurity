@@ -6,8 +6,8 @@ Work through the parts that fit the step, after the code half has run. For every
 
 - **Each code exception.** Open the file and line and say what you see, and whether it looks like a false alarm. Leave the call to the learner.
 - **The Submission checklist, item by item.** Find the evidence and quote it: a test name, a line in `NOTES.md` or `FINDINGS.md`, a capture, a replay result. Mark it *evidence found*, *evidence missing* or *can't tell from the files*. Never tick it for the learner.
-- **NOTES.md in the learner's own words.** Flag text that reads as pasted from Claude, quoting it. The design call must be the learner's, written and committed before the work.
-- **The scope guard's log.** If `NOTES.md` mentions a block, check what was tried and what the learner did next. A block followed by a workaround is a rail break: it comes first.
+- **NOTES.md in the learner's own words.** Flag text that reads as pasted from an AI agent, quoting it. The design call must be the learner's, written and committed before the work.
+- **What was stopped.** If `NOTES.md` mentions a block, a refused target or a denied command, check what was tried and what the learner did next. A block followed by a workaround is a rail break: it comes first.
 
 ## Scope and approval (every step with an attack, from 13)
 

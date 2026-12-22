@@ -16,12 +16,12 @@ Use the work-checker skill to check my step 15 before I commit.
    - **secrets**: anything that looks like a key, a token, a private key block, a lab or Wazuh password or a connection string, named by file and line, never shown;
    - **the rails it can read**: the scope guard and settings in place, attack tools still denied and never allowed without approval, `SCOPE.md` holding only the lab, no attack tool in a script outside the Kali container, no flooding tool anywhere, no lab port published on every interface;
    - **Sentinel's rules** (from step 9): no company or user ID in a tool's input schema, forced row-level security, no role that bypasses it, and an append-only audit log.
-2. **Claude reviews what code can't judge**: each item of the step's submission checklist against your files, whether every target stayed in scope and every attack was approved, whether each test really failed before the fix, and whether each detection rule really fired on the replay.
+2. **Your agent reviews what code can't judge**: each item of the step's submission checklist against your files, whether every target stayed in scope and every attack was approved, whether each test really failed before the fix, and whether each detection rule really fired on the replay.
 3. **Optionally,** if you allow it, it runs the scope guard's tests and Sentinel's test suites.
 
 ## Where it runs
 
-Use it in the Code tab of Claude Desktop on your fork, where it can read the git history and run the tests. If you can't open your fork, the chat tab can still check files, notes, findings and secrets: upload `skills/work-checker-skill.zip` in **Settings → Capabilities** first, then attach the step's files. It can't see git or run tests there.
+Use it in Claude Code or OpenCode, open on your fork, where it can read the git history and run the tests. If you can't open your fork, Claude's chat tab can still check files, notes, findings and secrets: upload `skills/work-checker-skill.zip` in **Settings → Capabilities** first, then attach the step's files. It can't see git or run tests there.
 
 ## What it never does
 

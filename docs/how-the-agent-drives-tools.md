@@ -1,6 +1,6 @@
 # How the agent drives each tool
 
-An AI coding agent is not a connector to every product. It reaches a tool in one of four ways, and each step's **How Claude reaches the tools** table says which one it uses, so you know how Claude gets to a tool before you ask it to.
+An AI coding agent is not a connector to every product. It reaches a tool in one of four ways, and each step's **How your agent reaches the tools** table says which one it uses, so you know how your agent gets to a tool before you ask it to.
 
 | Way | How the agent uses it | Tools in this bootcamp |
 | --- | --- | --- |
@@ -22,18 +22,21 @@ Taught in Step 00 and checked in every step:
 ## Where each agent keeps its settings
 
 - **Claude Code** (the Code tab): MCP servers in `.mcp.json` at the fork's root, permissions and hooks in `.claude/settings.json`. This repo ships the settings; you add MCP servers as the steps say.
-- **Every attack tool** runs only inside the lab's Kali container: `docker exec clab-valmora-kali <tool> ...`. The scope guard checks every target ([safety and scope](safety-and-scope.md)).
+- **OpenCode:** permissions, and MCP servers under [`mcp.servers`](https://opencode.ai/docs/mcp-servers/), in your own `~/.config/opencode/opencode.json`, outside your fork ([set it up](set-up-opencode.md#4-put-your-own-limits-on-opencode)). Put a token in an environment variable (`{env:NAME}`), never in the file.
+- **Every attack tool** runs only inside the lab's Kali container: `docker exec clab-valmora-kali <tool> ...`. In Claude Code the scope guard checks every target; in OpenCode you do ([safety and scope](safety-and-scope.md)).
 
-## Other agents
+## Claude Code, OpenCode and other agents
 
-Every step is written for Claude. For the cybersecurity work we recommend **OpenCode** as the best coding agent: you choose the model, it can run free or on your laptop, and it is open source ([all the reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Codex** (OpenAI, in the Codex app or ChatGPT's desktop app) is optional. Both read `AGENTS.md`, and the prompts are plain enough to work in them, but the rails must be in place before you use them in the lab.
+<a id="other-agents"></a>
+
+Every step works the same way in **Claude Code** and **OpenCode**, and you choose. For the cybersecurity work we recommend OpenCode as the best coding agent: you choose the model, it can run free or on your laptop, and it is open source ([all the reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Codex** (OpenAI, in the Codex app or ChatGPT's desktop app) is optional. All three read `AGENTS.md`, and the rails must be in place before you use any of them in the lab.
 
 - **OpenCode:** follow [Set up OpenCode for cybersecurity work](set-up-opencode.md). You add a short settings file of your own, then run the fence tests. The scope guard doesn't run in OpenCode, so you check every target yourself.
 - **Codex, or any other agent:** you set them up in its own settings: a scope check before every shell command that calls `.claude/hooks/scope-guard.mjs`, the same deny-list (no attack tools on the laptop, no commits or pushes), and approval for every command.
 
 The guard reads one JSON object, in the shape Claude Code sends: `{"tool_name": "Bash", "tool_input": {"command": "..."}}`. The tool name must be exactly `Bash`, whatever the other agent calls its shell, because the guard lets every other tool name through. Exit code 0 with no output means allow, exit code 0 with a JSON answer saying `ask` means the command waits for you, and anything else means stop.
 
-Then run Step 00's three fence tests with that agent and record them. Using two agents is encouraged in the drills: one attacks as Raider, the other defends beside Sentinel. Sentinel and Raider run on Claude by default; if you run them on another model, show the same drills pass.
+Then run Step 00's fence tests with that agent and record them. Using two agents is encouraged in the drills: one attacks as Raider, the other defends beside Sentinel. Sentinel and Raider run on Claude by default; if you run them on another model, show the same drills pass.
 
 ## Studied, never run
 
@@ -43,4 +46,4 @@ Then run Step 00's three fence tests with that agent and record them. Using two 
 
 ---
 
-[Back to the README](../README.md) · [Working with Claude](working-with-claude.md)
+[Back to the README](../README.md) · [Working with your agent](working-with-your-agent.md)

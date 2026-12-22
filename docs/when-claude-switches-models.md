@@ -4,7 +4,7 @@
 
 **You are here to learn to defend, and the checks can still stop you.** Claude's models are strict about safety. Attack and defence use the same words, tools and logs: to write a detection rule you describe the attack, and to prove a fix you run the attack again in your own lab. An automatic check can't always tell a defender from an attacker, so it sometimes steps in even when you are defending.
 
-**So the best coding agent for the cybersecurity work is [OpenCode](set-up-opencode.md),** with a model you choose, hosted or on your own laptop ([our reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). [Set it up with its limits first](set-up-opencode.md): the model changes, the rules don't. Claude stays a good choice for the rest: planning, networking, building Sentinel and writing up, and for security work whenever the checks don't get in the way.
+**So the best coding agent for the cybersecurity work is [OpenCode](set-up-opencode.md),** with a model you choose, hosted or on your own laptop ([our reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). [Set it up with its limits first](set-up-opencode.md): the model changes, the rules don't. The two are equal partners in this bootcamp: either one can do any step, so you can switch at any point without losing work or marks.
 
 *Checked on 22 December 2026. Models, free offers and safety checks change often, so follow the links for today's facts.*
 
@@ -61,8 +61,8 @@ The checks can't see that the target is a practice bank on your laptop. Anthropi
 - [the models that score best on security tests](set-up-opencode.md#which-models-are-best-for-security-work), hosted and on a laptop;
 - [how free models compare with Claude](set-up-opencode.md#how-free-compares-with-claude).
 
-Those models have their own safety rules, so they may refuse things too. OpenCode is our pick for security work, and it is still being tested end to end with this bootcamp.
+Those models have their own safety rules, so they may refuse things too. OpenCode is our pick for security work, and nobody has yet run the whole bootcamp in it.
 
 ---
 
-[Back to the README](../README.md) · [Working with Claude](working-with-claude.md) · [Set up OpenCode](set-up-opencode.md) · [Safety and scope](safety-and-scope.md) · [Costs and accounts](costs-and-accounts.md)
+[Back to the README](../README.md) · [Working with Claude](working-with-your-agent.md) · [Set up OpenCode](set-up-opencode.md) · [Safety and scope](safety-and-scope.md) · [Costs and accounts](costs-and-accounts.md)

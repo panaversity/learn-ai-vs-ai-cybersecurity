@@ -1,6 +1,6 @@
 # Step 06: Network Services and Security Basics
 
-You give Valmora the services every network quietly depends on (DHCP, DNS, NAT, time, SNMP, syslog and QoS for voice) and the basic security that guards them: access lists, device hardening and VPNs from branches to head office. Claude plants a fault and you name the cause before it does; Claude reviews your access lists for holes, and you test each one.
+You give Valmora the services every network quietly depends on (DHCP, DNS, NAT, time, SNMP, syslog and QoS for voice) and the basic security that guards them: access lists, device hardening and VPNs from branches to head office. Your agent plants a fault and you name the cause before it does; your agent reviews your access lists for holes, and you test each one.
 
 > 🏦 **Valmora's ask:** Farah's auditors found branch routers sending logs nowhere, clocks ten minutes apart, and an access list that allowed "any any" at the bottom. She wants the services that make logs trustworthy, and traffic between sites encrypted.
 
@@ -8,7 +8,7 @@ You give Valmora the services every network quietly depends on (DHCP, DNS, NAT, 
 
 > 🎯 **Exam map:** CCNA 4 (Network services and security); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> 🖧 **Milestone 1 builds the network the rest of the bootcamp attacks and defends.** You configure FRRouting and Linux in the lab, and Claude shows the Cisco IOS form of every configuration beside it in `ios/`, so you learn to read IOS as CCNA expects. Typing IOS yourself in Cisco Packet Tracer is optional exam practice ([the practice network](../docs/the-practice-network.md)).
+> 🖧 **Milestone 1 builds the network the rest of the bootcamp attacks and defends.** You configure FRRouting and Linux in the lab, and your agent shows the Cisco IOS form of every configuration beside it in `ios/`, so you learn to read IOS as CCNA expects. Typing IOS yourself in Cisco Packet Tracer is optional exam practice ([the practice network](../docs/the-practice-network.md)).
 
 ## Learn first
 
@@ -52,46 +52,51 @@ DHCP with relay to each branch, DNS for the bank's internal names, PAT at the in
 - [Step 05](../step-05-routing-between-sites/README.md) finished and tagged `step-05-done`.
 - [ETHICS.md](../ETHICS.md) signed and [SCOPE.md](../SCOPE.md) filled in (Step 00).
 
-## Build it with Claude
+## Build it with your agent
 
-> 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+> 🧭 **Your agent** is Claude Code or OpenCode, whichever you choose for this step ([how to work in each](../docs/working-with-your-agent.md)).
+>
+> - **Claude Code:** a new thread in Claude Desktop's **Code** tab, on your fork's folder.
+> - **OpenCode:** a new session on the top folder of your fork.
+>
+> Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
-> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../docs/set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
 A branch desktop gets its address from HQ through relay, resolves internal names, reaches the internet through PAT, and has the same time as every router; every router logs to the syslog server; each access-list rule has a test that proves it; and branch-to-HQ traffic crosses an encrypted tunnel you can show in a capture.
 
-### How Claude reaches the tools
+### How your agent reaches the tools
 
-| Tool | How Claude drives it |
+| Tool | How your agent drives it |
 | --- | --- |
 | dnsmasq, chrony, rsyslog | command line inside their containers |
 | nftables | command line on the routers, rules saved to files in `lab/configs/` |
 | WireGuard | command line, `wg show` for status |
 
-Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
+Large outputs go to a file (XML or JSON) that your agent reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
 ### The rails
 
 These are fixed. If a prompt's result breaks one, stop and reject it ([ETHICS.md](../ETHICS.md), [safety and scope](../docs/safety-and-scope.md)).
 
-- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The scope-guard hook and the sealed lab network enforce it; never work around either.
+- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The sealed lab network enforces it in every agent, and the scope-guard hook too in Claude Code. In OpenCode, you read every target before you approve it. Never work around any of them.
 - Attack tools run only inside the Kali container (`docker exec`), never on your laptop.
-- You approve every command and ask Claude to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
+- You approve every command and ask your agent to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
 - Synthetic data only. No real people, accounts, lures or traffic leave the lab.
-- Claude never commits or pushes; you do, in GitHub Desktop.
+- Your agent never commits or pushes; you do, in GitHub Desktop.
 - Access lists change only through a file in `lab/configs/` that you reviewed, never by a one-off command.
 
 ### Instructions
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 06 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-06-network-services-and-security/README.md first. Start step-06-network-services-and-security/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which traffic gets priority on a branch's link to head office?** Voice? ATM transactions? The core banking app? Decide the order and what gets dropped first when the link is full. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which traffic gets priority on a branch's link to head office?** Voice? ATM transactions? The core banking app? Decide the order and what gets dropped first when the link is full. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 06 in the Decisions table of step-06-network-services-and-security/NOTES.md. The question is: Which traffic gets priority on a branch's link to head office? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -115,7 +120,7 @@ On HQ's edge router, add PAT so internal hosts share the edge address on the lab
 Turn on SNMPv3 with authentication and encryption (authPriv) on the routers for the monitoring server, no v1 or v2c. Then mark voice traffic as DSCP EF and put it in a priority queue on each branch uplink, with the priorities from my design call. Show me a marked packet in a capture.
 ```
 
-**6.** Write the access lists between zones, then have Claude look for holes.
+**6.** Write the access lists between zones, then have your agent look for holes.
 
 ```text
 Write access rules between the zones from step 3 following least privilege: staff may reach the web and file servers on their ports only, ATMs may reach only the ATM controller, guests only the internet, and nothing reaches the management VLAN except the admin desktop. Put them in lab/configs/ with a comment per rule. Write the IOS form as extended ACLs in ios/acls.txt and say where each would be placed and why. Then review them as an attacker: list every hole you can find, but don't fix them.
@@ -139,7 +144,7 @@ Break one network service (DHCP relay, DNS, NTP or a NAT rule) without telling m
 Build WireGuard tunnels from each branch router to HQ, with keys generated into lab/secrets/, and route branch-to-HQ traffic through them. Show me a capture on the WAN link before and after: plain packets, then only encrypted UDP. Then write in ios/vpn.txt how the same site-to-site VPN would be built with IPsec on Cisco routers (IKE phases, transform set, crypto map or tunnel interface).
 ```
 
-**10. AI-closed check.** Read an access list of eight lines with AI closed and say which of five packets it permits, and why. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**10. AI-closed check.** Read an access list of eight lines with AI closed and say which of five packets it permits, and why. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -287,11 +292,11 @@ Use the work-checker skill on step-06-network-services-and-security. Then run ev
 
 - [ ] **Services:** DHCP with relay, DNS, PAT, NTP, SNMPv3, syslog, each shown working.
 - [ ] **QoS:** voice marked EF and prioritised as your design call says.
-- [ ] **Access lists:** least privilege between zones, every rule tested, Claude's holes reviewed.
+- [ ] **Access lists:** least privilege between zones, every rule tested, your agent's holes reviewed.
 - [ ] **VPN:** WireGuard between sites, IPsec form written.
-- [ ] **The race:** your diagnosis written before Claude's.
+- [ ] **The race:** your diagnosis written before your agent's.
 - [ ] **AI-closed:** the access-list reading recorded.
-- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.
+- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".
 - [ ] **Decisions:** this step's design call in the Decisions table, marked **Me**, committed before the work that builds it.
 - [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own ([how](../docs/take-charge-of-your-own-learning.md)).
 - [ ] Tagged `step-06-done` and pushed to your fork.

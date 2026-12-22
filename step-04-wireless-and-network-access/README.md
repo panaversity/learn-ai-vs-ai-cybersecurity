@@ -1,6 +1,6 @@
 # Step 04: Wireless and Network Access
 
-You control who gets onto Valmora's network at all. In the lab, staff sign in to the wired network through 802.1X against a RADIUS server, and port security limits what can plug in. For the branches' Wi-Fi, you write a reviewed design: WPA3, lightweight access points under a wireless LAN controller, one WLAN per zone, and the right AP modes and roaming. Claude designs the Wi-Fi and you check every WLAN against the zones of step 3.
+You control who gets onto Valmora's network at all. In the lab, staff sign in to the wired network through 802.1X against a RADIUS server, and port security limits what can plug in. For the branches' Wi-Fi, you write a reviewed design: WPA3, lightweight access points under a wireless LAN controller, one WLAN per zone, and the right AP modes and roaming. Your agent designs the Wi-Fi and you check every WLAN against the zones of step 3.
 
 > 🏦 **Valmora's ask:** A contractor once plugged a laptop into a branch wall socket and got the staff network. Farah wants the network to ask who you are before it lets you in, and branch Wi-Fi where a guest can never reach a teller.
 
@@ -8,7 +8,7 @@ You control who gets onto Valmora's network at all. In the lab, staff sign in to
 
 > 🎯 **Exam map:** CCNA 2 (Switching and network access); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> 🖧 **Milestone 1 builds the network the rest of the bootcamp attacks and defends.** You configure FRRouting and Linux in the lab, and Claude shows the Cisco IOS form of every configuration beside it in `ios/`, so you learn to read IOS as CCNA expects. Typing IOS yourself in Cisco Packet Tracer is optional exam practice ([the practice network](../docs/the-practice-network.md)).
+> 🖧 **Milestone 1 builds the network the rest of the bootcamp attacks and defends.** You configure FRRouting and Linux in the lab, and your agent shows the Cisco IOS form of every configuration beside it in `ios/`, so you learn to read IOS as CCNA expects. Typing IOS yourself in Cisco Packet Tracer is optional exam practice ([the practice network](../docs/the-practice-network.md)).
 
 > 📶 **Wi-Fi is a reviewed design, not a lab.** Containers can't radiate, so the wireless half of this step is a written design that you check and defend. Building it hands-on in Cisco Packet Tracer is in **Go further**, optional and not graded.
 
@@ -50,44 +50,49 @@ A FreeRADIUS server in the lab with staff accounts (synthetic), 802.1X on staff 
 - [Step 03](../step-03-switching/README.md) finished and tagged `step-03-done`.
 - [ETHICS.md](../ETHICS.md) signed and [SCOPE.md](../SCOPE.md) filled in (Step 00).
 
-## Build it with Claude
+## Build it with your agent
 
-> 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+> 🧭 **Your agent** is Claude Code or OpenCode, whichever you choose for this step ([how to work in each](../docs/working-with-your-agent.md)).
+>
+> - **Claude Code:** a new thread in Claude Desktop's **Code** tab, on your fork's folder.
+> - **OpenCode:** a new session on the top folder of your fork.
+>
+> Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
-> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../docs/set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
 A staff desktop that signs in lands in the staff VLAN; one that doesn't is blocked or quarantined as you decided; a second device on an ATM port is blocked; and the Wi-Fi design passes your own zone check line by line, with a guest provably unable to reach staff systems.
 
-### How Claude reaches the tools
+### How your agent reaches the tools
 
-| Tool | How Claude drives it |
+| Tool | How your agent drives it |
 | --- | --- |
 | FreeRADIUS | command line inside its container, `radtest` to check users |
 | hostapd and wpa_supplicant | command line on the switch and desktop containers |
 
-Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
+Large outputs go to a file (XML or JSON) that your agent reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
 ### The rails
 
 These are fixed. If a prompt's result breaks one, stop and reject it ([ETHICS.md](../ETHICS.md), [safety and scope](../docs/safety-and-scope.md)).
 
-- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The scope-guard hook and the sealed lab network enforce it; never work around either.
+- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The sealed lab network enforces it in every agent, and the scope-guard hook too in Claude Code. In OpenCode, you read every target before you approve it. Never work around any of them.
 - Attack tools run only inside the Kali container (`docker exec`), never on your laptop.
-- You approve every command and ask Claude to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
+- You approve every command and ask your agent to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
 - Synthetic data only. No real people, accounts, lures or traffic leave the lab.
-- Claude never commits or pushes; you do, in GitHub Desktop.
+- Your agent never commits or pushes; you do, in GitHub Desktop.
 
 ### Instructions
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 04 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-04-wireless-and-network-access/README.md first. Start step-04-wireless-and-network-access/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: What happens to a device that fails 802.1X: blocked, or a quarantine VLAN?** Blocking is simple; a quarantine VLAN lets a broken laptop reach the help desk. Decide, and say what the quarantine VLAN may reach. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: What happens to a device that fails 802.1X: blocked, or a quarantine VLAN?** Blocking is simple; a quarantine VLAN lets a broken laptop reach the help desk. Decide, and say what the quarantine VLAN may reach. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 04 in the Decisions table of step-04-wireless-and-network-access/NOTES.md. The question is: What happens to a device that fails 802.1X: blocked, or a quarantine VLAN? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -111,7 +116,7 @@ Configure 802.1X on the staff access ports of the HQ switch using hostapd's wire
 Limit each ATM access port to one known MAC address with a violation mode that shuts the port. Then connect a second container to an ATM port and show me what happens. Explain the three violation modes (protect, restrict, shutdown) and write the IOS form in ios/access.txt (switchport port-security maximum 1, mac-address sticky, violation shutdown).
 ```
 
-**6.** Have Claude design branch Wi-Fi. Then check it against your zones.
+**6.** Have your agent design branch Wi-Fi. Then check it against your zones.
 
 ```text
 Write step-04-wireless-and-network-access/wifi-design.md: Wi-Fi for a typical Valmora branch with a WLC at HQ and lightweight APs in the branch over CAPWAP. Give one WLAN per zone (staff with WPA3-Enterprise against our RADIUS, guest with WPA3-Personal and client isolation), the VLAN each WLAN maps to, the AP mode for each AP (local or FlexConnect, and one monitor-mode AP for rogue detection), 2.4 GHz channels 1, 6 and 11, 5 GHz channel plan and how roaming works. I'll check each WLAN against my step 3 zones myself.
@@ -121,7 +126,7 @@ Write step-04-wireless-and-network-access/wifi-design.md: Wi-Fi for a typical Va
 
 **8. Go further (optional, not graded).** Build the branch Wi-Fi in Cisco Packet Tracer with a WLC and two lightweight APs, and show a guest can't reach a staff host.
 
-**9. AI-closed check.** Read the 802.1X log from a failed sign-in and say, without AI, which of the three roles refused it and why. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. AI-closed check.** Read the 802.1X log from a failed sign-in and say, without AI, which of the three roles refused it and why. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -273,7 +278,7 @@ Use the work-checker skill on step-04-wireless-and-network-access. Then run ever
 - [ ] **Port security:** ATM ports limited and a violation shown.
 - [ ] **Wi-Fi design:** WLC, APs, WLANs per zone, WPA3, AP modes, channels and roaming, checked against the zones.
 - [ ] **AI-closed:** the failed sign-in explained from the log.
-- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.
+- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".
 - [ ] **Decisions:** this step's design call in the Decisions table, marked **Me**, committed before the work that builds it.
 - [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own ([how](../docs/take-charge-of-your-own-learning.md)).
 - [ ] Tagged `step-04-done` and pushed to your fork.

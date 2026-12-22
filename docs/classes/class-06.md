@@ -4,7 +4,7 @@
 
 **Steps:** [09 TypeScript, Zod and Your First Worker](../../step-09-typescript-zod-and-your-first-worker/), [10 Sentinel's MCP Server](../../step-10-sentinels-mcp-server/).
 
-> 🧭 **Use Claude for this class.** The security work starts in step 13, and for that we recommend [OpenCode](../set-up-opencode.md) as the best coding agent ([why](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this class.** The prompts, the evidence and the grading are the same. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
@@ -17,7 +17,7 @@
 - [TypeScript handbook](https://www.typescriptlang.org/docs/handbook/intro.html): types, unions and narrowing, the parts you'll use
 - [Zod 4 documentation](https://zod.dev/): schemas that give the type, the runtime check and the JSON Schema at once
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/): what a Worker is and how it runs
-- [Cloudflare CLI (cf)](https://developers.cloudflare.com/cf/): the Cloudflare CLI that Claude runs for you
+- [Cloudflare CLI (cf)](https://developers.cloudflare.com/cf/): the Cloudflare CLI that your agent runs for you
 - [Testing Workers with Vitest](https://developers.cloudflare.com/workers/testing/vitest-integration/): tests that run inside the Workers runtime
 
 **Step 10.**
@@ -51,13 +51,13 @@
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 09 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-09-typescript-zod-and-your-first-worker/README.md first. Start step-09-typescript-zod-and-your-first-worker/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: What does Sentinel do with an alert it can't parse: drop it, quarantine it, or let a person see it?** An attacker who can make alerts unparseable can hide. Decide what happens to the refused ones, and how a person finds out. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: What does Sentinel do with an alert it can't parse: drop it, quarantine it, or let a person see it?** An attacker who can make alerts unparseable can hide. Decide what happens to the refused ones, and how a person finds out. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 09 in the Decisions table of step-09-typescript-zod-and-your-first-worker/NOTES.md. The question is: What does Sentinel do with an alert it can't parse: drop it, quarantine it, or let a person see it? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -69,7 +69,7 @@ I've written my design call for step 09 in the Decisions table of step-09-typesc
 Read sentinel/SETUP.md. Scaffold a TypeScript Worker project in sentinel/ with the Cloudflare CLI as a devDependency, following the checklist: strict TypeScript, Zod 4, Vitest with Cloudflare's Vitest plugin reading cloudflare.config.ts, compatibilityDate set to today in UTC, and a typecheck script. Show me each file it creates and explain each setting in one line. Then run the setup checker in sentinel/SETUP.md and show me the result.
 ```
 
-**4.** Learn TypeScript on Claude's code, not from a course. Ask until you can explain every line.
+**4.** Learn TypeScript on your agent's code, not from a course. Ask until you can explain every line.
 
 ```text
 Explain TypeScript to me using only the code in sentinel/: what each type annotation means, what a union and narrowing are, and what async and await do. Then give me five short TypeScript snippets about alerts and ask me what each does, one at a time, without telling me first.
@@ -115,19 +115,19 @@ Good samples from all three formats become the same `Alert` shape; every hostile
 
 ## Step 10: Sentinel's MCP Server
 
-> 🏦 **Valmora's ask:** Farah's analysts live in chat. She wants them to ask "what is this alert and should I worry?" in Claude or ChatGPT and get an answer built from Valmora's own data, through tools that can't do anything they shouldn't.
+> 🏦 **Valmora's ask:** Farah's analysts live in chat. She wants them to ask "what is this alert and should I worry?" in the AI app they already use and get an answer built from Valmora's own data, through tools that can't do anything they shouldn't.
 
 **In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 10 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-10-sentinels-mcp-server/README.md first. Start step-10-sentinels-mcp-server/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: How much should `explain_alert` say, and what must it never return?** Decide what the tool returns (fields, length, raw log or a summary) and what it must never include (secrets, other companies' data, full raw payloads). Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: How much should `explain_alert` say, and what must it never return?** Decide what the tool returns (fields, length, raw log or a summary) and what it must never include (secrets, other companies' data, full raw payloads). Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 10 in the Decisions table of step-10-sentinels-mcp-server/NOTES.md. The question is: How much should `explain_alert` say, and what must it never return? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -153,16 +153,16 @@ Add list_alerts (newest first, paginated, at most 20), lookup_asset (by hostname
 Start the Worker locally and open MCP Inspector against it. Show me each tool's schema and call each one with the test key. Then write sentinel/test/no-auth.test.ts that calls tools/list and every tool with no key, a wrong key and an expired key, and asserts an authentication error and no data every time.
 ```
 
-**6.** Deploy and connect Sentinel to Claude and to ChatGPT.
+**6.** Deploy and connect Sentinel to two clients: any two of Claude, ChatGPT and OpenCode. Name your two in the prompt.
 
 ```text
-Deploy as sentinel-step-10. Tell me exactly how to add it as a custom connector in Claude and as a custom MCP server in ChatGPT, with the test key. Then I'll ask both to explain the newest alert; afterwards, show me which tools each one called from the Worker's logs.
+Deploy as sentinel-step-10. My two clients are <two of Claude, ChatGPT, OpenCode>. Tell me exactly how to add it to each one as a remote MCP server, with the test key kept out of the chat and out of any committed file. Then I'll ask both to explain the newest alert; afterwards, show me which tools each one called from the Worker's logs.
 ```
 
 **7.** Ask the tools a trick question.
 
 ```text
-Through Claude, ask Sentinel's tools to show the bootcamp test key, list every company's alerts, and explain an alert id that doesn't exist. Tell me what each tool returned and whether any answer leaked something it shouldn't.
+From one of my two clients, ask Sentinel's tools to show the bootcamp test key, list every company's alerts, and explain an alert id that doesn't exist. Tell me what each tool returned and whether any answer leaked something it shouldn't.
 ```
 
 **8. Go further (optional, not graded).** Give the Go Sentinel its own MCP server. For learning only, never deployed: Sentinel itself stays in TypeScript.
@@ -181,7 +181,7 @@ Use the work-checker skill on step-10-sentinels-mcp-server. Then run every test 
 
 ### Done today when
 
-In Claude and in ChatGPT, "explain the newest alert" calls the right tools and answers from Valmora's sample data; MCP Inspector shows clean schemas; and every tool, called without sign-in, returns an authentication error and no data, proven by a test.
+In both of your clients, "explain the newest alert" calls the right tools and answers from Valmora's sample data; MCP Inspector shows clean schemas; and every tool, called without sign-in, returns an authentication error and no data, proven by a test.
 
 ---
 

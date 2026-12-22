@@ -212,9 +212,11 @@ def check_files(step):
     if n == 18: need += ["REPORT.md", "disclosure-letter.md"]
     if n == 14: need.append("threat-model.md")
     if n is not None and n >= 34: need.append("work")
-    if n == 10: need += ["claude.png", "chatgpt.png"]
     for f in need:
         if not os.path.exists(os.path.normpath(os.path.join(step, f))): out.append(f"{os.path.normpath(os.path.join(step, f))}: missing.")
+    if n == 10:  # any two clients count
+        shots = [f for f in ("claude.png", "chatgpt.png", "opencode.png") if os.path.exists(os.path.join(step, f))]
+        if len(shots) < 2: out.append(f"{step}: needs screenshots from two clients (two of claude.png, chatgpt.png and opencode.png); found {len(shots)}.")
     if n == 0:
         e = read("ETHICS.md")
         if re.search(r"(?m)^Name:\s*$|Name:\s*_+", e): out.append("ETHICS.md: not signed yet (Name is empty).")

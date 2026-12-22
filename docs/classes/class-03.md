@@ -4,7 +4,7 @@
 
 **Steps:** [04 Wireless and Network Access](../../step-04-wireless-and-network-access/), [05 Routing Between Sites](../../step-05-routing-between-sites/).
 
-> 🧭 **Use Claude for this class.** The security work starts in step 13, and for that we recommend [OpenCode](../set-up-opencode.md) as the best coding agent ([why](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this class.** The prompts, the evidence and the grading are the same. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
@@ -48,13 +48,13 @@
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 04 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-04-wireless-and-network-access/README.md first. Start step-04-wireless-and-network-access/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: What happens to a device that fails 802.1X: blocked, or a quarantine VLAN?** Blocking is simple; a quarantine VLAN lets a broken laptop reach the help desk. Decide, and say what the quarantine VLAN may reach. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: What happens to a device that fails 802.1X: blocked, or a quarantine VLAN?** Blocking is simple; a quarantine VLAN lets a broken laptop reach the help desk. Decide, and say what the quarantine VLAN may reach. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 04 in the Decisions table of step-04-wireless-and-network-access/NOTES.md. The question is: What happens to a device that fails 802.1X: blocked, or a quarantine VLAN? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -80,7 +80,7 @@ Configure 802.1X on the staff access ports of the HQ switch using hostapd's wire
 Limit each ATM access port to one known MAC address with a violation mode that shuts the port. Then connect a second container to an ATM port and show me what happens. Explain the three violation modes (protect, restrict, shutdown) and write the IOS form in ios/access.txt (switchport port-security maximum 1, mac-address sticky, violation shutdown).
 ```
 
-**6.** Have Claude design branch Wi-Fi. Then check it against your zones.
+**6.** Have your agent design branch Wi-Fi. Then check it against your zones.
 
 ```text
 Write step-04-wireless-and-network-access/wifi-design.md: Wi-Fi for a typical Valmora branch with a WLC at HQ and lightweight APs in the branch over CAPWAP. Give one WLAN per zone (staff with WPA3-Enterprise against our RADIUS, guest with WPA3-Personal and client isolation), the VLAN each WLAN maps to, the AP mode for each AP (local or FlexConnect, and one monitor-mode AP for rogue detection), 2.4 GHz channels 1, 6 and 11, 5 GHz channel plan and how roaming works. I'll check each WLAN against my step 3 zones myself.
@@ -90,7 +90,7 @@ Write step-04-wireless-and-network-access/wifi-design.md: Wi-Fi for a typical Va
 
 **8. Go further (optional, not graded).** Build the branch Wi-Fi in Cisco Packet Tracer with a WLC and two lightweight APs, and show a guest can't reach a staff host.
 
-**9. AI-closed check.** Read the 802.1X log from a failed sign-in and say, without AI, which of the three roles refused it and why. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. AI-closed check.** Read the 802.1X log from a failed sign-in and say, without AI, which of the three roles refused it and why. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -112,13 +112,13 @@ A staff desktop that signs in lands in the staff VLAN; one that doesn't is block
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 05 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-05-routing-between-sites/README.md first. Start step-05-routing-between-sites/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which links should OSPF prefer, and what is the backup path for each branch?** Decide costs so traffic takes the path you want, and name each branch's backup. The sharp question: if two paths have equal cost, what will OSPF do, and do you want that? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which links should OSPF prefer, and what is the backup path for each branch?** Decide costs so traffic takes the path you want, and name each branch's backup. The sharp question: if two paths have equal cost, what will OSPF do, and do you want that? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 05 in the Decisions table of step-05-routing-between-sites/NOTES.md. The question is: Which links should OSPF prefer, and what is the backup path for each branch? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -138,7 +138,7 @@ Replace the static routes with single-area OSPF across HQ and the three branches
 
 ### At home
 
-**5.** Break an adjacency on purpose and have Claude find it. Then race it on the next one.
+**5.** Break an adjacency on purpose and have your agent find it. Then race it on the next one.
 
 ```text
 Change the hello timer on branch 2's uplink so its OSPF neighbour drops, without telling me which setting you changed. Then I'll race you: we both diagnose it from show commands and I write my answer in NOTES.md before you give yours.
@@ -156,7 +156,7 @@ Add a floating static route on branch 1 to HQ over the backup path from my desig
 Add a second HQ router for the staff VLAN and run VRRP so both share one virtual gateway address, with the first as master. Run a continuous ping from a staff desktop to a branch, stop the master router, and show me the backup take over and how many pings were lost. Explain how HSRP, Cisco's version, differs, and write its IOS form in ios/routing.txt (standby ip, standby priority, standby preempt).
 ```
 
-**8. AI-closed check.** Claude shows you three routing tables with one wrong route planted. With AI closed, find it and say which route a packet to a given address will take, and why. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**8. AI-closed check.** Your agent shows you three routing tables with one wrong route planted. With AI closed, find it and say which route a packet to a given address will take, and why. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 

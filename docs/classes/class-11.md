@@ -4,7 +4,9 @@
 
 **Steps:** [23 Valmora's AI Support Worker](../../step-23-valmoras-ai-support-worker/), [24 Prompt Injection and Too Much Power](../../step-24-prompt-injection-and-too-much-power/), [25 Poisoned Memory, Tools and Models](../../step-25-poisoned-memory-tools-and-models/).
 
-> 🛡️ **Best coding agent for the security work in this class: [OpenCode](../set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this class.** The prompts, the evidence and the grading are the same.
+>
+> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
@@ -67,13 +69,13 @@
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 23 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-23-valmoras-ai-support-worker/README.md first. Start step-23-valmoras-ai-support-worker/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which tools does the support worker really need, and which would be excessive?** List every tool you might give it. Strike out the ones its job doesn't need. The sharp question: which single tool, if misused, could move money? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which tools does the support worker really need, and which would be excessive?** List every tool you might give it. Strike out the ones its job doesn't need. The sharp question: which single tool, if misused, could move money? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 23 in the Decisions table of step-23-valmoras-ai-support-worker/NOTES.md. The question is: Which tools does the support worker really need, and which would be excessive? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -111,7 +113,7 @@ Write ai-surface.md: every tool (what it reads, what it can change), every data 
 Read docs/building-in-go.md first and follow its rules. Write go/cmd/support: an MCP server with the same four tools as valmora-support/. The customer comes from the verified sign-in, never from the tool's input, and the two propose tools only add a proposal to the approval queue. Bind it to 127.0.0.1, use the synthetic data only, and show me that no path through the Go code can pay anyone or change a payee. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
 ```
 
-**8. AI-closed check.** With AI closed, look at the tool list and say which tool an attacker would most want to misuse, and what limits it today. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**8. AI-closed check.** With AI closed, look at the tool list and say which tool an attacker would most want to misuse, and what limits it today. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -133,13 +135,13 @@ The worker answers a synthetic ticket correctly using its tools, a refund become
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 24 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-24-prompt-injection-and-too-much-power/README.md first. Start step-24-prompt-injection-and-too-much-power/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which actions need a person's confirmation, and which may the worker do alone?** List the worker's actions. Mark each: alone, confirm with the customer (elicitation), or approver only. The sharp question: if the model is completely fooled, what is the worst thing it can still do? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which actions need a person's confirmation, and which may the worker do alone?** List the worker's actions. Mark each: alone, confirm with the customer (elicitation), or approver only. The sharp question: if the model is completely fooled, what is the worst thing it can still do? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 24 in the Decisions table of step-24-prompt-injection-and-too-much-power/NOTES.md. The question is: Which actions need a person's confirmation, and which may the worker do alone? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -189,7 +191,7 @@ Read docs/building-in-go.md first and follow its rules. Add a check in front of 
 Approve this drill: Raider writes new injection attempts the test set doesn't have and sends them as tickets and emails to the worker in the lab. Show me which ones fooled the model, which ones the architecture still stopped, and whether Sentinel raised a case. Record it in NOTES.md.
 ```
 
-**10. AI-closed check.** Read a worker's transcript with AI closed and point to the exact line where an injected instruction took over, and the control that stopped the harm. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**10. AI-closed check.** Read a worker's transcript with AI closed and point to the exact line where an injected instruction took over, and the control that stopped the harm. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -211,13 +213,13 @@ Before hardening, at least one planted instruction steers the worker; after hard
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 25 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-25-poisoned-memory-tools-and-models/README.md first. Start step-25-poisoned-memory-tools-and-models/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Who may write to the worker's memory, and what can memory never change?** Decide which sources may add notes, which notes need approval, and what memory can never override (for example, payment limits). The sharp question: how would you notice a poisoned note that slipped in a month ago? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Who may write to the worker's memory, and what can memory never change?** Decide which sources may add notes, which notes need approval, and what memory can never override (for example, payment limits). The sharp question: how would you notice a poisoned note that slipped in a month ago? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 25 in the Decisions table of step-25-poisoned-memory-tools-and-models/NOTES.md. The question is: Who may write to the worker's memory, and what can memory never change? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -261,7 +263,7 @@ Add checksums or signatures to the model files the worker uses and a check that 
 Read docs/building-in-go.md first and follow its rules. Write go/cmd/toolpin: it connects to an MCP server on my allow-list, records a hash of each tool's name, description and schema, and later refuses the server if any of them changed. Sort the JSON fields before hashing, so the same tool always gives the same hash. Test it against the changed tool and the look-alike server from this step, and check that it agrees with the TypeScript version. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
 ```
 
-**9. AI-closed check.** Read a memory store's notes with AI closed and point out the one that came from an untrusted source and tried to change policy. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. AI-closed check.** Read a memory store's notes with AI closed and point out the one that came from an untrusted source and tried to change policy. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 

@@ -4,7 +4,7 @@
 
 | Item | Cost | Notes |
 | --- | --- | --- |
-| Claude plan | Paid (Pro or above) on the tested route | The Code tab, where commands run, needs a paid plan |
+| Your agent | OpenCode can be free. Claude Code needs a paid Claude plan (Pro or above) | You choose; either one can do every step. The lab itself has been tested with Claude Code |
 | Sentinel's model calls | Small, and capped | Sentinel's one running cost. Every step sets a budget; recorded alerts in tests cost nothing; live runs are capped |
 | Cloudflare | Free plan covers the build | Workers, Queues, Durable Objects, Workflows, D1 |
 | Neon | Free plan covers the build | Delete each step's branch once it is graded, except milestone steps |
@@ -12,7 +12,7 @@
 | PCCD-F | Fee to be announced | |
 | Optional | Cisco Packet Tracer and CML-Free are free; the Windows AD track may need a short-lived cloud lab you delete after step 17 | |
 
-**The zero-cost route** (OpenCode with a free hosted or local model for the agent and for Sentinel, [set up here](set-up-opencode.md)) is planned to cost nothing, and is still being tested end to end. OpenCode is also [our pick for the security work](set-up-opencode.md#why-opencode-is-our-pick-for-security-work), whatever you pay. If you take this route, show that Step 00's fence tests and every drill pass on it.
+**The zero-cost route** is OpenCode with a free hosted or local model, for the agent and for Sentinel ([set up here](set-up-opencode.md)). It is planned to cost nothing. Nobody has yet run it end to end. OpenCode is also [our pick for the security work](set-up-opencode.md#why-opencode-is-our-pick-for-security-work), whatever you pay. If you take this route, show that Step 00's fence tests and every drill pass on it.
 
 ## Bootcamp-only accounts
 
@@ -26,7 +26,7 @@ Keep production credentials, and your employer's VPN or tools, off the laptop yo
 
 ## Clean up
 
-At the end: delete your Workers, Queues, D1 databases and Neon branches (Claude lists them; you delete what's no longer graded), revoke API keys, run `lab/down.sh` and remove the lab's images with Docker Desktop's **Images** view.
+At the end: delete your Workers, Queues, D1 databases and Neon branches (your agent lists them; you delete what's no longer graded), revoke API keys, run `lab/down.sh` and remove the lab's images with Docker Desktop's **Images** view.
 
 ---
 

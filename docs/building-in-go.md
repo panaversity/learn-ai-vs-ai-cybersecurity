@@ -25,7 +25,7 @@ The bridge runs somewhere else: on the client's own network, unattended, on a ma
 
 **The price is a border between two languages.** Go signs a message and TypeScript checks it. If the two disagree about one byte, every alert is refused. So the bridge signs the exact bytes it sends, and both sides are tested against the same signing examples. Go has no Zod either, so the bridge decodes strictly and checks each field itself.
 
-**You don't need to know Go first.** The bridge is small, Claude explains each piece by comparing it with your TypeScript, and the Basics section of [A Tour of Go](https://go.dev/tour/) is enough to read it.
+**You don't need to know Go first.** The bridge is small, your agent explains each piece by comparing it with your TypeScript, and the Basics section of [A Tour of Go](https://go.dev/tour/) is enough to read it.
 
 ## ARTEX in Go, Sentinel in TypeScript
 
@@ -83,10 +83,10 @@ If you only do three, do the subnet calculator (2), which is good practice befor
 
 1. **One graded version.** The bridge is graded in Go, and everything else in TypeScript. The graded version is the one later steps build on and the one that stays running. The other version never replaces it.
 2. **Two places.** The bridge lives in `lab/bridge/` as its own small module. All optional Go code goes in `go/` as a single module: programs in `go/cmd/<name>`, shared code in `go/internal/`. Compiled files go in `go/bin/`, which git ignores.
-3. **Nothing to install.** Claude runs Go in the official [`golang` Docker image](https://hub.docker.com/_/golang), with the version pinned and only that module and the test data it needs mounted. Raider is the one exception when it runs: it has to start tools in the Kali container, so Claude builds it in the image for your computer's system and you run the file from `go/bin/`. Never mount Docker's own socket into a container to get round this: it gives that container control of your whole Docker, and in effect your computer.
+3. **Nothing to install.** Your agent runs Go in the official [`golang` Docker image](https://hub.docker.com/_/golang), with the version pinned and only that module and the test data it needs mounted. Raider is the one exception when it runs: it has to start tools in the Kali container, so your agent builds it in the image for your computer's system and you run the file from `go/bin/`. Never mount Docker's own socket into a container to get round this: it gives that container control of your whole Docker, and in effect your computer.
 4. **Same inputs, same answers.** Use the same samples and test cases for both versions. When the answers differ, find out which is wrong; sometimes it is the TypeScript.
 5. **Same rails.** Own lab only, synthetic data only, services bound to `127.0.0.1`, no secrets in code, and a person approves every action. The scope guard and [ETHICS.md](../ETHICS.md) apply to Go exactly as they do to TypeScript.
-6. **Few dependencies.** Prefer Go's standard library, and commit `go.mod` and `go.sum`. Before you add a package, ask Claude who maintains it, and check it with `govulncheck`.
+6. **Few dependencies.** Prefer Go's standard library, and commit `go.mod` and `go.sum`. Before you add a package, ask your agent who maintains it, and check it with `govulncheck`.
 7. **Errors are never ignored.** In a security tool, a skipped error is a door left open. Run `go vet` and the tests with the race detector before you say it works.
 8. **Write down the comparison.** End each exercise with three lines in the step's `NOTES.md`: what was easier in Go, what was harder, and which one you would give a client and why.
 
@@ -103,4 +103,4 @@ If you only do three, do the subnet calculator (2), which is good practice befor
 - [Effective Go](https://go.dev/doc/effective_go): how Go programmers write Go.
 - [The MCP Go SDK](https://pkg.go.dev/github.com/modelcontextprotocol/go-sdk/mcp) and [Go's vulnerability checker](https://go.dev/doc/security/vuln/): for steps 10 and 27.
 
-You already know more than you think. Ask Claude to explain each new piece by comparing it with the TypeScript you wrote.
+You already know more than you think. Ask your agent to explain each new piece by comparing it with the TypeScript you wrote.

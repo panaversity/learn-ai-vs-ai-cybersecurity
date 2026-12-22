@@ -7,9 +7,9 @@ The **Panaversity AI Method** is the way Panaversity's own team works with AI on
 | Step | Who | In this bootcamp |
 | --- | --- | --- |
 | 1. Understand and define the problem | You | Read Valmora's ask, write your "Done when" sentence in `NOTES.md`, and make your design call |
-| 2. Set up the environment | You, with Claude | Your fork, your Claude project, the Code tab, the rails tested in Step 00, the lab running |
+| 2. Set up the environment | You, with your agent | Your fork open in Claude Code or OpenCode, the rails tested in Step 00, the lab running |
 | 3. Write the four-part brief | You | Each step's prompts are briefs; you add your own goal, limits and the evidence you want |
-| 4. Improve with the Dr. Gilsdorf method | Claude and a second AI | Grade the work out of 10 with evidence, improve in rounds toward 9.5, get an independent review |
+| 4. Improve with the Dr. Gilsdorf method | Your agent and a second AI | Grade the work out of 10 with evidence, improve in rounds toward 9.5, get an independent review |
 | 5. Check and commit | You | Run the tests and the work-checker, read every diff, commit, tag and push yourself |
 
 ## Step 1: Understand and define the problem
@@ -18,7 +18,7 @@ Before you paste a prompt, read the step's summary and Valmora's ask, and write 
 
 ## Step 2: Set up the environment
 
-Once, in Step 00: fork and clone with GitHub Desktop, create a Claude project with your fork's folder, work in the Code tab locally, and test the five rails ([safety and scope](safety-and-scope.md)). Every step: a new thread, the lab started with `lab/up.sh`, and `lab/status.sh` green before you begin.
+Once, in Step 00: fork and clone with GitHub Desktop, open your fork's folder in Claude Code or OpenCode ([how](working-with-your-agent.md)), and test the five rails ([safety and scope](safety-and-scope.md)). Every step: a new thread, the lab started with `lab/up.sh`, and `lab/status.sh` green before you begin.
 
 ## Step 3: Write the four-part brief
 
@@ -28,11 +28,11 @@ A good brief has four parts: **the goal** (what done looks like), **the context*
 
 Named after Zia Khan's MBA professor at Arizona State University, who had students iterate until the work earned top marks:
 
-1. **Claude runs the checks and grades the work out of 10,** each grade citing its evidence: a test result, a file and line, a capture.
-2. **Claude improves it until it reaches 9.5 and every check passes.** A failed test always outweighs a grade.
-3. **A second AI reviews it independently** at each milestone, ideally by opening the same folder in Codex, review only, without Claude's grades. If you can't use Codex, ask Claude to zip the step's work (never `lab/secrets/`, `.dev.vars`, `.env` or `node_modules/`) for ChatGPT on the web.
-4. **Paste the review back into Claude,** which fixes what holds up and says why it rejects the rest.
-5. **Claude runs every check again,** because a fix can break what passed before.
+1. **Your agent runs the checks and grades the work out of 10,** each grade citing its evidence: a test result, a file and line, a capture.
+2. **Your agent improves it until it reaches 9.5 and every check passes.** A failed test always outweighs a grade.
+3. **A second AI reviews it independently** at each milestone, ideally by opening the same folder in your other agent (OpenCode if you built in Claude Code, Claude Code if you built in OpenCode) or in Codex, review only, without the first agent's grades. If you have only one, ask your agent to zip the step's work (never `lab/secrets/`, `.dev.vars`, `.env` or `node_modules/`) for ChatGPT on the web.
+4. **Paste the review back into your agent,** which fixes what holds up and says why it rejects the rest.
+5. **Your agent runs every check again,** because a fix can break what passed before.
 
 In security work, add one more reviewer: **Raider**. A defence that hasn't been attacked hasn't been checked.
 
@@ -45,7 +45,7 @@ In security work, add one more reviewer: **Raider**. A defence that hasn't been 
 
 ## Rules that never change
 
-- Claude never commits or pushes; you do.
+- Your agent never commits or pushes; you do.
 - You approve every command, and can explain it.
 - A failed test, an open finding without a reason, or a broken rail means the step isn't done, whatever the grade says.
 - If you can't explain what you submit, you haven't learned it yet.

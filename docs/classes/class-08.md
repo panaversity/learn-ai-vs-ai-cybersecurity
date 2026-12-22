@@ -6,7 +6,9 @@
 
 **After this class:** finish the steps at home, record the defence, and submit milestone 2.
 
-> 🛡️ **Best coding agent for the security work in this class: [OpenCode](../set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this class.** The prompts, the evidence and the grading are the same.
+>
+> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
@@ -28,7 +30,7 @@
 
 **Official docs**
 
-- [Nmap reference guide](https://nmap.org/book/man.html): map every service, output to XML Claude reads
+- [Nmap reference guide](https://nmap.org/book/man.html): map every service, output to XML your agent reads
 - [Greenbone Community Edition](https://greenbone.github.io/docs/latest/): Go further: a full vulnerability scanner, if your machine has room
 - [Nuclei documentation](https://docs.projectdiscovery.io/tools/nuclei/overview): fast template-based checks for known issues
 - [CVSS v4.0 specification (FIRST)](https://www.first.org/cvss/v4-0/): how to score a finding's severity
@@ -68,13 +70,13 @@
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 14 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-14-see-everything-think-like-an-attacker/README.md first. Start step-14-see-everything-think-like-an-attacker/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which three risks do you fix first, and why those?** From your threat model, choose three. The sharp question: which attack on your list would hurt Valmora most and is cheapest for an attacker? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which three risks do you fix first, and why those?** From your threat model, choose three. The sharp question: which attack on your list would hurt Valmora most and is cheapest for an attacker? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 14 in the Decisions table of step-14-see-everything-think-like-an-attacker/NOTES.md. The question is: Which three risks do you fix first, and why those? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -106,7 +108,7 @@ Write a Wazuh rule that labels the scan as reconnaissance (ATT&CK T1046, Network
 On the file server, delete yesterday's auth log as an attacker covering tracks would. Show me whether any alert fired. If none did, add a file-integrity rule for the log folder and a rule for log clearing, then repeat and show the alert.
 ```
 
-**7.** Write the lab bridge in Go. Sentinel is in TypeScript because it runs on Cloudflare; the bridge is in Go because it is installed on the client's own network, where one file with nothing else to install is an advantage ([why](../building-in-go.md#why-the-lab-bridge-is-in-go)). You don't need to know Go already: ask Claude to explain each piece by comparing it with your TypeScript.
+**7.** Write the lab bridge in Go. Sentinel is in TypeScript because it runs on Cloudflare; the bridge is in Go because it is installed on the client's own network, where one file with nothing else to install is an advantage ([why](../building-in-go.md#why-the-lab-bridge-is-in-go)). You don't need to know Go already: ask your agent to explain each piece by comparing it with your TypeScript.
 
 ```text
 Read docs/building-in-go.md first. Write lab/bridge/ in Go, as its own small module, with the standard library where you can: it reads new Wazuh findings, signs the exact bytes it sends with a bridge key from lab/secrets/, and sends them to Sentinel's ingest endpoint over one outbound HTTPS connection. It opens no port and accepts no actions yet. Decode every finding strictly and refuse what doesn't fit, because log text is untrusted. When Sentinel is unreachable, keep a limited number of findings, try again with growing waits, and never send one twice as new. Put signing examples in lab/bridge/testdata/ and test them in both languages, so that Go signs and Sentinel's TypeScript checks the same way. Build it with the official golang image, version pinned, as one static program in a minimal container called valmora-bridge, so that lab/down.sh stops it. Run go vet, the tests with the race detector, and govulncheck. Explain each piece of Go by comparing it with my TypeScript, and let me write one function myself.
@@ -136,7 +138,7 @@ Read docs/building-in-go.md first and follow its rules. Write tools/bridge-ts/ i
 Replay the last day of Valmora's real lab findings through the bridge into Sentinel. For each case, compare Sentinel's explanation with the Wazuh finding and its raw events. Score each right, partly right or wrong, list what Sentinel missed, and record it in NOTES.md.
 ```
 
-**12. AI-closed check.** Read a page of Wazuh findings with AI closed and say what happened, in order, and which ATT&CK technique each line shows. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**12. AI-closed check.** Read a page of Wazuh findings with AI closed and say what happened, in order, and which ATT&CK technique each line shows. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **13. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -158,13 +160,13 @@ A scan from Kali becomes a Wazuh finding and then a Sentinel case with a plain-w
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 15 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-15-recon-and-vulnerability-management/README.md first. Start step-15-recon-and-vulnerability-management/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: How do you rank findings when the scores disagree with the risk?** A critical on an unreachable box, a medium on the internet edge: which comes first? Decide your ranking rule and apply it. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: How do you rank findings when the scores disagree with the risk?** A critical on an unreachable box, a medium on the internet edge: which comes first? Decide your ranking rule and apply it. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 15 in the Decisions table of step-15-recon-and-vulnerability-management/NOTES.md. The question is: How do you rank findings when the scores disagree with the risk? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -232,7 +234,7 @@ Write a drill plan for Raider in NOTES.md and wait for my approval: one goal (ma
 Read docs/building-in-go.md first and follow its rules. In go/cmd/raider, build the same agent loop as raider/, with the same model, the same goal format, the same four tools, the same limits and the same log. Use the pgx library and the same two tables, on a separate Neon branch called raider-go, so that both start with an empty memory and the comparison is fair. Keep the same check on every command: one Go function starts every tool with os/exec, no shell, through docker exec in clab-valmora-kali, and only after .claude/hooks/scope-guard.mjs exits 0 and prints nothing. Port the refusal tests too. Compile the program and its tests in the pinned golang image, for my computer's system, into go/bin/, then run both on my computer, where the guard and Docker are, the way the TypeScript Raider runs. The refusal tests must pass before Raider's first run. Never give a container access to Docker itself. Then write a drill plan that repeats the last drill for both Raiders, one after the other, and wait for my approval: the vulnerable service goes back for the drill only, and the patch and its test come back at the end. Compare which reached the goal, how many steps and how long each took, and what Sentinel noticed about each. This Raider stays in my fork and the sealed lab, and we never use ARTEX's own code. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
 ```
 
-**13. AI-closed check.** Read a grouped findings list with AI closed and rank the top five yourself, with a one-line reason each, before comparing with Claude's ranking. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**13. AI-closed check.** Read a grouped findings list with AI closed and rank the top five yourself, with a one-line reason each, before comparing with your agent's ranking. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **14. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -254,13 +256,13 @@ The findings list is ranked by exposure, not just by score, and you can defend t
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 16 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-16-web-application-attacks/README.md first. Start step-16-web-application-attacks/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Do you fix a hole in the code, at the web firewall, or both, and in what order?** A firewall rule is quick; a code fix is real. Decide your rule for which comes first and when a firewall rule alone is acceptable. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Do you fix a hole in the code, at the web firewall, or both, and in what order?** A firewall rule is quick; a code fix is real. Decide your rule for which comes first and when a firewall rule alone is acceptable. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 16 in the Decisions table of step-16-web-application-attacks/NOTES.md. The question is: Do you fix a hole in the code, at the web firewall, or both, and in what order? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -316,7 +318,7 @@ Help me read a Go tool I've already used: ffuf. Check which version our Kali con
 Approve this drill: Raider runs an automated web attack across the fixed portal. Show me which attacks the code fix stopped, which the firewall stopped, which raised a Sentinel case, and anything that got through. Record it in NOTES.md.
 ```
 
-**11. AI-closed check.** Read a web server access log with AI closed and point out the two requests that are injection and XSS attempts, and say what each was trying to do. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**11. AI-closed check.** Read a web server access log with AI closed and point out the two requests that are injection and XSS attempts, and say what each was trying to do. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **12. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 

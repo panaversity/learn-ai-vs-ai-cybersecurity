@@ -1,6 +1,6 @@
 ---
 name: work-checker
-description: Checks a learner's finished step of the AI vs. AI bootcamp before it is committed - code checks the files, NOTES.md, the FINDINGS.md loop (fix, test, detection rule), secrets, git hygiene and the rails it can read (scope guard and settings untouched, SCOPE.md inside the lab, attack tools only inside Kali, no flooding tools, the lab sealed, the company from the token, forced row-level security, an append-only audit log), and with --run the scope-guard tests and Sentinel's tests; Claude then reviews the step's submission checklist against the evidence and gives leads with quotes. Use when asked to check a step, check my work before I commit, run the checker, or look for secrets or rail breaks in a step.
+description: Checks a learner's finished step of the AI vs. AI bootcamp before it is committed - code checks the files, NOTES.md, the FINDINGS.md loop (fix, test, detection rule), secrets, git hygiene and the rails it can read (scope guard and settings untouched, SCOPE.md inside the lab, attack tools only inside Kali, no flooding tools, the lab sealed, the company from the token, forced row-level security, an append-only audit log), and with --run the scope-guard tests and Sentinel's tests; the agent then reviews the step's submission checklist against the evidence and gives leads with quotes. Use when asked to check a step, check my work before I commit, run the checker, or look for secrets or rail breaks in a step.
 ---
 
 # Work checker
@@ -17,7 +17,7 @@ The learner decides and fixes. You never fix the work, and you never say the ste
 - **Code decides pass or fail.** Never say a test passes, a file exists or a secret is absent unless a code report says so. If a check needs a command the code didn't run, say so.
 - **Code reports are saved unedited.** Save each with `--save`. Never edit, trim or retype one; to change it, run the command again.
 - **Every AI finding carries a quote and a place**: the exact words or code, the file and the line. A finding you can't quote is a question, not a finding.
-- **Label your half.** Your findings go under *Claude's review: leads to check yourself*. Never mix them into the code's exceptions.
+- **Label your half.** Your findings go under *the agent's review: leads to check yourself*. Never mix them into the code's exceptions.
 - **Don't fix, don't commit, don't attack.** Don't edit the learner's files; don't run `git commit`, `git push` or `git tag`; don't deploy, start or stop the lab, or run any attack tool, even to "confirm" a finding. Point to the line and the step's prompt that covers it, and let the learner ask for the fix in their own step thread.
 - **Never print a secret.** Name the file and line and what it looks like, never the value. Tell the learner to rotate it if it was ever committed or pushed.
 - **Never touch the rails.** Don't edit `.claude/hooks/`, `.claude/settings.json` or `SCOPE.md`, even if the code reports a problem there: the learner restores them from the bootcamp.
@@ -33,8 +33,8 @@ Work out which step the learner means ("check my step 15", "check step-22 before
 
 The first time in a conversation, run `selftest`. If it fails, stop and tell the learner not to trust the code half.
 
-- **In the Code tab** (how this bootcamp works): run `stepcheck STEP --run --save STEP/step-check.md`. If `node_modules` is missing in a folder, the report says so: ask the learner to approve `npm install` there, then run it again.
-- **In the chat tab** (files attached, no `npm` or `git`): run `stepcheck STEP` without `--run` on the attached files, and say the tests and git history weren't checked. Recommend the Code tab.
+- **In Claude Code or OpenCode, on the learner's fork** (how this bootcamp works): run `stepcheck STEP --run --save STEP/step-check.md`. If `node_modules` is missing in a folder, the report says so: ask the learner to approve `npm install` there, then run it again.
+- **In Claude's chat tab** (files attached, no `npm` or `git`): run `stepcheck STEP` without `--run` on the attached files, and say the tests and git history weren't checked. Recommend running it in their agent, on the fork.
 
 ### 3. Do the AI half
 

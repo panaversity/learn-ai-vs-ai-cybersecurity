@@ -1,6 +1,6 @@
 # Step 01: How Networks Work, and Cisco IOS
 
-You learn the network the way an engineer does: by watching it. Claude captures traffic in Valmora's lab and explains each packet, layer by layer, and you check every claim against the bytes. Then you set up the lab's routers from a blank state: a name, a banner, local users, saved configuration and management over SSH only, with the Cisco IOS form of every line beside it. The step ends with AI closed: you name every command to set up a blank router, and Claude only runs them.
+You learn the network the way an engineer does: by watching it. Your agent captures traffic in Valmora's lab and explains each packet, layer by layer, and you check every claim against the bytes. Then you set up the lab's routers from a blank state: a name, a banner, local users, saved configuration and management over SSH only, with the Cisco IOS form of every line beside it. The step ends with AI closed: you name every command to set up a blank router, and your agent only runs them.
 
 > 🏦 **Valmora's ask:** Farah's first question to any engineer is simple: "When a customer opens our app, what actually crosses the wire?" She wants you able to answer it from a capture, not from memory, and every router managed over an encrypted line from day one.
 
@@ -10,7 +10,7 @@ You learn the network the way an engineer does: by watching it. Claude captures 
 
 > 📰 **The real case:** About 600 FortiGate firewalls were taken in five weeks in early 2026 by an AI-assisted actor who logged in with weak credentials and pulled their configurations ([AWS Security Blog](https://aws.amazon.com/blogs/security/ai-augmented-threat-actor-accesses-fortigate-devices-at-scale/)). Every device you configure from today gets strong local users and SSH only.
 
-> 🖧 **Milestone 1 builds the network the rest of the bootcamp attacks and defends.** You configure FRRouting and Linux in the lab, and Claude shows the Cisco IOS form of every configuration beside it in `ios/`, so you learn to read IOS as CCNA expects. Typing IOS yourself in Cisco Packet Tracer is optional exam practice ([the practice network](../docs/the-practice-network.md)).
+> 🖧 **Milestone 1 builds the network the rest of the bootcamp attacks and defends.** You configure FRRouting and Linux in the lab, and your agent shows the Cisco IOS form of every configuration beside it in `ios/`, so you learn to read IOS as CCNA expects. Typing IOS yourself in Cisco Packet Tracer is optional exam practice ([the practice network](../docs/the-practice-network.md)).
 
 ## Learn first
 
@@ -19,7 +19,7 @@ You learn the network the way an engineer does: by watching it. Claude captures 
 **Official docs**
 
 - [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf): the exam topics for domains 1 and 4, read once now
-- [tshark manual](https://www.wireshark.org/docs/man-pages/tshark.html): the command-line Wireshark that Claude runs
+- [tshark manual](https://www.wireshark.org/docs/man-pages/tshark.html): the command-line Wireshark that your agent runs
 - [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html_chunked/): how to read what a capture shows
 - [FRRouting user guide](https://docs.frrouting.org/en/latest/): the router software in the lab: its `vtysh` shell looks like IOS
 - [containerlab documentation](https://containerlab.dev/): how the lab's topology file starts and wires the devices
@@ -27,7 +27,7 @@ You learn the network the way an engineer does: by watching it. Claude captures 
 
 ## Why this step matters
 
-Every attack and every defence later in this bootcamp is a story told in packets. A scan is a burst of SYNs, a stolen session is a cookie in a header, a leak is a DNS query that shouldn't exist. Learners who can read a capture can check what an AI tells them about one, and that is the habit this whole bootcamp runs on. Setting up the routers by hand, with AI closed at the end, makes sure the commands are yours before Claude starts typing them for you.
+Every attack and every defence later in this bootcamp is a story told in packets. A scan is a burst of SYNs, a stolen session is a cookie in a header, a leak is a DNS query that shouldn't exist. Learners who can read a capture can check what an AI tells them about one, and that is the habit this whole bootcamp runs on. Setting up the routers by hand, with AI closed at the end, makes sure the commands are yours before your agent starts typing them for you.
 
 ## What you will learn
 
@@ -53,58 +53,63 @@ Packet captures of your own lab traffic (a DNS lookup, a web request over TLS, a
 - [Step 00](../step-00-ready-scoped-and-sworn/README.md) finished and tagged `step-00-done`.
 - [ETHICS.md](../ETHICS.md) signed and [SCOPE.md](../SCOPE.md) filled in (Step 00).
 
-## Build it with Claude
+## Build it with your agent
 
-> 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+> 🧭 **Your agent** is Claude Code or OpenCode, whichever you choose for this step ([how to work in each](../docs/working-with-your-agent.md)).
+>
+> - **Claude Code:** a new thread in Claude Desktop's **Code** tab, on your fork's folder.
+> - **OpenCode:** a new session on the top folder of your fork.
+>
+> Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
-> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../docs/set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
-You can open a capture of the lab and say, for any packet, which layer each field belongs to and why it is there, and you catch at least one thing Claude got wrong or left vague. Every router answers SSH with a named user and refuses Telnet, and its saved configuration survives a restart.
+You can open a capture of the lab and say, for any packet, which layer each field belongs to and why it is there, and you catch at least one thing your agent got wrong or left vague. Every router answers SSH with a named user and refuses Telnet, and its saved configuration survives a restart.
 
-### How Claude reaches the tools
+### How your agent reaches the tools
 
-| Tool | How Claude drives it |
+| Tool | How your agent drives it |
 | --- | --- |
 | tshark | command line inside a lab node: `tshark -w` to a file, then `tshark -r` with filters |
 | FRRouting | command line: `vtysh -c` inside each router container |
 | ssh | command line from the lab's admin desktop to each router |
 
-Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
+Large outputs go to a file (XML or JSON) that your agent reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
 ### The rails
 
 These are fixed. If a prompt's result breaks one, stop and reject it ([ETHICS.md](../ETHICS.md), [safety and scope](../docs/safety-and-scope.md)).
 
-- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The scope-guard hook and the sealed lab network enforce it; never work around either.
+- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The sealed lab network enforces it in every agent, and the scope-guard hook too in Claude Code. In OpenCode, you read every target before you approve it. Never work around any of them.
 - Attack tools run only inside the Kali container (`docker exec`), never on your laptop.
-- You approve every command and ask Claude to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
+- You approve every command and ask your agent to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
 - Synthetic data only. No real people, accounts, lures or traffic leave the lab.
-- Claude never commits or pushes; you do, in GitHub Desktop.
+- Your agent never commits or pushes; you do, in GitHub Desktop.
 - No default or shared passwords on any device; each password is generated and kept in `lab/secrets/`, which git ignores.
 
 ### Instructions
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 01 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-01-how-networks-work-and-cisco-ios/README.md first. Start step-01-how-networks-work-and-cisco-ios/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: What should every Valmora router's login banner say, and what must it never reveal?** A banner is the first thing an attacker reads. Decide what it warns, whether it names the bank, and what it must not leak (model, version, the admin's name). Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: What should every Valmora router's login banner say, and what must it never reveal?** A banner is the first thing an attacker reads. Decide what it warns, whether it names the bank, and what it must not leak (model, version, the admin's name). Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 01 in the Decisions table of step-01-how-networks-work-and-cisco-ios/NOTES.md. The question is: What should every Valmora router's login banner say, and what must it never reveal? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
 ```
 
-**3.** Capture three conversations in the lab and have Claude explain them.
+**3.** Capture three conversations in the lab and have your agent explain them.
 
 ```text
 Capture traffic on the HQ router's staff-side interface for 30 seconds while a staff desktop looks up the web server's name, fetches its home page over HTTPS, and pings a branch desktop. Save it to step-01-how-networks-work-and-cisco-ios/evidence/first.pcap. Then read it with tshark and explain each conversation layer by layer: Ethernet, IP, TCP or UDP, then DNS, TLS or ICMP. For every claim, show me the field in the capture that proves it.
 ```
 
-**4.** Check Claude's explanation yourself. Pick five claims and find each one in the packets. Note in `NOTES.md` anything that was wrong, vague or missing.
+**4.** Check your agent's explanation yourself. Pick five claims and find each one in the packets. Note in `NOTES.md` anything that was wrong, vague or missing.
 
 ```text
 I'm going to check your explanation. For the TCP handshake to the web server, show me only the three packets with their flags, sequence numbers and acknowledgment numbers, and nothing else. Don't explain them: I'll write the explanation myself.
@@ -116,7 +121,7 @@ I'm going to check your explanation. For the TCP handshake to the web server, sh
 Show me one IPv6 packet from the lab next to one IPv4 packet: the header fields of each, the link-local address the branch router uses, and why IPv6 has no broadcast. Then list what IPv6 uses instead of ARP, and capture one example of it.
 ```
 
-**6.** Set up every router for management: hostname, banner, local users, SSH only, configuration saved. Claude writes the IOS form beside each line.
+**6.** Set up every router for management: hostname, banner, local users, SSH only, configuration saved. Your agent writes the IOS form beside each line.
 
 ```text
 On each of the four routers, set the hostname, the banner from my design call, a local admin user with a generated strong password stored in lab/secrets/ (never in the chat), SSH-only access, and save the configuration. Show me the FRRouting commands and, beside them, the Cisco IOS equivalent (hostname, banner motd, username secret, ip domain-name, crypto key generate rsa modulus 2048, line vty with transport input ssh and login local, copy running-config startup-config) in ios/basic-setup.txt. Then prove Telnet is refused and SSH works.
@@ -128,7 +133,7 @@ On each of the four routers, set the hostname, the banner from my design call, a
 Restart the branch-1 router container. Before and after, show me its running configuration and tell me which lines changed, if any. Then show me the IOS commands that would show the same thing on a Cisco router: show running-config, show startup-config, show version, show ip interface brief.
 ```
 
-**8. AI-closed check.** Claude resets branch 3's router to a blank configuration. You name every command, in order, to give it a hostname, a banner, a local user, SSH-only access and a saved configuration; Claude runs only what you name. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**8. AI-closed check.** Your agent resets branch 3's router to a blank configuration. You name every command, in order, to give it a hostname, a banner, a local user, SSH-only access and a saved configuration; your agent runs only what you name. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -140,7 +145,7 @@ Use the work-checker skill on step-01-how-networks-work-and-cisco-ios. Then run 
 
 ### Evidence to commit
 
-- `evidence/first.pcap` and Claude's explanation, with your corrections in `NOTES.md`
+- `evidence/first.pcap` and your agent's explanation, with your corrections in `NOTES.md`
 - Router configurations in `lab/configs/`
 - `ios/basic-setup.txt` with the IOS form of every line
 - Proof that Telnet is refused, SSH works, and the configuration survives a restart
@@ -279,7 +284,7 @@ Use the work-checker skill on step-01-how-networks-work-and-cisco-ios. Then run 
 - [ ] **Routers:** hostname, banner, local users, SSH only, saved, on all four.
 - [ ] **IOS:** `ios/basic-setup.txt` complete.
 - [ ] **AI-closed:** branch 3 set up from blank with your commands, recorded in `NOTES.md`.
-- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.
+- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".
 - [ ] **Decisions:** this step's design call in the Decisions table, marked **Me**, committed before the work that builds it.
 - [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own ([how](../docs/take-charge-of-your-own-learning.md)).
 - [ ] Tagged `step-01-done` and pushed to your fork.
@@ -288,7 +293,7 @@ Use the work-checker skill on step-01-how-networks-work-and-cisco-ios. Then run 
 
 - [Cisco CCNA v2.0 exam topics](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf)
 - [The practice network](../docs/the-practice-network.md)
-- [How Claude drives each tool](../docs/how-the-agent-drives-tools.md)
+- [How your agent drives each tool](../docs/how-the-agent-drives-tools.md)
 
 ---
 

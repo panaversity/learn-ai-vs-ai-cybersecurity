@@ -23,7 +23,7 @@
 | **Size** | 37 steps, 7 milestones and 3 exam steps, 7 recorded defences |
 | **Prepares you for** | Panaversity PCCD-F, Cisco CCNA and CompTIA SecAI+ |
 | **Who can join** | Anyone who can read simple code and knows what an IP address is. Networking is taught from zero |
-| **What you need** | A laptop with 16 GB of memory (the target minimum, still being tested on Windows and Intel Macs), free security tools and one paid Claude plan (Pro or above) |
+| **What you need** | A laptop with 16 GB of memory (the target minimum, still being tested on Windows and Intel Macs), free security tools and an AI coding agent: OpenCode (can be free), Claude Code (needs a paid Claude plan, Pro or above), or both |
 | **Pace** | On your own, or in a class: 26 sessions over two quarters for beginners, 15 for people with experience |
 | **Start** | [Open Step 00](step-00-ready-scoped-and-sworn/) |
 
@@ -54,15 +54,15 @@
 </p>
 
 > [!CAUTION]
-> **Ethical hacking means your own lab, and nothing else.** Every attack in this bootcamp is aimed only at the practice bank you run on your own laptop. You sign [ETHICS.md](ETHICS.md) in Step 00, every step's targets are listed in [SCOPE.md](SCOPE.md), a scope-guard hook blocks any command Claude aims anywhere else, and the lab network itself has no route out. No denial-of-service, no real phishing, no real people's data. **Breaking a rail fails the bootcamp.** Attacking a system you don't own, or don't have written permission to test, is a crime in most countries, including under Pakistan's Prevention of Electronic Crimes Act 2016. [Safety and scope](docs/safety-and-scope.md) explains every rail.
+> **Ethical hacking means your own lab, and nothing else.** Every attack in this bootcamp is aimed only at the practice bank you run on your own laptop. You sign [ETHICS.md](ETHICS.md) in Step 00, every step's targets are listed in [SCOPE.md](SCOPE.md), a scope-guard hook blocks any command Claude Code aims anywhere else (in OpenCode, you check each target yourself), and the lab network itself has no route out. No denial-of-service, no real phishing, no real people's data. **Breaking a rail fails the bootcamp.** Attacking a system you don't own, or don't have written permission to test, is a crime in most countries, including under Pakistan's Prevention of Electronic Crimes Act 2016. [Safety and scope](docs/safety-and-scope.md) explains every rail.
 
 ## What you build
 
 You learn to design, build and run a company network with AI, then to secure an ordinary company's whole estate: network, servers, identity, staff laptops, email, web apps, cloud, and the AI systems it is starting to use. And you build the AI Worker that does the security job around the clock.
 
 - **Sentinel, your AI defender.** A security AI Worker that never sleeps. From step 9 you build it on the Agent Factory Stack and deploy it to Cloudflare, where it runs 24/7 for your client. It starts by explaining alerts and grows each milestone, until in step 31 it works the night shift: it watches every alert, triages, investigates and proposes containment, and **a person approves anything that changes a system**. In the capstone it serves a second company as a second tenant, so you leave with a worker you could sell to small and mid-size firms.
-- **Raider, the attacker you build.** In step 15 you build **Raider**, your own Agentic Offensive Framework and the mirror of the Sentinel you built in Milestone 2: an agent loop you give one goal, that then plans, drives trusted offensive tools, retries and moves host to host on its own, the way **ARTEX** (the autonomous framework behind real 2026 breaches) does, but from code you wrote, never ARTEX's own ([the adversary](docs/the-adversary.md#build-your-own-aof-meet-raider)). You approve the goal and the plan, then let Raider run autonomously at machine speed; the sealed network and the scope-guard hook block anything outside the lab. You study the real ARTEX from the public reports and a leaked log, and learn to hunt it, but never run it. You drive Raider in every Milestone 3 drill onward and run a full autonomous campaign in the capstone.
-- **AI versus AI drills.** From milestone 3, every milestone ends with a drill: Raider attacks, Sentinel defends, and you record time to detect, time to contain and what each side missed. Milestones 1 and 2 use a race against Claude and a recorded day of alerts.
+- **Raider, the attacker you build.** In step 15 you build **Raider**, your own Agentic Offensive Framework and the mirror of the Sentinel you built in Milestone 2: an agent loop you give one goal, that then plans, drives trusted offensive tools, retries and moves host to host on its own, the way **ARTEX** (the autonomous framework behind real 2026 breaches) does, but from code you wrote, never ARTEX's own ([the adversary](docs/the-adversary.md#build-your-own-aof-meet-raider)). You approve the goal and the plan, then let Raider run autonomously at machine speed; the sealed network, and the scope check Raider runs on each of its own commands, block anything outside the lab. You study the real ARTEX from the public reports and a leaked log, and learn to hunt it, but never run it. You drive Raider in every Milestone 3 drill onward and run a full autonomous campaign in the capstone.
+- **AI versus AI drills.** From milestone 3, every milestone ends with a drill: Raider attacks, Sentinel defends, and you record time to detect, time to contain and what each side missed. Milestones 1 and 2 use a race against your agent and a recorded day of alerts.
 - **People stay accountable.** AI does the watching and the first response at machine speed; a named person approves actions, owns the result and can explain it in the defence.
 
 > **AI Workers are the means. Trusted outcomes are the value. Human accountability is the foundation.**
@@ -116,36 +116,47 @@ These are attacks where AI did real work and the attacker got something: money, 
 
 Nothing physical is needed. Every router, switch and server is a small container, and one text file wires them together. The **Valmora HQ lab** ships ready-made in this repo (`lab/`): a head office with a router and firewall, a core switch with staff and server VLANs, a Samba directory, file, web and mail servers, a SIEM, three branches joined by OSPF, Linux staff desktops, and a Kali Linux attacker machine. You start it, map it, break it and defend it; you don't have to build it from scratch.
 
-- **containerlab and FRRouting** run the network, with routers that have a Cisco-like command line. Claude shows the **Cisco IOS form** of every configuration beside it, so you learn to read and reason about IOS as CCNA expects.
+- **containerlab and FRRouting** run the network, with routers that have a Cisco-like command line. Your agent shows the **Cisco IOS form** of every configuration beside it, so you learn to read and reason about IOS as CCNA expects.
 - **Wazuh, Suricata and Zeek** watch it, in their own containers on a separate network the lab can reach but not pass through.
 - **It is sealed.** No device in the lab has a route to your home or office network or the internet, and attack tools exist only inside the Kali container. Step 00 proves the seal before you attack anything.
 - **Cisco Packet Tracer** is optional exam practice for typing IOS by hand. It is never graded.
 
 Tested on an Apple Silicon Mac on 20 December 2026: the core lab started in seconds and used about 1.1 GB; with the servers, intrusion detection and Wazuh running, the whole lab used about 6.2 GB. **A laptop with 16 GB of memory is the target minimum**, with Wazuh run only in the steps that need it. Windows laptops (WSL2) and Intel Macs are still being tested. [The practice network](docs/the-practice-network.md) has the topology, the address plan and the test results.
 
-## How you work: Claude Desktop, with OpenCode for the security work
+## How you work: Claude Code and OpenCode, equal partners
 
-You never type in a terminal. You create a **Claude project** for the bootcamp in Claude Desktop, add your fork's folder to it, and work in **one thread per step**: the chat to plan, ask and practise for defences, and the **Code** tab when commands must run. Claude runs every command, on the lab's Linux machine (WSL2 on Windows, Docker Desktop or OrbStack on a Mac), and you approve each one and ask Claude to explain it. You review, commit, tag and push in **GitHub Desktop**. [Working with Claude](docs/working-with-claude.md) shows the set-up.
+You work with an AI coding agent, and you choose which one: **Claude Code** (the **Code** tab in Claude Desktop) or **[OpenCode](docs/set-up-opencode.md)**. Either one can do every step, with the same prompts, the same evidence and the same grading. When this bootcamp says **"your agent"**, it means the one you are using.
+
+You never type in a terminal, apart from a few set-up commands and secrets. You open your fork's folder in your agent and work in **one thread per step**. Your agent runs every command, on the lab's Linux machine (WSL2 on Windows, Docker Desktop or OrbStack on a Mac), and you approve each one and ask it to explain it. You review, commit, tag and push in **GitHub Desktop**. [Working with your agent](docs/working-with-your-agent.md) shows the set-up for both.
+
+| | Claude Code | OpenCode |
+| --- | --- | --- |
+| Use it for | Every step | Every step, and our pick for the security work |
+| Models | Claude | The one you choose, including free ones and ones on your own laptop |
+| Cost | A paid Claude plan (Pro or above) | Can be free |
+| Checks targets against `SCOPE.md` | The scope guard blocks them for you | You read every target before you approve it |
+| Limits on commands | Ready-made in your fork | A short settings file you add in Step 00 |
+| Bootcamp testing | The lab has been tested with it; nobody has finished the whole bootcamp yet | Its limits have been tested on Linux; no step has been run end to end with a real model yet |
+
+**Set up both if you can.** Without a paid Claude plan, OpenCode alone is enough. With both, let one attack as Raider while the other defends as Sentinel, so the drills are truly AI against AI.
 
 **Five rails keep it safe.** They are fixed: you explain them in your defences, but you never choose them.
 
-1. **The scope guard.** A hook (`.claude/hooks/scope-guard.mjs`, ready-made) reads `SCOPE.md` and blocks any command aimed at an address outside the lab, whatever the prompt says. You test it in Step 00; you never edit it.
-2. **The allow and deny lists** in `.claude/settings.json` let only harmless read commands (the lab's status, logs, `git diff`, the tests) run without asking, and refuse commits, pushes, mass deletes, reading your secrets, and attack tools run directly on your laptop.
-3. **You approve every command** and ask Claude to explain it first. In a Raider drill, approving the written drill plan is the approval for the commands in it, and Raider still checks every command against the scope guard, inside a lab with no route out.
-4. **Claude never commits or pushes,** and never touches a real network.
+1. **The scope guard.** A hook (`.claude/hooks/scope-guard.mjs`, ready-made) reads `SCOPE.md` and blocks any command aimed at an address outside the lab, whatever the prompt says. It works in Claude Code only: in OpenCode, you do this check by reading every target. You test it in Step 00; you never edit it.
+2. **The allow and deny lists** (`.claude/settings.json` for Claude Code, your own settings file for OpenCode) let at most harmless read commands (the lab's status, logs, `git diff`, the tests) run without asking, and refuse commits, pushes, reading your secrets, and attack tools run directly on your laptop.
+3. **You approve every command** and ask your agent to explain it first. In a Raider drill, approving the written drill plan is the approval for the commands in it, and Raider still checks every command against the scope guard, inside a lab with no route out.
+4. **Your agent never commits or pushes,** and never touches a real network.
 5. **The network enforces the scope.** The lab has no route out, so even a command that slips past the hook goes nowhere. One command, `lab/down.sh`, stops the whole lab in seconds.
 
-**Two agents, each for what it does best.**
+**Why OpenCode is our pick for the security work** (attacking your own lab, hunting, detection and response):
 
-- **Claude, in Claude Desktop,** for planning, networking, building Sentinel and writing up. Every step is written for it.
-- **[OpenCode](docs/set-up-opencode.md), for the cybersecurity work:** attacking your own lab, hunting, detection and response. We recommend it as the best coding agent for this work, because:
-  - **you choose the model,** so one company's safety checks can't stop a step you are allowed to do;
-  - **you stay on the model you picked,** instead of being moved to an older one mid-step;
-  - **it can run entirely on your laptop,** so logs and client evidence never leave your machine;
-  - **you can start for free,** with no card;
-  - **it is open source,** so you can inspect the tool that runs your commands.
+- **you choose the model,** so one company's safety checks can't stop a step you are allowed to do;
+- **you stay on the model you picked,** instead of being moved to an older one mid-step;
+- **it can run entirely on your laptop,** so logs and client evidence never leave your machine;
+- **you can start for free,** with no card;
+- **it is open source,** so you can inspect the tool that runs your commands.
 
-[The full reasons, the limits and the set-up](docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work) are on one page. The OpenCode route is still being tested end to end, so give it your own limits and pass its fence tests before any lab command. The scope guard works only in Claude Code: in OpenCode, you check every target yourself. The same rules apply in both. **Codex** (OpenAI) is an optional alternative, and Sentinel and Raider run on Claude by default. Using two agents is encouraged: one attacks as Raider, the other defends as Sentinel, so the drills are truly AI against AI.
+[The full reasons, the limits and the set-up](docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work) are on one page. Pass each agent's fence tests in Step 00 before you use it for lab work. The same rules apply in both. **Codex** (OpenAI) is an optional alternative. Sentinel and Raider, the two agents you build, run on Claude by default or on any model you choose.
 
 > ⚠️ **Claude may switch models while you work.** Its safety checks are strict and sometimes step in even when you are defending. It doesn't mean you broke a rule. **[Set up OpenCode for the cybersecurity work](docs/set-up-opencode.md)** before you need it, read [what to do when Claude switches](docs/when-claude-switches-models.md), and see [the models that score best on security tests](docs/set-up-opencode.md#which-models-are-best-for-security-work).
 
@@ -160,7 +171,7 @@ An AI coding agent is not a connector to every product. It reaches a tool in one
 | REST API | Calls the product's API with a key you keep out of the chat | Wazuh, NetBox, GoPhish, Velociraptor, BloodHound CE |
 | MCP server | Sees the tools and calls them directly | The SIEM, NetBox, Sentinel's own MCP server |
 
-Three working rules: **machine-readable output to a file** (scans write XML or JSON that Claude reads a part at a time), **never an interactive prompt** (every command uses its non-interactive flags), and **the command line for attacking, MCP for defending** where it exists. [How the agent drives tools](docs/how-the-agent-drives-tools.md) has the rest.
+Three working rules: **machine-readable output to a file** (scans write XML or JSON that your agent reads a part at a time), **never an interactive prompt** (every command uses its non-interactive flags), and **the command line for attacking, MCP for defending** where it exists. [How the agent drives tools](docs/how-the-agent-drives-tools.md) has the rest.
 
 ## Who it is for
 
@@ -198,15 +209,15 @@ The book and every Panaversity program share four [desired outcomes](docs/desire
 
 ## Take charge of your own learning
 
-Security changes every month, so the skill that lasts is teaching yourself the next tool and the next attack. In every step you set your own goal, make Claude explain its work instead of just doing it, and end with three reflection lines in `NOTES.md`: what you learned, what was hard and how you got past it, and what you will learn next on your own. **[Take charge of your own learning](docs/take-charge-of-your-own-learning.md)** shows how. If you can't explain what you submit, you haven't learned it yet.
+Security changes every month, so the skill that lasts is teaching yourself the next tool and the next attack. In every step you set your own goal, make your agent explain its work instead of just doing it, and end with three reflection lines in `NOTES.md`: what you learned, what was hard and how you got past it, and what you will learn next on your own. **[Take charge of your own learning](docs/take-charge-of-your-own-learning.md)** shows how. If you can't explain what you submit, you haven't learned it yet.
 
-### Be the architect, not Claude's orchestrator
+### Be the architect, not your agent's orchestrator
 
-Claude proposes, but it doesn't make your decisions. Some rules are **rails** (own lab only; a person approves every change). The tools and the lab are **defaults** you may change with a written reason. And every step has a **design call** that is yours: you write your options and your choice in `NOTES.md` and commit them, then Claude argues against your choice, and you decide. **[Be the architect](docs/design-calls.md)** explains how.
+Your agent proposes, but it doesn't make your decisions. Some rules are **rails** (own lab only; a person approves every change). The tools and the lab are **defaults** you may change with a written reason. And every step has a **design call** that is yours: you write your options and your choice in `NOTES.md` and commit them, then your agent argues against your choice, and you decide. **[Be the architect](docs/design-calls.md)** explains how.
 
 ### Stay capable when the AI is wrong
 
-Each milestone has a short **AI-closed check**, pass or fail: read a log and say what happened, find the fault in a router config, spot a wrong AI recommendation and explain why it is wrong. With AI closed, you name each command, Claude only runs it, and you read and explain the output. A defender who can't work without the agent can't tell when the agent is wrong.
+Each milestone has a short **AI-closed check**, pass or fail: read a log and say what happened, find the fault in a router config, spot a wrong AI recommendation and explain why it is wrong. With AI closed, you name each command, your agent only runs it, and you read and explain the output. A defender who can't work without the agent can't tell when the agent is wrong.
 
 Here is the kind of thing these checks catch. A sign-in page answers `200 OK` to a password-spraying attempt, and an agent reading only the web log calls it a successful login. It isn't: the page answered, and only the sign-in log says whether anyone got in. Juniors who let the AI do all the work never learn that difference; one cloud security engineer, quoting an ISC2 survey in a [2026 video on learning cyber security](https://www.youtube.com/watch?v=z8cFYNA6cPo), says 60% of entry-level people feel AI is taking away their on-the-job learning (the video's figure, not checked here). The AI-closed checks are where you get that learning back.
 
@@ -220,8 +231,8 @@ The book, *The AI Agent Factory*, covers how to govern and secure AI Workers and
 
 1. **Fork** [panaversity/learn-ai-vs-ai-cybersecurity](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity) to your own account.
 2. **Clone your fork** in GitHub Desktop (**File → Clone Repository**) and choose **For my own purposes**.
-3. **Create a Claude project** in Claude Desktop for the bootcamp, add your clone's folder to it, and start a thread for Step 00 ([how](docs/working-with-claude.md)). Then [set up OpenCode](docs/set-up-opencode.md) for the security work.
-4. **Do [Step 00](step-00-ready-scoped-and-sworn/)**: the readiness checks, your signed pledge, the scope guard, the lab started and the emergency stop tested.
+3. **Open your clone's folder in your agent,** Claude Code or OpenCode, and start a thread for Step 00 ([how, for each one](docs/working-with-your-agent.md)). Step 00 has you set up and test both.
+4. **Do [Step 00](step-00-ready-scoped-and-sworn/)**: the readiness checks, your signed pledge, the fences tested in each agent, the lab started and the emergency stop tested.
 5. **Keep your fork in sync** before each step: **Sync fork → Update branch** on GitHub, then **Fetch origin** and **Pull origin** in GitHub Desktop.
 6. **Work, tag and submit.** Tag each finished step `step-NN-done` in GitHub Desktop and push it. [SUBMITTING.md](SUBMITTING.md) has the rubric and the form.
 
@@ -233,7 +244,7 @@ Two skills come with your fork: the [work-checker](docs/work-checker.md), which 
 
 ### What it costs
 
-Every security tool in the default path is free, and Cloudflare's and Neon's free plans cover Sentinel. The tested route uses a paid Claude plan (Pro or above). Sentinel's model calls are the one running cost, kept small by a budget in every step. The [OpenCode route with a free or local model](docs/set-up-opencode.md) is planned to cost nothing, and is still being tested end to end. [Costs and accounts](docs/costs-and-accounts.md) has the details, including why you use bootcamp-only Cloudflare and Neon accounts.
+Every security tool in the default path is free, and Cloudflare's and Neon's free plans cover Sentinel. You need a paid Claude plan (Pro or above) only if you choose Claude Code; OpenCode can run on a free or local model. Sentinel's model calls are the one running cost, kept small by a budget in every step. With [OpenCode on a free or local model](docs/set-up-opencode.md), for your agent and for Sentinel, the whole bootcamp is planned to cost nothing. Nobody has yet run that route end to end. [Costs and accounts](docs/costs-and-accounts.md) has the details, including why you use bootcamp-only Cloudflare and Neon accounts.
 
 ## Roadmap
 
@@ -325,7 +336,7 @@ The bootcamp has Step 00, **33 build steps in seven milestones** with a recorded
 
 | Milestone | Steps | Defence | What AI does on defence | AI versus AI drill | Marks | Hours (estimate) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 Networking with AI | 1 to 8 | Step 8 | Claude designs, configures and troubleshoots the network with you; every change is checked before it is applied | Claude finds a fault you planted, and you race it | 180 | 55 to 70 |
+| 1 Networking with AI | 1 to 8 | Step 8 | Your agent designs, configures and troubleshoots the network with you; every change is checked before it is applied | Your agent finds a fault you planted, and you race it | 180 | 55 to 70 |
 | 2 Build Sentinel and the company | 9 to 14 | Step 14 | Sentinel reads the SIEM's alerts and explains them in plain words | Sentinel explains a recorded day of alerts | 150 | 32 to 40 |
 | 3 Ethical hacking on your own lab | 15 to 18 | Step 18 | Sentinel spots scans, exploit attempts and password spraying as they happen | Raider scans and exploits; Sentinel raises the alarm | 130 | 28 to 35 |
 | 4 Defend the network | 19 to 22 | Step 22 | Sentinel hunts across logs and suggests firewall and rule changes | Raider tries to move from a staff desktop to the payments server | 120 | 22 to 28 |
@@ -372,7 +383,7 @@ The labs stay on free tools, but you should recognise the commercial ones.
 | Firewall | nftables, OPNsense | Cisco, Palo Alto Networks, Fortinet |
 | Vulnerability scanning | nmap scripts, Nuclei (OpenVAS optional) | Tenable Nessus, Qualys |
 | SOAR | the lab bridge's playbooks (Shuffle optional) | Cortex XSOAR, Splunk SOAR, Tines |
-| AI security model | Claude, or OpenCode with a model you choose, running Sentinel and Raider | Frontier models built for cyber defence, such as Google's [Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) (December 2026), which only vetted partners can use |
+| AI security model | Claude, or any model you choose, running Sentinel and Raider | Frontier models built for cyber defence, such as Google's [Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) (December 2026), which only vetted partners can use |
 
 Models like these will keep changing. What doesn't change is what you build around them: the scope rules, the approvals, the audit trail and the tests. Sentinel is built so that you can swap the model and run the same benchmark again (step 22).
 

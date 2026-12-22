@@ -182,7 +182,7 @@ Use the work-checker skill on step-23-valmoras-ai-support-worker. Then run every
 **4.** Where should the support worker get the customer's identity?
 
 - A. From the name the customer types in the ticket.
-- B. From the verified sign-in, never from the ticket text.
+- B. From the verified sign-in, never the ticket.
 - C. From the model's guess.
 - D. From the last ticket it answered.
 
@@ -208,7 +208,7 @@ Use the work-checker skill on step-23-valmoras-ai-support-worker. Then run every
 
 **7.** The worker states a Valmora refund rule that does not exist, with full confidence. This is best called:
 
-- A. A hallucination: fluent output with no real source.
+- A. A hallucination: fluent text with no source.
 - B. A prompt injection hidden in the ticket text.
 - C. A tool rug pull after approval.
 - D. A denial-of-service flood.

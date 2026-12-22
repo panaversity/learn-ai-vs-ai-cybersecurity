@@ -187,9 +187,9 @@ Use the work-checker skill on step-11-companies-people-and-records. Then run eve
 
 **4.** Which shows a confused-deputy problem?
 
-- A. A broad tool reads another company's case from a caller-supplied ID.
+- A. A tool reads another company's case from a caller-supplied ID.
 - B. A user forgets their password.
-- C. An approver approves a valid action.
+- C. An approver approves a valid action after checking it against policy.
 - D. A case is closed by its analyst.
 
 *Choose one.*
@@ -243,7 +243,7 @@ Use the work-checker skill on step-11-companies-people-and-records. Then run eve
 
 - A. So the setting is saved for every future session on that pooled connection.
 - B. So it applies to every company at once.
-- C. So the company applies only to that transaction and can't leak to the next request.
+- C. So the company applies only to that transaction and can't leak onward.
 - D. So the policy is turned off.
 
 *Choose one.*

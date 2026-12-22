@@ -8,7 +8,7 @@ You defend the three doors that don't look like the network: email, cloud accoun
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 2 (Securing AI systems), SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> 📰 **The real case:** Storm-0940 used AI agents to reach over 2,250 Microsoft 365 tenants through a supply-chain foothold in 2026 ([Microsoft]). Email, cloud and dependencies are the doors that bypass the network.
+> 📰 **The real case:** Storm-0940 used AI agents to reach over 2,250 Microsoft 365 tenants through a supply-chain foothold in 2026 ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/)). Email, cloud and dependencies are the doors that bypass the network.
 
 > 🧱 **Milestone 4: defend the network.** You turn milestone 3's findings into standing defences: segmentation, endpoint response, email and supply-chain controls, and detection engineering. Each ends in the loop, and the milestone's drill pits Raider against what you built ([the loop](../docs/the-loop.md)).
 

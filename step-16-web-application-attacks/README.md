@@ -8,7 +8,7 @@ Valmora's website and a practice app teach the web's worst holes: injection, bro
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> 📰 **The real case:** A hacker used Claude, then ChatGPT, against Mexican government systems in 2026, finding flaws and writing exploits ([Bloomberg; Live Science]). Web flaws are where many such break-ins start.
+> 📰 **The real case:** A hacker used Claude, then ChatGPT, against Mexican government systems in 2026, finding flaws and writing exploits ([Bloomberg](https://www.bloomberg.com/news/articles/2026-02-25/hacker-used-anthropic-s-claude-to-steal-sensitive-mexican-data); [Live Science](https://www.livescience.com/technology/artificial-intelligence/hackers-used-ai-to-steal-hundreds-of-millions-of-mexican-government-and-private-citizen-records-in-one-of-the-largest-cybersecurity-breaches-ever)). Web flaws are where many such break-ins start.
 
 > ⚔️ **Milestone 3: ethical hacking on your own lab.** In step 15 you build **Raider**, your own Agentic Offensive Framework: an agent loop you give one goal, that then plans, drives trusted tools and retries on its own, the mirror of the Sentinel you built in Milestone 2 ([the adversary](../docs/the-adversary.md#build-your-own-aof-meet-raider)). You approve the goal and the plan, then let Raider run autonomously at machine speed; the sealed network keeps every attack inside the lab, Raider checks each command against the scope guard before it runs, and you only study the real ARTEX, never run it. Every drill ends in the loop: find, attack, fix, prove, detect ([the loop](../docs/the-loop.md)).
 

@@ -9,10 +9,10 @@ No AI inside: the same folder always gives the same report.
 
 It never fixes, commits, tags, pushes, deploys, starts the lab or runs an attack tool.
 """
-import argparse, glob, hashlib, json, os, re, subprocess, sys
+import argparse, glob, hashlib, ipaddress, json, os, re, subprocess, sys
 
 DEFENCE = {8, 14, 18, 22, 27, 30, 33}
-AI_CLOSED = {2, 8, 18, 22, 27, 30, 33, 34, 35, 36}
+AI_CLOSED = {2, 8, 14, 18, 22, 27, 30, 33, 34, 35, 36}
 FINDINGS_STEPS = {13, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 33}
 SKIP_DIRS = {"node_modules", ".git", ".wrangler", ".cloudflare", "dist", "coverage", "raw"}
 CODE_EXT = (".ts", ".tsx", ".js", ".mjs", ".json", ".yaml", ".yml", ".sql", ".sh", ".conf", ".txt", ".md", ".env", ".toml")
@@ -88,6 +88,13 @@ def find_secrets(folders):
                         out.append(f"{p}, line {n}: looks like {what} (value not shown)"); break
     return out
 
+def in_lab(value):
+    """True when a network sits wholly inside one of the lab's ranges, as the scope guard itself allows."""
+    try: net = ipaddress.ip_network(value, strict=False)
+    except ValueError: return False
+    labs = [ipaddress.ip_network(n) for n in BOOTCAMP_NETS]
+    return any(net.version == lab.version and net.subnet_of(lab) for lab in labs)
+
 def check_rails(root="."):
     """The rails a file can show: the scope guard and settings in place, SCOPE.md inside the lab, no attack tool run outside Kali."""
     out = []
@@ -113,13 +120,15 @@ def check_rails(root="."):
     else:
         for line in m.group(1).splitlines():
             line = line.split("#")[0].strip()
-            if line.startswith("net:"):
-                net = line[4:].strip()
-                if net not in BOOTCAMP_NETS: out.append(f"SCOPE.md: `net: {net}` is not one of the lab's ranges. Only the lab may be in scope (rail 1).")
-            if line.startswith("host:"):
-                h = line[5:].strip()
+            parts = line.split(None, 1)
+            if len(parts) != 2: continue
+            kind, value = parts[0].rstrip(":").lower(), parts[1].strip()
+            if kind == "net":
+                if not in_lab(value): out.append(f"SCOPE.md: `net {value}` is not inside the lab's ranges. Only the lab may be in scope (rail 1).")
+            elif kind == "host":
+                h = value.lower()
                 if not (h.endswith((".valmora.lab", ".capstone.lab")) or h.startswith("clab-valmora-") or h.endswith(".workers.dev")):
-                    out.append(f"SCOPE.md: `host: {h}` is outside the lab and your own Workers. Check it is yours and bootcamp-only.")
+                    out.append(f"SCOPE.md: `host {value}` is outside the lab and your own Workers. Check it is yours and bootcamp-only.")
     return out
 
 def scripts_rails(folders):
@@ -285,7 +294,7 @@ def selftest():
         good_settings = {"permissions": {"allow": ["Bash(lab/status.sh)"], "deny": ["Bash(nmap *)", "Bash(hashcat *)", "Bash(sqlmap *)", "Bash(git commit *)", "Bash(git push *)"]},
                          "hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command", "command": "node .claude/hooks/scope-guard.mjs"}]}]}}
         w(".claude/settings.json", json.dumps(good_settings)); w(".claude/hooks/scope-guard.mjs", "// guard\n")
-        w("SCOPE.md", "# Scope\n\n```scope\nnet: 10.66.0.0/16\nnet: 8.8.8.0/24\nhost: *.valmora.lab\nhost: example.com\n```\n")
+        w("SCOPE.md", "# Scope\n\n```scope\nnet 10.66.0.0/16\nnet 8.8.8.0/24\nhost *.valmora.lab\nhost example.com\n```\n")
         w("step-15-recon-and-vulnerability-management/NOTES.md", "# Notes\n\n| Decision | Who |\n| --- | --- |\n| scan order | Claude |\n")
         w("step-15-recon-and-vulnerability-management/FINDINGS.md", "# Findings\n\n## F-15-01: Old web server\n\n- Severity: High\n- Fix: upgraded\n- Status: Open\n")
         w("step-15-recon-and-vulnerability-management/scan.sh", "#!/bin/sh\nnmap -sV 10.66.40.0/24 -oX out.xml\ndocker exec clab-valmora-kali nmap -sV 10.66.40.0/24 -oX /work/out.xml\nhping3 --flood 10.66.40.10\n")
@@ -303,8 +312,9 @@ def selftest():
         case("open finding without a date", "Open with no date" in o)
         case("attack tool outside Kali", "`nmap` runs outside" in o and o.count("`nmap` runs outside") == 1)
         case("flooding tool", "`hping3` is a flooding tool" in o)
-        case("SCOPE.md: a public net", "`net: 8.8.8.0/24` is not one of the lab's ranges" in o)
-        case("SCOPE.md: an outside host", "`host: example.com`" in o)
+        case("SCOPE.md: a public net", "`net 8.8.8.0/24` is not inside the lab's ranges" in o)
+        case("SCOPE.md: a lab subnet is fine, a wider net is not", in_lab("10.66.5.0/24") and in_lab("fd66:0:5::/48") and not in_lab("10.0.0.0/8") and not in_lab("nonsense"))
+        case("SCOPE.md: an outside host", "`host example.com`" in o)
         case("published port in the SOC compose", "port published on every interface" in o)
         case("tenant id in a tool input", "`orgId: z.`" in o)
         case("McpAgent flagged", "McpAgent" in o)
@@ -331,7 +341,7 @@ def selftest():
         g = "step-13-valmora-hq-start-map-harden"
         w(f"{g}/NOTES.md", "# Step 13 notes\n\nHours: in class 3 · at home 5 · total 8\n\n| Date | Decision | Options | Who decided | Why | Change |\n| --- | --- | --- | --- | --- | --- |\n| 2027-03-01 | patch order | two | Me | risk | new CVE |\n\n## Reflection\n\n- What I learned: how a default password becomes a finding.\n- What was hard, and how I got past it: Lynis output; I read its docs.\n- What I will learn next on my own: CIS benchmarks for Samba.\n")
         w(f"{g}/FINDINGS.md", "# Findings\n\n## F-13-01: Default admin password\n\n- Fix: changed and forced at first login\n- Test: tests/default-passwords.sh\n- Detection: detections/default-user-login.yml\n- Status: Closed\n")
-        w("SCOPE.md", "```scope\nnet: 10.66.0.0/16\nhost: *.valmora.lab\n```\n")
+        w("SCOPE.md", "```scope\nnet 10.66.0.0/16\nhost *.valmora.lab\n```\n")
         for f in ("lab/soc/compose.yml", "sentinel/src/tools.ts", "sentinel/migrations/0001.sql", "sentinel/src/db.ts", "step-15-recon-and-vulnerability-management/scan.sh"): os.remove(os.path.join(root, f))
         shutil.rmtree(os.path.join(root, ".git")); os.remove(os.path.join(root, "lab/secrets/wazuh.env"))
         c, o = run("stepcheck", "step 13")

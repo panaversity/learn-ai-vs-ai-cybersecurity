@@ -8,7 +8,7 @@ You stop an attacker who is already inside from reaching the money. You turn the
 
 > 🎯 **Exam map:** CCNA 4 (Network services and security); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> 📰 **The real case:** Across 2026, AI-assisted actors moved from a foothold to the valuable systems because networks were flat ([AWS FortiGate case]). Segmentation is the cheapest control that breaks that move.
+> 📰 **The real case:** In early 2026, an AI-assisted attacker got in through exposed firewalls with weak passwords, then used stolen credentials to try to move deeper into each network ([AWS Security Blog](https://aws.amazon.com/blogs/security/ai-augmented-threat-actor-accesses-fortigate-devices-at-scale/)). AWS lists network segmentation among the most effective defences, and that is what you build here.
 
 > 🧱 **Milestone 4: defend the network.** You turn milestone 3's findings into standing defences: segmentation, endpoint response, email and supply-chain controls, and detection engineering. Each ends in the loop, and the milestone's drill pits Raider against what you built ([the loop](../docs/the-loop.md)).
 

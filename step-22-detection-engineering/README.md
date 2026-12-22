@@ -199,7 +199,7 @@ Use the work-checker skill on step-22-detection-engineering. Then run every test
 - A. To prove that AI is always better than rules, so the rules can go.
 - B. To replace all the rules.
 - C. To raise the model's cost.
-- D. To find honestly where the AI defender adds value and where it doesn't.
+- D. To find honestly where AI adds value and where it doesn't.
 
 *Choose one.*
 
@@ -239,12 +239,12 @@ Use the work-checker skill on step-22-detection-engineering. Then run every test
 
 *Choose one.*
 
-**8.** Why map each detection rule to an ATT&CK technique?
+**8.** The rules for AI agents key on behaviour, not on one tool's name. Why?
 
-- A. So coverage can be seen across the techniques attackers use.
-- B. So the rule runs faster.
-- C. Because Sigma requires a technique ID before a rule will convert.
-- D. So the rule never false-alarms.
+- A. The agent can switch tools while the behaviour stays the same.
+- B. Tool names are never written to logs by any endpoint or network sensor.
+- C. MITRE ATT&CK forbids naming a specific tool in any detection rule.
+- D. Behaviour rules never raise a false alarm.
 
 *Choose one.*
 
@@ -253,7 +253,7 @@ Use the work-checker skill on step-22-detection-engineering. Then run every test
 - A. A budget for buying detection tools, set by the CISO at the start of each year.
 - B. The time allowed to write a rule.
 - C. The number of real attacks per day.
-- D. A limit on false alarms the team can handle, used to decide which rules to keep or tune.
+- D. A limit on false alarms the team can handle, used to keep or tune rules.
 
 *Choose one.*
 
@@ -285,7 +285,7 @@ Use the work-checker skill on step-22-detection-engineering. Then run every test
 
 7. **C.** Honesty earns credit; a known case where rules win is expected. A is wrong: hiding it is dishonest. B is wrong: gaming the result is dishonest. D is wrong: removing the test hides the truth. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
 
-8. **A.** ATT&CK gives a coverage map. B is wrong: speed isn't it. C is wrong: it's good practice, not a hard requirement. D is wrong: mapping doesn't prevent false alarms. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [MITRE ATT&CK](https://attack.mitre.org/).
+8. **A.** The behaviour stays the same when the tool changes, so behaviour rules still catch it. B is wrong: tools are often named in logs, though an attacker can rename one. C is wrong: ATT&CK tags techniques; it doesn't ban tool names. D is wrong: behaviour rules can false-alarm too, which is what the budget is for. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [MITRE ATT&CK](https://attack.mitre.org/).
 
 9. **D.** It keeps alerting within what people can actually read. A is wrong: not money. B is wrong: not time to write. C is wrong: not the attack rate. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
 

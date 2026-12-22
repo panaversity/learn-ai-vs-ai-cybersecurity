@@ -50,6 +50,12 @@ A fork with `ETHICS.md` signed, `SCOPE.md` filled in for your own lab, the scope
 - **Emergency stop:** one command that takes the whole lab down in seconds: `lab/down.sh`
 - **Responsible disclosure:** reporting a weakness you find in someone else's system to its owner, or to the national CERT, without testing it further
 
+## Prerequisites
+
+- Nothing: this is the first step.
+- A laptop with at least 16 GB of memory and about 25 GB of free disk ([setting up your computer](../docs/set-up-your-computer.md)).
+- A paid Claude plan (Pro or above) and GitHub Desktop; you fork and clone this repo in instruction 1.
+
 ## Build it with Claude
 
 > 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.

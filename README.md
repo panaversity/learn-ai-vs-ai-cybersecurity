@@ -20,7 +20,7 @@
 | At a glance | |
 | --- | --- |
 | **How you learn** | Find the weakness, test it, fix it, prove the fix, detect the next one |
-| **Size** | 37 steps, 8 milestones, 7 recorded defences |
+| **Size** | 37 steps, 7 milestones and 3 exam steps, 7 recorded defences |
 | **Prepares you for** | Panaversity PCCD-F, Cisco CCNA and CompTIA SecAI+ |
 | **Who can join** | Anyone who can read simple code and knows what an IP address is. Networking is taught from zero |
 | **What you need** | A laptop with 16 GB of memory (the target minimum, still being tested on Windows and Intel Macs), free security tools and one paid Claude plan (Pro or above) |
@@ -313,7 +313,7 @@ The bootcamp has Step 00, **33 build steps in seven milestones** with a recorded
 | 32 | [Incident Response and Governance](step-32-incident-response-and-governance/) | — | 3, 4 | 14 | Ready to build |
 | 33 | [Capstone: Secure Another Company](step-33-capstone-secure-another-company/) (Defence) | all | all | 15 | Ready to build |
 
-#### Milestone 8: Exams
+#### Exam steps: 34 to 36
 
 | Step | Title | CCNA domains | SecAI+ domains | Class | Instructions |
 | --- | --- | --- | --- | --- | --- |
@@ -332,7 +332,7 @@ The bootcamp has Step 00, **33 build steps in seven milestones** with a recorded
 | 5 Secure the AI systems | 23 to 27 | Step 27 | Sentinel watches Valmora's own AI worker for injection and tool misuse | Raider plants instructions in tickets and email | 150 | 28 to 35 |
 | 6 Stop the bank robbery pattern | 28 to 30 | Step 30 | Sentinel scores logins and transfers and holds suspicious payments | Raider replays a takeover from thousands of addresses | 100 | 12 to 16 |
 | 7 Respond, govern and prove it | 31 to 33 | Step 33 | Sentinel runs the first hour of an incident and writes the report | A full timed incident, Sentinel first, people approving | 170 | 23 to 30 |
-| 8 Exams | 34 to 36 | None | | | Pass or fail | 20 to 26 |
+| Exams | 34 to 36 | None | | | Pass or fail | 20 to 26 |
 
 Grades are out of 1,000. Step 00 and the exam steps are pass or fail. The hours are rough estimates, about **300 to 360 hours in all** if you are new to networking or code and **220 to 280** if you aren't, until a pilot cohort measures them. Three things keep it there: the lab ships ready-made, related topics share a step, and extras sit in **Go further** lists that are never graded.
 

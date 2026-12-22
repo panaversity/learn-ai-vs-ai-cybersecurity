@@ -187,7 +187,7 @@ Use the work-checker skill on step-17-passwords-and-the-directory. Then run ever
 
 **3.** What is Kerberoasting?
 
-- A. Flooding a server with login attempts.
+- A. Flooding an authentication server with thousands of login attempts.
 - B. Stealing a browser cookie.
 - C. Requesting a service ticket and cracking it offline.
 - D. Phishing an admin for their password.
@@ -242,7 +242,7 @@ Use the work-checker skill on step-17-passwords-and-the-directory. Then run ever
 **9.** Password spraying tries one common password against many accounts. Why does it beat lockout?
 
 - A. It uses a faster hash.
-- B. It disables the directory.
+- B. It disables the directory's lockout policy for all accounts at once.
 - C. Each account sees one or two tries, under the lockout limit.
 - D. It targets passkeys.
 

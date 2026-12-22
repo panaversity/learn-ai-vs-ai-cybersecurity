@@ -8,7 +8,7 @@ Desktops and laptops are where staff click, where malware lands and where an att
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> 📰 **The real case:** AI-built ransomware kits were sold to people with little skill in 2025 ([Anthropic]). The defence is on the endpoint: catch the behaviour, not the exact file.
+> 📰 **The real case:** AI-built ransomware kits were sold to people with little skill in 2025 ([Anthropic](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025)). The defence is on the endpoint: catch the behaviour, not the exact file.
 
 > 🧱 **Milestone 4: defend the network.** You turn milestone 3's findings into standing defences: segmentation, endpoint response, email and supply-chain controls, and detection engineering. Each ends in the loop, and the milestone's drill pits Raider against what you built ([the loop](../docs/the-loop.md)).
 
@@ -203,14 +203,14 @@ Use the work-checker skill on step-20-endpoints. Then run every test and check t
 
 - A. Call the endpoint secure.
 - B. Delete the audit logs.
-- C. Run a more dangerous payload.
+- C. Run a more dangerous payload until something raises an alert.
 - D. Write the rule, then rerun the test to confirm it fires.
 
 *Choose one.*
 
 **6.** Which event is the clearest sign of trouble on a desktop?
 
-- A. A browser opening a web page.
+- A. A browser opening a web page the user typed the address for.
 - B. A document process spawning a command shell.
 - C. A text editor saving a file.
 - D. The clock syncing over NTP.

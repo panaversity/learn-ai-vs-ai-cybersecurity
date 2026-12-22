@@ -176,7 +176,7 @@ Use the work-checker skill on step-03-switching. Then run every test and check t
 
 **3.** Why set the native VLAN on a trunk to an unused VLAN?
 
-- A. Untagged traffic then lands nowhere useful, which blocks VLAN-hopping tricks.
+- A. Untagged traffic lands nowhere useful, blocking VLAN-hopping tricks.
 - B. It makes the trunk faster.
 - C. It lets the trunk carry more VLANs than the 4,094 the standard allows.
 - D. It is required for spanning tree to work.
@@ -215,7 +215,7 @@ Use the work-checker skill on step-03-switching. Then run every test and check t
 - A. Making a trunk negotiate faster with the switch at the other end of the link.
 - B. Raising a port's speed to 10 Gbps.
 - C. Choosing the root bridge faster.
-- D. Letting an edge port start forwarding at once instead of waiting through listening and learning.
+- D. Letting an edge port forward at once, skipping listening and learning.
 
 *Choose one.*
 
@@ -230,7 +230,7 @@ Use the work-checker skill on step-03-switching. Then run every test and check t
 
 **9.** Rapid spanning tree (802.1w) improves on the original 802.1D mainly by what?
 
-- A. Converging in seconds rather than about 30 to 50.
+- A. Converging in seconds rather than 30 to 50.
 - B. Removing the need to elect a root bridge at all
 - C. Allowing loops on access ports.
 - D. Running only on trunks.

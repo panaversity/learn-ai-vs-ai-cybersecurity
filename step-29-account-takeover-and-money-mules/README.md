@@ -209,7 +209,7 @@ Use the work-checker skill on step-29-account-takeover-and-money-mules. Then run
 **5.** How is the takeover "from thousands of addresses" tested in this bootcamp?
 
 - A. By sending real logins from many addresses.
-- B. By renting a botnet.
+- B. By renting a botnet to send real login attempts from many addresses.
 - C. By replaying a synthetic log into your own detector.
 - D. By testing another bank's login page.
 
@@ -236,7 +236,7 @@ Use the work-checker skill on step-29-account-takeover-and-money-mules. Then run
 **8.** What is a velocity limit?
 
 - A. A cap on attempts or transfers in a time window.
-- B. The maximum speed of the network.
+- B. The maximum speed of the network link to the bank.
 - C. A limit on transfer size only.
 - D. How fast a page loads.
 

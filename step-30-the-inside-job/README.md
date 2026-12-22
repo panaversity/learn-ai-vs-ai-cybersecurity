@@ -165,7 +165,7 @@ Use the work-checker skill on step-30-the-inside-job. Then run every test and ch
 
 **1.** What does maker-checker prevent?
 
-- A. Two people approving the same change.
+- A. Two people approving the same change by mistake on the same day.
 - B. One person preparing and approving the same powerful change.
 - C. Staff working at night.
 - D. Customers changing their own limits.
@@ -229,7 +229,7 @@ Use the work-checker skill on step-30-the-inside-job. Then run every test and ch
 **8.** Who should review a break-glass use?
 
 - A. The person who used it.
-- B. Nobody, if it was an emergency.
+- B. Nobody, if it was used in a genuine emergency.
 - C. The model, automatically.
 - D. Someone other than the person who used it.
 

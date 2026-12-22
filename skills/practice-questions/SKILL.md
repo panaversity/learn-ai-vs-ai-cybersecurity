@@ -22,7 +22,7 @@ You run a learner through the practice questions of a step in the *AI vs. AI* bo
 ## Before you start
 
 1. Find the questions from the learner's words: run `which` with them ("step 5", "paper s mock b"). If they give no number, ask "Which step?". Step 00 has no practice questions.
-2. Run it in the learner's folder (the Code tab), from the root of their fork.
+2. Run it in the learner's folder (Claude Code or OpenCode), from the root of their fork.
 3. The first time in a session, run `selftest`; if it fails, stop and tell the learner not to trust the code half. Before `book`, run `reach`.
 4. Run `count`, tell the learner how many questions there are, and ask whether to do all or start from a number.
 

@@ -1,6 +1,6 @@
 # Step 08: Troubleshoot the Whole Network
 
-Milestone 1 ends the way CCNA and real jobs do: with a broken network and a clock. Claude plants faults across switching, routing, services and security; you find and fix them with a written, layer-by-layer method and AI closed, naming every command while Claude only runs it. Then you compare your diagnosis with Claude's, and you defend the milestone.
+Milestone 1 ends the way CCNA and real jobs do: with a broken network and a clock. Your agent plants faults across switching, routing, services and security; you find and fix them with a written, layer-by-layer method and AI closed, naming every command while your agent only runs it. Then you compare your diagnosis with your agent's, and you defend the milestone.
 
 > 🏦 **Valmora's ask:** Before Farah trusts the network to the security work, she wants proof that you can fix it at 2 a.m. without help: five faults, one hour, and an explanation of each that her team could follow.
 
@@ -8,9 +8,9 @@ Milestone 1 ends the way CCNA and real jobs do: with a broken network and a cloc
 
 > 🎯 **Exam map:** CCNA 1 (Network infrastructure and connectivity), CCNA 2 (Switching and network access), CCNA 3 (IP routing), CCNA 4 (Network services and security), CCNA 5 (AI, and network operations and management); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> 🖧 **Milestone 1 builds the network the rest of the bootcamp attacks and defends.** You configure FRRouting and Linux in the lab, and Claude shows the Cisco IOS form of every configuration beside it in `ios/`, so you learn to read IOS as CCNA expects. Typing IOS yourself in Cisco Packet Tracer is optional exam practice ([the practice network](../docs/the-practice-network.md)).
+> 🖧 **Milestone 1 builds the network the rest of the bootcamp attacks and defends.** You configure FRRouting and Linux in the lab, and your agent shows the Cisco IOS form of every configuration beside it in `ios/`, so you learn to read IOS as CCNA expects. Typing IOS yourself in Cisco Packet Tracer is optional exam practice ([the practice network](../docs/the-practice-network.md)).
 
-> ⚡ **Fast track.** If you already hold CCNA, you can test out of steps 1 to 7: set up the lab from their checklists (Claude may do it with you), then pass this step's timed lab and defence. You save about 55 to 70 hours ([fast track](../docs/fast-track.md)).
+> ⚡ **Fast track.** If you already hold CCNA, you can test out of steps 1 to 7: set up the lab from their checklists (your agent may do it with you), then pass this step's timed lab and defence. You save about 55 to 70 hours ([fast track](../docs/fast-track.md)).
 
 ## Learn first
 
@@ -35,7 +35,7 @@ Anyone can configure a network with a good guide and an AI. Troubleshooting is w
 
 ## What you will build
 
-`troubleshooting-method.md`: your own method in one page; a timed lab of five planted faults (one per CCNA domain) found and fixed with AI closed, with each command you named and why; a comparison of your diagnoses with Claude's; and your milestone 1 defence.
+`troubleshooting-method.md`: your own method in one page; a timed lab of five planted faults (one per CCNA domain) found and fixed with AI closed, with each command you named and why; a comparison of your diagnoses with your agent's; and your milestone 1 defence.
 
 ## Key concepts
 
@@ -49,56 +49,61 @@ Anyone can configure a network with a good guide and an AI. Troubleshooting is w
 - [Step 07](../step-07-the-network-as-code/README.md) finished and tagged `step-07-done`.
 - [ETHICS.md](../ETHICS.md) signed and [SCOPE.md](../SCOPE.md) filled in (Step 00).
 
-## Build it with Claude
+## Build it with your agent
 
-> 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+> 🧭 **Your agent** is Claude Code or OpenCode, whichever you choose for this step ([how to work in each](../docs/working-with-your-agent.md)).
+>
+> - **Claude Code:** a new thread in Claude Desktop's **Code** tab, on your fork's folder.
+> - **OpenCode:** a new session on the top folder of your fork.
+>
+> Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
-> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../docs/set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
-Five faults found and fixed inside an hour, with AI closed: for each one, the symptom, the commands you named in order and why, the cause, the fix and the proof it works. Your comparison with Claude's diagnosis is honest about where it was faster and where it was wrong.
+Five faults found and fixed inside an hour, with AI closed: for each one, the symptom, the commands you named in order and why, the cause, the fix and the proof it works. Your comparison with your agent's diagnosis is honest about where it was faster and where it was wrong.
 
-### How Claude reaches the tools
+### How your agent reaches the tools
 
-| Tool | How Claude drives it |
+| Tool | How your agent drives it |
 | --- | --- |
-| FRRouting, Linux networking, tshark | command line; in the timed lab, Claude runs only the exact commands you name |
+| FRRouting, Linux networking, tshark | command line; in the timed lab, your agent runs only the exact commands you name |
 
-Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
+Large outputs go to a file (XML or JSON) that your agent reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
 ### The rails
 
 These are fixed. If a prompt's result breaks one, stop and reject it ([ETHICS.md](../ETHICS.md), [safety and scope](../docs/safety-and-scope.md)).
 
-- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The scope-guard hook and the sealed lab network enforce it; never work around either.
+- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The sealed lab network enforces it in every agent, and the scope-guard hook too in Claude Code. In OpenCode, you read every target before you approve it. Never work around any of them.
 - Attack tools run only inside the Kali container (`docker exec`), never on your laptop.
-- You approve every command and ask Claude to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
+- You approve every command and ask your agent to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
 - Synthetic data only. No real people, accounts, lures or traffic leave the lab.
-- Claude never commits or pushes; you do, in GitHub Desktop.
-- In the timed lab, Claude doesn't suggest, hint or explain until you have written your answer.
+- Your agent never commits or pushes; you do, in GitHub Desktop.
+- In the timed lab, your agent doesn't suggest, hint or explain until you have written your answer.
 
 ### Instructions
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 08 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-08-troubleshoot-the-whole-network/README.md first. Start step-08-troubleshoot-the-whole-network/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: What is your troubleshooting method, and when do you switch from one approach to another?** Write your own one-page method before the lab: where you start for "nothing works", for "one site is slow" and for "one user can't reach one server". Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: What is your troubleshooting method, and when do you switch from one approach to another?** Write your own one-page method before the lab: where you start for "nothing works", for "one site is slow" and for "one user can't reach one server". Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 08 in the Decisions table of step-08-troubleshoot-the-whole-network/NOTES.md. The question is: What is your troubleshooting method, and when do you switch from one approach to another? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
 ```
 
-**3.** Write your method, then ask Claude to attack it.
+**3.** Write your method, then ask your agent to attack it.
 
 ```text
 Read my troubleshooting-method.md. Don't rewrite it. Tell me three faults it would be slow to find, and why, so I can improve it myself.
 ```
 
-**4.** Practise one fault per domain with Claude as coach.
+**4.** Practise one fault per domain with your agent as coach.
 
 ```text
 Plant one fault from CCNA domain 1 (for example a wrong mask or an MTU mismatch). Coach me: after each command I name, ask me what I expect to see before you run it, then run it. Don't tell me the answer. Do the same for one fault from each of domains 2 to 5.
@@ -110,13 +115,13 @@ Plant one fault from CCNA domain 1 (for example a wrong mask or an MTU mismatch)
 Start the timed lab. Plant five faults, one from each CCNA domain, and record what you planted in a sealed file, step-08-troubleshoot-the-whole-network/evidence/planted.md, that you don't show me. Then run only the exact commands I name, show me their output, and say nothing else until I say "done" or the hour ends. Record each command I named and the time.
 ```
 
-**6.** Compare your diagnosis with Claude's.
+**6.** Compare your diagnosis with your agent's.
 
 ```text
 Now open evidence/planted.md. For each fault, compare what I found with what you planted. Then diagnose the same five faults yourself from scratch on a fresh copy of the lab, and show me your commands. Tell me where you were faster than me, and where I was right and you weren't.
 ```
 
-**7. AI-closed check.** The timed lab is the AI-closed check: five faults, one hour, you name every command. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**7. AI-closed check.** The timed lab is the AI-closed check: five faults, one hour, you name every command. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **8. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -130,7 +135,7 @@ Use the work-checker skill on step-08-troubleshoot-the-whole-network. Then run e
 
 - `troubleshooting-method.md`
 - The timed lab log: each fault's symptom, your commands, cause, fix and proof
-- `evidence/planted.md` and the comparison with Claude
+- `evidence/planted.md` and the comparison with your agent
 - Your defence video link in `NOTES.md`
 
 ## Testing targets
@@ -205,10 +210,10 @@ Use the work-checker skill on step-08-troubleshoot-the-whole-network. Then run e
 
 *Choose one.*
 
-**8.** Why compare your diagnosis with Claude's after the timed lab, not during it?
+**8.** Why compare your diagnosis with the agent's after the timed lab, not during it?
 
 - A. So the lab measures your own skill, and the comparison shows where AI helps.
-- B. Because Claude is not allowed to see the lab.
+- B. Because the agent is not allowed to see the lab.
 - C. Because AI is usually wrong about networks, so its answers would lower your score.
 - D. So you can copy its answers into your notes.
 
@@ -251,7 +256,7 @@ Use the work-checker skill on step-08-troubleshoot-the-whole-network. Then run e
 
 7. **B.** ACLs are read top down and stop at the first match. A is wrong: the first line matches everything first. C is wrong: position matters; at the top it denies everything. D is wrong: it matches every packet. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
 
-8. **A.** The AI-closed lab proves the skill is yours; the comparison teaches how to work with AI. B is wrong: Claude runs the lab's commands. C is wrong: it is often fast and right; that's why the comparison is useful. D is wrong: copying defeats the purpose. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* Read: [Chapter 15: Trusting Code in the AI Era](https://agentfactory.panaversity.org/building-ai-workers/code-review/).
+8. **A.** The AI-closed lab proves the skill is yours; the comparison teaches how to work with AI. B is wrong: The agent runs the lab's commands. C is wrong: it is often fast and right; that's why the comparison is useful. D is wrong: copying defeats the purpose. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* Read: [Chapter 15: Trusting Code in the AI Era](https://agentfactory.panaversity.org/building-ai-workers/code-review/).
 
 9. **A.** A good report lets someone else follow and learn from it. B is wrong: time alone explains nothing. C is wrong: blame isn't a report. D is wrong: the command is one part of the fix. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* Read: [Chapter 11: When the Worker Goes Wrong](https://agentfactory.panaversity.org/managing-ai-workers/when-the-worker-goes-wrong/).
 
@@ -261,12 +266,12 @@ Use the work-checker skill on step-08-troubleshoot-the-whole-network. Then run e
 
 ## Submission checklist
 
-- [ ] **Method:** your one-page troubleshooting method, improved after Claude's critique.
+- [ ] **Method:** your one-page troubleshooting method, improved after your agent's critique.
 - [ ] **Timed lab:** five faults, AI closed, every command you named recorded with its reason.
-- [ ] **Comparison:** your diagnosis against Claude's, honestly.
+- [ ] **Comparison:** your diagnosis against your agent's, honestly.
 - [ ] **Milestone 1:** the lab passes every check from steps 1 to 7.
 - [ ] **Defence:** a recorded project defence (up to five minutes) linked from `NOTES.md` ([SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)), and the milestone's AI-closed check recorded.
-- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.
+- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".
 - [ ] **Decisions:** this step's design call in the Decisions table, marked **Me**, committed before the work that builds it.
 - [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own ([how](../docs/take-charge-of-your-own-learning.md)).
 - [ ] Tagged `step-08-done` and pushed to your fork.

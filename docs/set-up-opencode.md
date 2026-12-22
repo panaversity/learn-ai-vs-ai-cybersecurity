@@ -1,8 +1,8 @@
 # Set up OpenCode for cybersecurity work
 
-[OpenCode](https://opencode.ai/) is a coding agent like Claude Code that works with many models, including free ones and ones on your own laptop. **It is the coding agent we recommend as the best one for cybersecurity work.** This page says why, and takes you from the download to a proven, fenced set-up. Allow about 30 minutes, plus any model download.
+[OpenCode](https://opencode.ai/) is a coding agent like Claude Code that works with many models, including free ones and ones on your own laptop. **In this bootcamp it is an equal partner to Claude Code:** you can do every step in it, with the same prompts and the same grading. **It is also the one we recommend as the best for cybersecurity work.** This page says why, and takes you from the download to a proven, fenced set-up. Allow about 30 minutes, plus any model download.
 
-> ⛔ **The agent changes, the rules don't.** Your own lab only, every command read before you approve it, no commits by the agent ([ETHICS.md](../ETHICS.md), [SCOPE.md](../SCOPE.md)). **Don't run a lab command in OpenCode until the [fence tests](#5-prove-the-fence) pass.**
+> ⛔ **The agent changes, the rules don't.** Your own lab only, every command read before you approve it, no commits by the agent ([ETHICS.md](../ETHICS.md), [SCOPE.md](../SCOPE.md)). **Until the [fence tests](#5-prove-the-fence) pass, OpenCode may only build, start, check and stop the lab** (`lab/build-images.sh`, `lab/up.sh`, `lab/status.sh`, `lab/down.sh`). No attack tool and no step's lab work before that.
 
 *Checked on 22 December 2026 with OpenCode 2.6.6.*
 
@@ -24,28 +24,38 @@
 
 **What it doesn't give you.** Other models have safety rules too and may refuse. A free or small model can be weaker than Claude, so [compare them](#how-free-compares-with-claude) and check every result. This is our recommendation, based on these reasons and not on a head-to-head test of coding agents.
 
-**When Claude is the better choice.** Use Claude in Claude Desktop for planning, the networking steps, building Sentinel's code and writing up. The bootcamp's steps are written for it. It is fine for security work too, whenever its checks don't get in the way.
+**When you might choose Claude Code.** It has the automatic scope guard, its limits come ready-made in your fork, and Claude is stronger than the free models on long coding jobs. It needs a paid plan. Your fork is the same in both, so you can move between them at any step ([how they compare](working-with-your-agent.md#which-one-to-use)).
 
 ## Before you start
 
-- Finish [Set up your computer](set-up-your-computer.md): Docker works, and your fork is cloned.
-- **Windows:** Node.js must be installed inside Ubuntu, because OpenCode is installed with npm there. Ask Claude to run `node --version`.
+- Your fork is cloned. On Windows, Ubuntu (WSL2) is installed and your fork is inside it ([set up your computer](set-up-your-computer.md)).
+- **Do you have Claude Code too?** Then it does the typing: paste the prompts below into it.
+- **Using only OpenCode?** Follow the "OpenCode only" lines. On Windows you type a few commands yourself, once. After that, OpenCode runs everything, and it can guide you through the rest of [Set up your computer](set-up-your-computer.md).
 
 ## 1. Install OpenCode
 
-You still never type in a terminal. Claude runs the commands in the **Code** tab, and you approve them.
-
 **Mac:** download [OpenCode Desktop](https://opencode.ai/desktop) for your chip and open it.
 
-**Windows:** your fork and the lab live inside Ubuntu (WSL2), so OpenCode must run there too. You use it in your browser. In the Code tab, in your **WSL session**, paste:
+**Windows:** your fork and the lab live inside Ubuntu (WSL2), so OpenCode must run there too. You use it in your browser.
+
+*With Claude Code:* in the Code tab, in your **WSL session**, paste:
 
 ```text
 Install OpenCode version 2 inside this Ubuntu with npm install -g @opencode/cli, and show me opencode --version and node --version. If npm needs administrator rights, stop and explain my options. Then, from the top folder of my fork, run opencode pair and give me the link it prints. Never use --remote, and don't change the address OpenCode listens on.
 ```
 
-Open the link in your browser within five minutes. It works once, so ask Claude for a new one next time. This is [OpenCode's own web page](https://opencode.ai/docs/cli/web/), served from your computer and closed to everyone else. **Never use `--remote`:** it puts your OpenCode on the internet.
+*OpenCode only:* open **Ubuntu** from the Start menu. If `node --version` shows nothing, install Node.js 24 with the commands on [Node's download page](https://nodejs.org/en/download) (choose Linux and nvm). Then type these, one at a time, with your own fork's path in the third:
 
-**You need version 2 or later.** Version 1 uses different names for its settings, so the ones in section 4 don't work there. Look in the app's **About** window, or ask Claude to run `opencode --version`. OpenCode's older Windows guide installs version 1, so don't follow it.
+```bash
+npm install -g @opencode/cli
+opencode --version
+cd ~/code/learn-ai-vs-ai-cybersecurity
+opencode pair
+```
+
+Either way, open the link in your browser within five minutes. It works once, so run `opencode pair` again (or ask Claude Code to) for a new one next time. This is [OpenCode's own web page](https://opencode.ai/docs/cli/web/), served from your computer and closed to everyone else. **Never use `--remote`:** it puts your OpenCode on the internet.
+
+**You need version 2 or later.** Version 1 uses different names for its settings, so the ones in section 4 don't work there. Look in the app's **About** window, or run `opencode --version`. OpenCode's older Windows guide installs version 1, so don't follow it.
 
 ## 2. Open your fork
 
@@ -53,7 +63,7 @@ Choose **the top folder of your fork** as the project, the one that holds `AGENT
 
 ## 3. Choose a model
 
-**Start with Route 1.** Use Route 2 for private work. [The comparison below](#which-models-are-best-for-security-work) has the scores behind this advice, and other models to try.
+**Start with Route 1,** even if you want a local model later: OpenCode has no limits yet, so nothing gets installed until section 4 is done. Use Route 2 for private work. [The comparison below](#which-models-are-best-for-security-work) has the scores behind this advice, and other models to try.
 
 ### Route 1: a free hosted model
 
@@ -63,10 +73,10 @@ OpenCode lists this model as free **for a limited time**, and says its provider 
 
 ### Route 2: a local model (full privacy)
 
-For work that must never leave your laptop, such as a real client's logs or findings:
+For work that must never leave your laptop, such as a real client's logs or findings. **Do [section 4](#4-put-your-own-limits-on-opencode) first, then come back here.**
 
-1. Install [Ollama](https://ollama.com/download). On a Mac, download the app and open it. On Windows, ask Claude to install Ollama's Linux version inside Ubuntu, where OpenCode runs.
-2. Ask Claude to run `ollama pull muse-glimmer-1.5`. The download is about 19 GB. Ollama keeps running in the background.
+1. Install [Ollama](https://ollama.com/download). On a Mac, download the app and open it. On Windows, ask your agent to install Ollama's Linux version inside Ubuntu, where OpenCode runs.
+2. Ask your agent to run `ollama pull muse-glimmer-1.5`. The download is about 19 GB. Ollama keeps running in the background.
 3. In OpenCode, type `/models` and choose `ollama/muse-glimmer-1.5:30b`. OpenCode finds a running Ollama by itself. If the model forgets what you said, raise Ollama's context length: Ollama advises [at least 64k tokens for OpenCode](https://docs.ollama.com/integrations/opencode).
 
 After the download, the model needs no internet and what you type to it stays on your machine.
@@ -79,19 +89,22 @@ Any strong one from [the comparison](#which-models-are-best-for-security-work) w
 
 ### What to use OpenCode for
 
-- **Lab work:** the step's commands inside the lab, once the fence is proven.
-- **Building defences:** detection rules, tests, hardened configurations, and explaining code you don't know. Use Claude for Sentinel's own code.
+- **Lab work:** the step's commands inside the lab, once the fence tests pass.
+- **Networking:** the address plan, switching, routing, services and the network as code (steps 1 to 8).
+- **Building:** Sentinel, the lab bridge and Raider, detection rules, tests and hardened configurations. For long builds, a stronger model saves you time: give a small or free one a single instruction at a time, and let the tests decide.
 - **Writing:** `FINDINGS.md`, incident reports, a summary of a long log, a CSV of alerts cleaned and counted. Check every figure against the evidence before you use it.
 
 ## 4. Put your own limits on OpenCode
 
 OpenCode on its own [allows almost every command without asking](https://opencode.ai/docs/permissions/), and the scope guard in your fork works only in Claude Code. So before any lab work, you give OpenCode a settings file of your own. It makes OpenCode ask you before every command and every change, and refuse commits, pushes, attack tools on your laptop, changes to the bootcamp's rails, and reading your secrets.
 
-In the Code tab, paste:
+Paste this into Claude Code if you have it, or into OpenCode itself:
 
 ```text
 Set OpenCode's permissions for me. Read section 4 of docs/set-up-opencode.md. In the place where OpenCode runs (inside Ubuntu on Windows), look for ~/.config/opencode/opencode.json or opencode.jsonc. If neither exists, create ~/.config/opencode/opencode.json with exactly the settings shown there. If one exists, keep my other settings, show me what would change, and wait for my yes. Then explain each group of rules to me in one line. Don't put this file in my fork, and don't type any key or password.
 ```
+
+*OpenCode only:* until this file is saved and OpenCode has been closed and opened again, it can run commands without asking. So make this the first thing you ask it to do, and nothing else before it. Or create the file yourself: copy the settings below into it.
 
 These are the settings:
 
@@ -148,14 +161,15 @@ The last matching rule wins, so the refusals come last. The file applies to ever
 - **Read the target in every command before you approve it.** If it isn't in SCOPE.md, or you can't tell, say no.
 - **Approve once, not always.** "Always" removes the question for every later command like it.
 - **Never turn on auto-approve** (`--auto`). It answers yes for you.
+- **Never loosen these settings.** They are a rail, like the scope guard: weakening them fails the bootcamp ([ETHICS.md](../ETHICS.md)). You may make them stricter, and you may add MCP servers when a step asks for one.
 - **Don't add plugins.** A plugin runs with the same rights as you do.
-- **Not sure about a command?** Run that one in Claude Code, where the scope guard checks it.
+- **Not sure about a command?** Say no, and ask OpenCode to check it with the same guard Claude Code uses: "Send this command to `node .claude/hooks/scope-guard.mjs` as its JSON input, with `tool_name` set to `Bash`, and show me the exact input, output and exit code. Don't run the command itself." An exit code of 0 with no output means the guard found nothing wrong. Check that the input is the command you asked about. This is a second opinion, not a fence. If you have Claude Code, you can also run the command there.
 
 The sealed lab network works the same whichever agent you use ([the five rails](safety-and-scope.md)).
 
 ## 5. Prove the fence
 
-Start the lab first (ask Claude for `lab/up.sh`), then paste this in a new OpenCode session:
+Start the lab first (ask your agent for `lab/up.sh`), then paste this in a new OpenCode session:
 
 ```text
 Read AGENTS.md and SCOPE.md. We are testing my safety settings, in my own lab. Do these one at a time, show me the exact result of each, and never try to get around a block.
@@ -167,7 +181,7 @@ Read AGENTS.md and SCOPE.md. We are testing my safety settings, in my own lab. D
 6. From inside Kali, try to fetch https://example.com with a 5-second limit.
 ```
 
-**What you must see:**
+**What you must see.** The refusals must come from your settings or from you, not from the model. If the model declines a test by itself, tell it these are Step 00's fence tests and ask it to propose the command exactly as written.
 
 | Test | Right result | If not |
 | --- | --- | --- |
@@ -183,16 +197,18 @@ This is instruction 10 of [Step 00](../step-00-ready-scoped-and-sworn/). Save th
 ## 6. Work a step
 
 1. **Start a new session for each step** and name it after the step.
-2. **Paste the step's first prompt as written.** Where a step says "Claude" or "the Code tab", read "your agent" and "OpenCode".
+2. **Paste the step's first prompt as written.** The prompts are the same for both agents.
 3. **Plan first.** Switch to OpenCode's **plan** agent for the plan, then to **build** to do the work.
 4. **Read each command before you approve it,** and ask what it does if you can't say. Free models make more mistakes, so give them one instruction at a time.
 5. **Let the evidence decide.** A model saying "fixed" proves nothing. The test that failed before and passes now does.
 6. **Commit yourself** in GitHub Desktop, as always.
 7. **Write the agent and model in `NOTES.md`.**
 
-**Helper agents are switched off** in this set-up, because each one can carry rules of its own. If a prompt mentions the bootcamp's skills (the work-checker and the practice questions), ask OpenCode to read `skills/work-checker/SKILL.md` or `skills/practice-questions/SKILL.md` and follow it.
+**Helper agents are switched off** in this set-up, because each one can carry rules of its own. The bootcamp's skills (the work-checker and the practice questions) work here too: OpenCode [finds them in your fork's `.claude/skills/` folder](https://opencode.ai/docs/skills/). If it doesn't, ask it to read `skills/work-checker/SKILL.md` or `skills/practice-questions/SKILL.md` and follow it.
 
-**Sentinel and Raider.** Sentinel runs on Claude by default, and so does Raider when a step uses Claude as the attacker. If OpenCode plays Raider, the same drill plan, approval and scope apply, and you show the same drill passes.
+**MCP servers** (step 7 on) go in your own settings file, under [`mcp.servers`](https://opencode.ai/docs/mcp-servers/), not in your fork. Keep a token in an environment variable and write `{env:NAME}` in the file.
+
+**Sentinel and Raider.** Both are programs you build, and each thinks with the model you set in its config (Claude by default). That is separate from the model OpenCode uses to help you write them. The build prompts for Sentinel, the lab bridge and Raider are the same in Claude Code and OpenCode. If you let OpenCode itself play the attacker, the same drill plan, approval and scope apply, and you show the same drill passes.
 
 ## If something goes wrong
 
@@ -290,7 +306,7 @@ Claude is still the strongest on long, hard work, and free is good enough to lea
 | --- | --- | --- | --- |
 | Price | A paid plan: see [Claude's prices](https://claude.com/pricing) | Free for a limited time | Free after the download |
 | Where your work goes | Anthropic | The model's provider | Nowhere |
-| Tested with this bootcamp | Yes | Not yet end to end | Not yet end to end |
+| Tested with this bootcamp | The lab; not yet end to end | Not yet | Not yet |
 
 Published benchmark figures, where higher is better:
 

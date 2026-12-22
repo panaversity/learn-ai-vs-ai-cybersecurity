@@ -68,7 +68,7 @@ Part of the marks for milestones 4 and 7 ([SUBMITTING.md](../SUBMITTING.md#9-how
 
 ## Set-up help for steps 9 to 12
 
-Steps 9 to 12 are time-boxed at about 20 hours together. Each comes with complete prompts, and step 9 has Claude set up the project's configuration (Cloudflare config, TypeScript settings, the test set-up) from the step's checklist. That set-up is configuration, not solution code: Sentinel's schemas, tools and harness are yours. The **stack checkpoint** at the end of step 12 asks for three things before step 13: Sentinel files a case from a recorded alert, its tools refuse a caller who isn't signed in, and the cross-tenant test passes.
+Steps 9 to 12 are time-boxed at about 20 hours together. Each comes with complete prompts, and step 9 has your agent set up the project's configuration (Cloudflare config, TypeScript settings, the test set-up) from the step's checklist. That set-up is configuration, not solution code: Sentinel's schemas, tools and harness are yours. The **stack checkpoint** at the end of step 12 asks for three things before step 13: Sentinel files a case from a recorded alert, its tools refuse a caller who isn't signed in, and the cross-tenant test passes.
 
 ---
 

@@ -1,6 +1,6 @@
 # Step 07: AI and the Network as Code
 
-You stop changing the network by hand. Every configuration now lives in Git, is generated from NetBox through its API, is checked before it is applied, and rolls back if it fails. Claude reads the network through the NetBox MCP server and proposes each change as a pull request in your fork, and a check proves the change before you approve it. This is how AI and network operations meet: AI proposes, checks prove, a person decides.
+You stop changing the network by hand. Every configuration now lives in Git, is generated from NetBox through its API, is checked before it is applied, and rolls back if it fails. Your agent reads the network through the NetBox MCP server and proposes each change as a pull request in your fork, and a check proves the change before you approve it. This is how AI and network operations meet: AI proposes, checks prove, a person decides.
 
 > 🏦 **Valmora's ask:** Farah's team made 300 changes last year by hand and can't say who made half of them. She wants every change written down, checked by a machine, approved by a person and reversible in one step.
 
@@ -8,7 +8,7 @@ You stop changing the network by hand. Every configuration now lives in Git, is 
 
 > 🎯 **Exam map:** CCNA 5 (AI, and network operations and management); SecAI+ 3 (AI-assisted security), SecAI+ 4 (AI governance, risk and compliance). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> 🖧 **Milestone 1 builds the network the rest of the bootcamp attacks and defends.** You configure FRRouting and Linux in the lab, and Claude shows the Cisco IOS form of every configuration beside it in `ios/`, so you learn to read IOS as CCNA expects. Typing IOS yourself in Cisco Packet Tracer is optional exam practice ([the practice network](../docs/the-practice-network.md)).
+> 🖧 **Milestone 1 builds the network the rest of the bootcamp attacks and defends.** You configure FRRouting and Linux in the lab, and your agent shows the Cisco IOS form of every configuration beside it in `ios/`, so you learn to read IOS as CCNA expects. Typing IOS yourself in Cisco Packet Tracer is optional exam practice ([the practice network](../docs/the-practice-network.md)).
 
 ## Learn first
 
@@ -19,7 +19,7 @@ You stop changing the network by hand. Every configuration now lives in Git, is 
 
 - [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf): domain 5: AI, and network operations and management
 - [NetBox documentation](https://netboxlabs.com/docs/netbox/): the source of truth and its API
-- [NetBox MCP server](https://github.com/netboxlabs/netbox-mcp-server): NetBox's MCP server, which Claude uses to read the network
+- [NetBox MCP server](https://github.com/netboxlabs/netbox-mcp-server): NetBox's MCP server, which your agent uses to read the network
 - [Batfish documentation](https://batfish.readthedocs.io/en/latest/): checks a configuration change before it touches the network
 
 ## Why this step matters
@@ -35,7 +35,7 @@ An AI that can change a network can break it faster than any person. The answer 
 
 ## What you will build
 
-A `network/` folder that generates each router's configuration from NetBox with a TypeScript script, a Batfish check that answers your zone and reachability questions for every proposed change, an apply script that rolls back on a failed health check, and the NetBox MCP server connected so Claude can read the network. One real change (adding branch 4) goes through the whole path as a pull request in your fork.
+A `network/` folder that generates each router's configuration from NetBox with a TypeScript script, a Batfish check that answers your zone and reachability questions for every proposed change, an apply script that rolls back on a failed health check, and the NetBox MCP server connected so your agent can read the network. One real change (adding branch 4) goes through the whole path as a pull request in your fork.
 
 ## Key concepts
 
@@ -50,46 +50,51 @@ A `network/` folder that generates each router's configuration from NetBox with 
 - [Step 06](../step-06-network-services-and-security/README.md) finished and tagged `step-06-done`.
 - [ETHICS.md](../ETHICS.md) signed and [SCOPE.md](../SCOPE.md) filled in (Step 00).
 
-## Build it with Claude
+## Build it with your agent
 
-> 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+> 🧭 **Your agent** is Claude Code or OpenCode, whichever you choose for this step ([how to work in each](../docs/working-with-your-agent.md)).
+>
+> - **Claude Code:** a new thread in Claude Desktop's **Code** tab, on your fork's folder.
+> - **OpenCode:** a new session on the top folder of your fork.
+>
+> Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
-> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../docs/set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
 Adding branch 4 is a pull request in your fork: data in NetBox, generated configs, a Batfish report showing every zone rule still holds, your approval, an apply that checks health and would roll back. A change that breaks a zone rule is caught by the check, not by a user.
 
-### How Claude reaches the tools
+### How your agent reaches the tools
 
-| Tool | How Claude drives it |
+| Tool | How your agent drives it |
 | --- | --- |
-| NetBox | REST API from your TypeScript scripts, and its MCP server for Claude to read |
+| NetBox | REST API from your TypeScript scripts, and its MCP server for your agent to read |
 | Batfish | the lab's ready-made `lab/tools/batfish/ask.sh`, called from your TypeScript checks, on the IOS form of each config |
 | Git and GitHub Desktop | you commit and open the pull request in your own fork |
 
-Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
+Large outputs go to a file (XML or JSON) that your agent reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
 ### The rails
 
 These are fixed. If a prompt's result breaks one, stop and reject it ([ETHICS.md](../ETHICS.md), [safety and scope](../docs/safety-and-scope.md)).
 
-- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The scope-guard hook and the sealed lab network enforce it; never work around either.
+- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The sealed lab network enforces it in every agent, and the scope-guard hook too in Claude Code. In OpenCode, you read every target before you approve it. Never work around any of them.
 - Attack tools run only inside the Kali container (`docker exec`), never on your laptop.
-- You approve every command and ask Claude to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
+- You approve every command and ask your agent to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
 - Synthetic data only. No real people, accounts, lures or traffic leave the lab.
-- Claude never commits or pushes; you do, in GitHub Desktop.
+- Your agent never commits or pushes; you do, in GitHub Desktop.
 - Every network change from now on goes through `network/` and its check; a hand change to a router is treated as a fault.
 
 ### Instructions
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 07 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-07-the-network-as-code/README.md first. Start step-07-the-network-as-code/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which questions must the check answer before any change is applied?** Write your network's intents as yes-or-no questions ("Can a guest reach 10.x.x.x on any port?"). Decide which ones block a change outright and which only warn. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which questions must the check answer before any change is applied?** Write your network's intents as yes-or-no questions ("Can a guest reach 10.x.x.x on any port?"). Decide which ones block a change outright and which only warn. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 07 in the Decisions table of step-07-the-network-as-code/NOTES.md. The question is: Which questions must the check answer before any change is applied? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -107,10 +112,10 @@ Create network/ as a small TypeScript project. Write a generator that reads site
 Turn my design-call questions in NOTES.md into Batfish checks in network/checks/: reachability between zones, no route leaks, no ACL line that is never matched. Start Batfish with lab/up.sh --with batfish, have each check call lab/tools/batfish/ask.sh on network/generated/ios/, and show me the report. Every check should pass on today's network; if one fails, show me why before we change anything.
 ```
 
-**5.** Connect the NetBox MCP server so Claude can read the network.
+**5.** Connect the NetBox MCP server so your agent can read the network.
 
 ```text
-Add NetBox's MCP server to this project's .mcp.json with read-only access, using the token from lab/secrets/. Then, using only its tools, answer: which prefixes does branch 2 have, and which VLAN is the ATM zone at HQ? Tell me which MCP tool you called for each answer.
+Connect NetBox's MCP server to yourself with read-only access, using the token from lab/secrets/ without printing it or writing it into a committed file. If you are Claude Code, put the server in this project's .mcp.json. If you are OpenCode, put it in my own settings file, ~/.config/opencode/opencode.json, under mcp.servers, and save a copy of the entry without the token as evidence/netbox-mcp.json in this step's folder. Tell me if I need to restart you. Then, using only its tools, answer: which prefixes does branch 2 have, and which VLAN is the ATM zone at HQ? Tell me which MCP tool you called for each answer.
 ```
 
 **6.** Add branch 4 as a change: data, configs, check, then your approval.
@@ -125,7 +130,7 @@ Propose adding branch 4 following my address plan: add it to NetBox, regenerate 
 Write network/apply.ts: it applies the generated configs to the lab routers one at a time, checks OSPF neighbours and a ping after each, and restores the previous config if a check fails. Apply branch 4 and show me the result. Then make a deliberately broken change, apply it, and show me the rollback.
 ```
 
-**8.** Let Claude propose a bad change, and see the check stop it.
+**8.** Let your agent propose a bad change, and see the check stop it.
 
 ```text
 Propose a change that sounds reasonable but opens the guest VLAN to the file server (for example "let guests print"). Run the checks on it and show me which check fails and why. Don't apply it.
@@ -137,7 +142,7 @@ Propose a change that sounds reasonable but opens the guest VLAN to the file ser
 Read docs/building-in-go.md first and follow its rules. Write go/cmd/netgen: it reads the same NetBox data as my generator in network/ and writes each router's FRRouting configuration with Go's text/template to go/out/, never to network/generated/. Compare its output with the TypeScript version file by file: the goal is no difference. It only writes files; applying a change still goes through the checks and network/apply.ts. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
 ```
 
-**10. AI-closed check.** Read a Batfish report with AI closed and say which intent failed, which line of the change caused it, and how you'd fix it. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**10. AI-closed check.** Read a Batfish report with AI closed and say which intent failed, which line of the change caused it, and how you'd fix it. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -151,7 +156,7 @@ Use the work-checker skill on step-07-the-network-as-code. Then run every test a
 
 - `network/` with the generator, checks and apply script
 - The branch-4 pull request in your fork, with its Batfish report
-- `.mcp.json` with the read-only NetBox server (no token in it)
+- The read-only NetBox server's settings, with no token in them: `.mcp.json` (Claude Code) or `evidence/netbox-mcp.json` (OpenCode)
 - The rollback output
 
 ## Testing targets
@@ -164,9 +169,9 @@ Use the work-checker skill on step-07-the-network-as-code. Then run every test a
 
 > 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
 
-**1.** Claude proposes a firewall change that looks right. What should happen before it is applied?
+**1.** The agent proposes a firewall change that looks right. What should happen before it is applied?
 
-- A. Claude applies it and watches for complaints.
+- A. The agent applies it and watches for complaints.
 - B. A second AI agent reviews and agrees with it, and then it is applied automatically.
 - C. It is applied at night when traffic is low.
 - D. An automatic check proves the network's intents still hold, then a person approves.
@@ -203,7 +208,7 @@ Use the work-checker skill on step-07-the-network-as-code. Then run every test a
 **5.** Batfish reports that after a change a guest host can reach the ATM controller. What is the right next step?
 
 - A. Apply it and add a monitoring alert.
-- B. Ask Claude whether the report is a false alarm and apply it if so.
+- B. Ask the agent whether the report is a false alarm and apply it if so.
 - C. Reject the change and fix the line that opened the path.
 - D. Apply it but only on one branch first.
 
@@ -218,7 +223,7 @@ Use the work-checker skill on step-07-the-network-as-code. Then run every test a
 
 *Choose one.*
 
-**7.** What does an MCP server give Claude that a long prompt with pasted data doesn't?
+**7.** What does an MCP server give the agent that a long prompt with pasted data doesn't?
 
 - A. Permission to change any device.
 - B. Live, structured tools it can call, with described inputs.
@@ -285,11 +290,11 @@ Use the work-checker skill on step-07-the-network-as-code. Then run every test a
 
 - [ ] **Source of truth:** configs generated from NetBox.
 - [ ] **Intents:** your design-call questions as Batfish checks.
-- [ ] **MCP:** Claude answered from NetBox's MCP server, tools named.
+- [ ] **MCP:** your agent answered from NetBox's MCP server, tools named.
 - [ ] **Branch 4:** added through a pull request in your fork with its check report.
 - [ ] **Rollback:** a broken change rolled back.
 - [ ] **AI-closed:** the Batfish report read and explained.
-- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.
+- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".
 - [ ] **Decisions:** this step's design call in the Decisions table, marked **Me**, committed before the work that builds it.
 - [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own ([how](../docs/take-charge-of-your-own-learning.md)).
 - [ ] Tagged `step-07-done` and pushed to your fork.

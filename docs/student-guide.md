@@ -5,8 +5,8 @@ For learners taking **AI vs. AI** in a class. Two pages, two jobs: this page, on
 ## Start here, at the start of the semester
 
 1. **Read the [README](../README.md),** [ETHICS.md](../ETHICS.md) and [Safety and scope](safety-and-scope.md). This bootcamp teaches attacks; the rails are what make that legal and safe.
-2. **Set up your computer** before class 1 ([Set up your computer](set-up-your-computer.md)): Docker, WSL2 on Windows, your fork cloned, a Claude project with your fork's folder. Step 00's instructions 1 to 5 download several gigabytes, so do them at home on a good connection.
-   ⚠️ Read [Claude may switch models while you work](when-claude-switches-models.md) too: its safety checks sometimes flag allowed security work, and this page says what to do. Then [set up OpenCode](set-up-opencode.md), the coding agent we recommend as the best for the security work ([why](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)).
+2. **Set up your computer** before class 1 ([Set up your computer](set-up-your-computer.md)): Docker, WSL2 on Windows, your fork cloned, and your agent opened on your fork's folder. Claude Code and OpenCode are equal partners, and you set up both in Step 00 (without a paid Claude plan, OpenCode alone is enough). Step 00's instructions 1 to 5 download several gigabytes, so do them at home on a good connection.
+   ⚠️ Read [Claude may switch models while you work](when-claude-switches-models.md) too: its safety checks sometimes flag allowed security work, and this page says what to do. [Set up OpenCode](set-up-opencode.md) too: you may use it for every step, and we recommend it as the best agent for the security work ([why](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)).
 3. **Bring to every class:** your laptop charged, the lab images already pulled, and your fork synced (**Sync fork**, then **Pull origin**).
 4. **Know how a class runs:** 15 minutes of explanation with AI closed, then you build: each step in its own thread, every command approved and explained, your design call committed first. You finish at home ([semester edition](semester-edition.md)).
 5. **Know how you are graded:** per step out of 10 against the public rubric, seven recorded defences, an AI-closed check each milestone, and the rails, which fail the bootcamp if broken ([SUBMITTING.md](../SUBMITTING.md)).
@@ -90,9 +90,9 @@ Steps 34 to 36 at home: know the exams, revise your weak domains, sit the timed 
 | Rail | A rule that is fixed: you explain it, never change it |
 | The loop | Find, attack, fix, prove with a test, detect with a rule ([the loop](the-loop.md)) |
 | Sentinel | The security AI Worker you build, which watches Valmora around the clock |
-| Raider | Claude playing a fast attacker against your own lab, held by the scope guard |
-| AI-closed | You name each command and read each result yourself; Claude only runs the command |
-| Design call | A decision that is yours: you choose first and commit it, then Claude argues against it |
+| Raider | An AI agent you build, playing a fast attacker against your own lab, held by the scope guard |
+| AI-closed | You name each command and read each result yourself; your agent only runs the command |
+| Design call | A decision that is yours: you choose first and commit it, then your agent argues against it |
 | Tenant | One company served by Sentinel; one company's data must never reach another's |
 | SIEM | A system that gathers logs and alerts from every machine in one place (Wazuh here) |
 | Detection rule | A rule that spots an attack in logs or traffic (Sigma, Suricata) |

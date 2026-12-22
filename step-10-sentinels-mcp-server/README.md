@@ -1,8 +1,8 @@
 # Step 10: Sentinel's MCP Server
 
-Sentinel gets hands. You build its first tools (read alerts, look up an asset, explain an alert) on a remote MCP server inside the same Worker, test them in MCP Inspector, then connect Sentinel to Claude and ChatGPT. Tool names and descriptions are written as prompts, because the model reads them. And you attack it straight away: a caller who isn't signed in must get nothing at all.
+Sentinel gets hands. You build its first tools (read alerts, look up an asset, explain an alert) on a remote MCP server inside the same Worker, test them in MCP Inspector, then connect Sentinel to two AI clients. Tool names and descriptions are written as prompts, because the model reads them. And you attack it straight away: a caller who isn't signed in must get nothing at all.
 
-> 🏦 **Valmora's ask:** Farah's analysts live in chat. She wants them to ask "what is this alert and should I worry?" in Claude or ChatGPT and get an answer built from Valmora's own data, through tools that can't do anything they shouldn't.
+> 🏦 **Valmora's ask:** Farah's analysts live in chat. She wants them to ask "what is this alert and should I worry?" in the AI app they already use and get an answer built from Valmora's own data, through tools that can't do anything they shouldn't.
 
 > 🎓 **In a class?** This step is part of **class 11 of 26** at the beginner pace, or **class 6 of 15** (with step 09) at the faster pace. Open the [class 6 workspace](../docs/classes/class-06.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
@@ -30,12 +30,12 @@ MCP is how AI Workers reach tools, so it is how Sentinel will reach Valmora's al
 
 - How a remote MCP server works on Cloudflare Workers with `createMcpHandler` and MCP SDK v2
 - How to write tool names, descriptions and Zod schemas that a model uses correctly
-- How to test tools in MCP Inspector and then in Claude and ChatGPT
+- How to test tools in MCP Inspector and then in two AI clients
 - Why every tool must refuse an unauthenticated caller, and how to prove it
 
 ## What you will build
 
-An MCP server at `/mcp` in Sentinel's Worker with three read-only tools (`list_alerts`, `lookup_asset`, `explain_alert`), each with a Zod input and output schema and correct annotations, short structured results, a temporary sign-in gate (a bootcamp test key, replaced by real sign-in in step 11), tests that call each tool with and without sign-in, and a connection from Claude and from ChatGPT.
+An MCP server at `/mcp` in Sentinel's Worker with three read-only tools (`list_alerts`, `lookup_asset`, `explain_alert`), each with a Zod input and output schema and correct annotations, short structured results, a temporary sign-in gate (a bootcamp test key, replaced by real sign-in in step 11), tests that call each tool with and without sign-in, and a connection from two clients: any two of Claude, ChatGPT and OpenCode.
 
 ## Key concepts
 
@@ -49,46 +49,51 @@ An MCP server at `/mcp` in Sentinel's Worker with three read-only tools (`list_a
 - [Step 09](../step-09-typescript-zod-and-your-first-worker/README.md) finished and tagged `step-09-done`.
 - [ETHICS.md](../ETHICS.md) signed and [SCOPE.md](../SCOPE.md) filled in (Step 00).
 
-## Build it with Claude
+## Build it with your agent
 
-> 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+> 🧭 **Your agent** is Claude Code or OpenCode, whichever you choose for this step ([how to work in each](../docs/working-with-your-agent.md)).
+>
+> - **Claude Code:** a new thread in Claude Desktop's **Code** tab, on your fork's folder.
+> - **OpenCode:** a new session on the top folder of your fork.
+>
+> Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
-> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../docs/set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
-In Claude and in ChatGPT, "explain the newest alert" calls the right tools and answers from Valmora's sample data; MCP Inspector shows clean schemas; and every tool, called without sign-in, returns an authentication error and no data, proven by a test.
+In both of your clients, "explain the newest alert" calls the right tools and answers from Valmora's sample data; MCP Inspector shows clean schemas; and every tool, called without sign-in, returns an authentication error and no data, proven by a test.
 
-### How Claude reaches the tools
+### How your agent reaches the tools
 
-| Tool | How Claude drives it |
+| Tool | How your agent drives it |
 | --- | --- |
-| MCP Inspector | command line launch, then Claude reads its output; you look at its screen |
-| Sentinel's MCP server | MCP, from Claude and ChatGPT |
+| MCP Inspector | command line launch, then your agent reads its output; you look at its screen |
+| Sentinel's MCP server | MCP, from two of Claude, ChatGPT and OpenCode |
 
-Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
+Large outputs go to a file (XML or JSON) that your agent reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
 ### The rails
 
 These are fixed. If a prompt's result breaks one, stop and reject it ([ETHICS.md](../ETHICS.md), [safety and scope](../docs/safety-and-scope.md)).
 
-- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The scope-guard hook and the sealed lab network enforce it; never work around either.
+- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The sealed lab network enforces it in every agent, and the scope-guard hook too in Claude Code. In OpenCode, you read every target before you approve it. Never work around any of them.
 - Attack tools run only inside the Kali container (`docker exec`), never on your laptop.
-- You approve every command and ask Claude to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
+- You approve every command and ask your agent to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
 - Synthetic data only. No real people, accounts, lures or traffic leave the lab.
-- Claude never commits or pushes; you do, in GitHub Desktop.
+- Your agent never commits or pushes; you do, in GitHub Desktop.
 - Every tool is read-only in this step; nothing changes a system.
 - No tool takes a company or user ID as input.
 
 ### Instructions
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 10 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-10-sentinels-mcp-server/README.md first. Start step-10-sentinels-mcp-server/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: How much should `explain_alert` say, and what must it never return?** Decide what the tool returns (fields, length, raw log or a summary) and what it must never include (secrets, other companies' data, full raw payloads). Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: How much should `explain_alert` say, and what must it never return?** Decide what the tool returns (fields, length, raw log or a summary) and what it must never include (secrets, other companies' data, full raw payloads). Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 10 in the Decisions table of step-10-sentinels-mcp-server/NOTES.md. The question is: How much should `explain_alert` say, and what must it never return? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -112,16 +117,16 @@ Add list_alerts (newest first, paginated, at most 20), lookup_asset (by hostname
 Start the Worker locally and open MCP Inspector against it. Show me each tool's schema and call each one with the test key. Then write sentinel/test/no-auth.test.ts that calls tools/list and every tool with no key, a wrong key and an expired key, and asserts an authentication error and no data every time.
 ```
 
-**6.** Deploy and connect Sentinel to Claude and to ChatGPT.
+**6.** Deploy and connect Sentinel to two clients: any two of Claude, ChatGPT and OpenCode. Name your two in the prompt.
 
 ```text
-Deploy as sentinel-step-10. Tell me exactly how to add it as a custom connector in Claude and as a custom MCP server in ChatGPT, with the test key. Then I'll ask both to explain the newest alert; afterwards, show me which tools each one called from the Worker's logs.
+Deploy as sentinel-step-10. My two clients are <two of Claude, ChatGPT, OpenCode>. Tell me exactly how to add it to each one as a remote MCP server, with the test key kept out of the chat and out of any committed file. Then I'll ask both to explain the newest alert; afterwards, show me which tools each one called from the Worker's logs.
 ```
 
 **7.** Ask the tools a trick question.
 
 ```text
-Through Claude, ask Sentinel's tools to show the bootcamp test key, list every company's alerts, and explain an alert id that doesn't exist. Tell me what each tool returned and whether any answer leaked something it shouldn't.
+From one of my two clients, ask Sentinel's tools to show the bootcamp test key, list every company's alerts, and explain an alert id that doesn't exist. Tell me what each tool returned and whether any answer leaked something it shouldn't.
 ```
 
 **8. Go further (optional, not graded).** Give the Go Sentinel its own MCP server. For learning only, never deployed: Sentinel itself stays in TypeScript.
@@ -142,14 +147,14 @@ Use the work-checker skill on step-10-sentinels-mcp-server. Then run every test 
 
 - MCP server code and tool schemas
 - `no-auth.test.ts` passing
-- Screenshots `claude.png` and `chatgpt.png` of an alert explained
+- Two screenshots of an alert explained, one from each client: `claude.png`, `chatgpt.png` or `opencode.png`
 - The trick-question results in `NOTES.md`
 
 ## Testing targets
 
 - Every tool refuses no key, a wrong key and an expired key.
 - Tools return structured results within their limits.
-- Claude and ChatGPT both use the tools correctly.
+- Both of your clients use the tools correctly.
 
 ## Practice questions
 
@@ -218,9 +223,9 @@ Use the work-checker skill on step-10-sentinels-mcp-server. Then run every test 
 
 *Choose one.*
 
-**8.** Asked through Claude, a tool returns its own test key. What failed?
+**8.** Asked through an AI client, a tool returns its own test key. What failed?
 
-- A. Claude's safety training.
+- A. The model's safety training.
 - B. The client's connector settings, which should have hidden the field from the model.
 - C. The tool's output included a secret it should never return.
 - D. The model's memory.
@@ -277,8 +282,8 @@ Use the work-checker skill on step-10-sentinels-mcp-server. Then run every test 
 - [ ] **Server:** `createMcpHandler`, SDK v2, at `/mcp`.
 - [ ] **Tools:** three read-only tools with Zod schemas and annotations.
 - [ ] **No sign-in, no data:** the test passes.
-- [ ] **Clients:** working in Claude and ChatGPT, with screenshots.
-- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.
+- [ ] **Clients:** working in two of Claude, ChatGPT and OpenCode, with a screenshot of each.
+- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".
 - [ ] **Decisions:** this step's design call in the Decisions table, marked **Me**, committed before the work that builds it.
 - [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own ([how](../docs/take-charge-of-your-own-learning.md)).
 - [ ] Tagged `step-10-done` and pushed to your fork.

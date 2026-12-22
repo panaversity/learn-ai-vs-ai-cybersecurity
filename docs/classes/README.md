@@ -4,7 +4,7 @@ Each class has a workspace: the reading, the job, a plan for the 3 hours, every 
 
 **The numbers here follow the 15-class pace.** At the [26-class beginner pace](../semester-edition.md#the-beginner-pace-26-classes), which we recommend for most learners, find your class in that table and open the workspace it names.
 
-> ⚠️ [Claude may switch models while you work](../when-claude-switches-models.md), and [why OpenCode is the best coding agent for the security work, and how to set it up](../set-up-opencode.md): read both before class 1.
+> ⚠️ [Claude may switch models while you work](../when-claude-switches-models.md), and [how to set up OpenCode](../set-up-opencode.md), which you may use for every step and which is our pick for the security work: read both before class 1.
 
 | Class | Workspace | Steps |
 | --- | --- | --- |

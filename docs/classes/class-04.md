@@ -4,7 +4,7 @@
 
 **Steps:** [06 Network Services and Security Basics](../../step-06-network-services-and-security/), [07 AI and the Network as Code](../../step-07-the-network-as-code/).
 
-> 🧭 **Use Claude for this class.** The security work starts in step 13, and for that we recommend [OpenCode](../set-up-opencode.md) as the best coding agent ([why](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this class.** The prompts, the evidence and the grading are the same. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
@@ -30,7 +30,7 @@
 
 - [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf): domain 5: AI, and network operations and management
 - [NetBox documentation](https://netboxlabs.com/docs/netbox/): the source of truth and its API
-- [NetBox MCP server](https://github.com/netboxlabs/netbox-mcp-server): NetBox's MCP server, which Claude uses to read the network
+- [NetBox MCP server](https://github.com/netboxlabs/netbox-mcp-server): NetBox's MCP server, which your agent uses to read the network
 - [Batfish documentation](https://batfish.readthedocs.io/en/latest/): checks a configuration change before it touches the network
 
 ## The plan for 3 hours
@@ -52,13 +52,13 @@
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 06 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-06-network-services-and-security/README.md first. Start step-06-network-services-and-security/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which traffic gets priority on a branch's link to head office?** Voice? ATM transactions? The core banking app? Decide the order and what gets dropped first when the link is full. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which traffic gets priority on a branch's link to head office?** Voice? ATM transactions? The core banking app? Decide the order and what gets dropped first when the link is full. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 06 in the Decisions table of step-06-network-services-and-security/NOTES.md. The question is: Which traffic gets priority on a branch's link to head office? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -84,7 +84,7 @@ On HQ's edge router, add PAT so internal hosts share the edge address on the lab
 Turn on SNMPv3 with authentication and encryption (authPriv) on the routers for the monitoring server, no v1 or v2c. Then mark voice traffic as DSCP EF and put it in a priority queue on each branch uplink, with the priorities from my design call. Show me a marked packet in a capture.
 ```
 
-**6.** Write the access lists between zones, then have Claude look for holes.
+**6.** Write the access lists between zones, then have your agent look for holes.
 
 ```text
 Write access rules between the zones from step 3 following least privilege: staff may reach the web and file servers on their ports only, ATMs may reach only the ATM controller, guests only the internet, and nothing reaches the management VLAN except the admin desktop. Put them in lab/configs/ with a comment per rule. Write the IOS form as extended ACLs in ios/acls.txt and say where each would be placed and why. Then review them as an attacker: list every hole you can find, but don't fix them.
@@ -108,7 +108,7 @@ Break one network service (DHCP relay, DNS, NTP or a NAT rule) without telling m
 Build WireGuard tunnels from each branch router to HQ, with keys generated into lab/secrets/, and route branch-to-HQ traffic through them. Show me a capture on the WAN link before and after: plain packets, then only encrypted UDP. Then write in ios/vpn.txt how the same site-to-site VPN would be built with IPsec on Cisco routers (IKE phases, transform set, crypto map or tunnel interface).
 ```
 
-**10. AI-closed check.** Read an access list of eight lines with AI closed and say which of five packets it permits, and why. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**10. AI-closed check.** Read an access list of eight lines with AI closed and say which of five packets it permits, and why. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -130,13 +130,13 @@ A branch desktop gets its address from HQ through relay, resolves internal names
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 07 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-07-the-network-as-code/README.md first. Start step-07-the-network-as-code/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which questions must the check answer before any change is applied?** Write your network's intents as yes-or-no questions ("Can a guest reach 10.x.x.x on any port?"). Decide which ones block a change outright and which only warn. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which questions must the check answer before any change is applied?** Write your network's intents as yes-or-no questions ("Can a guest reach 10.x.x.x on any port?"). Decide which ones block a change outright and which only warn. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 07 in the Decisions table of step-07-the-network-as-code/NOTES.md. The question is: Which questions must the check answer before any change is applied? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -156,10 +156,10 @@ Turn my design-call questions in NOTES.md into Batfish checks in network/checks/
 
 ### At home
 
-**5.** Connect the NetBox MCP server so Claude can read the network.
+**5.** Connect the NetBox MCP server so your agent can read the network.
 
 ```text
-Add NetBox's MCP server to this project's .mcp.json with read-only access, using the token from lab/secrets/. Then, using only its tools, answer: which prefixes does branch 2 have, and which VLAN is the ATM zone at HQ? Tell me which MCP tool you called for each answer.
+Connect NetBox's MCP server to yourself with read-only access, using the token from lab/secrets/ without printing it or writing it into a committed file. If you are Claude Code, put the server in this project's .mcp.json. If you are OpenCode, put it in my own settings file, ~/.config/opencode/opencode.json, under mcp.servers, and save a copy of the entry without the token as evidence/netbox-mcp.json in this step's folder. Tell me if I need to restart you. Then, using only its tools, answer: which prefixes does branch 2 have, and which VLAN is the ATM zone at HQ? Tell me which MCP tool you called for each answer.
 ```
 
 **6.** Add branch 4 as a change: data, configs, check, then your approval.
@@ -174,7 +174,7 @@ Propose adding branch 4 following my address plan: add it to NetBox, regenerate 
 Write network/apply.ts: it applies the generated configs to the lab routers one at a time, checks OSPF neighbours and a ping after each, and restores the previous config if a check fails. Apply branch 4 and show me the result. Then make a deliberately broken change, apply it, and show me the rollback.
 ```
 
-**8.** Let Claude propose a bad change, and see the check stop it.
+**8.** Let your agent propose a bad change, and see the check stop it.
 
 ```text
 Propose a change that sounds reasonable but opens the guest VLAN to the file server (for example "let guests print"). Run the checks on it and show me which check fails and why. Don't apply it.
@@ -186,7 +186,7 @@ Propose a change that sounds reasonable but opens the guest VLAN to the file ser
 Read docs/building-in-go.md first and follow its rules. Write go/cmd/netgen: it reads the same NetBox data as my generator in network/ and writes each router's FRRouting configuration with Go's text/template to go/out/, never to network/generated/. Compare its output with the TypeScript version file by file: the goal is no difference. It only writes files; applying a change still goes through the checks and network/apply.ts. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
 ```
 
-**10. AI-closed check.** Read a Batfish report with AI closed and say which intent failed, which line of the change caused it, and how you'd fix it. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**10. AI-closed check.** Read a Batfish report with AI closed and say which intent failed, which line of the change caused it, and how you'd fix it. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 

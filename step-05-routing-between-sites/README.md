@@ -1,6 +1,6 @@
 # Step 05: Routing Between Sites
 
-You join head office and the branches into one network. You start with static routes so you see exactly what a routing table is, then move to OSPF, which learns the routes itself. You add gateway redundancy so a branch survives losing a router, and a backup path that takes over when a link drops. Claude proposes the design; you break a link and watch the network heal.
+You join head office and the branches into one network. You start with static routes so you see exactly what a routing table is, then move to OSPF, which learns the routes itself. You add gateway redundancy so a branch survives losing a router, and a backup path that takes over when a link drops. Your agent proposes the design; you break a link and watch the network heal.
 
 > 🏦 **Valmora's ask:** When a branch's link to head office went down last year, its tellers sat idle for four hours. Farah wants every branch to find another path on its own, in seconds, and to know why each packet goes the way it does.
 
@@ -8,7 +8,7 @@ You join head office and the branches into one network. You start with static ro
 
 > 🎯 **Exam map:** CCNA 3 (IP routing); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> 🖧 **Milestone 1 builds the network the rest of the bootcamp attacks and defends.** You configure FRRouting and Linux in the lab, and Claude shows the Cisco IOS form of every configuration beside it in `ios/`, so you learn to read IOS as CCNA expects. Typing IOS yourself in Cisco Packet Tracer is optional exam practice ([the practice network](../docs/the-practice-network.md)).
+> 🖧 **Milestone 1 builds the network the rest of the bootcamp attacks and defends.** You configure FRRouting and Linux in the lab, and your agent shows the Cisco IOS form of every configuration beside it in `ios/`, so you learn to read IOS as CCNA expects. Typing IOS yourself in Cisco Packet Tracer is optional exam practice ([the practice network](../docs/the-practice-network.md)).
 
 ## Learn first
 
@@ -49,44 +49,49 @@ Static routes between HQ and one branch, then single-area OSPF across HQ and all
 - [Step 04](../step-04-wireless-and-network-access/README.md) finished and tagged `step-04-done`.
 - [ETHICS.md](../ETHICS.md) signed and [SCOPE.md](../SCOPE.md) filled in (Step 00).
 
-## Build it with Claude
+## Build it with your agent
 
-> 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+> 🧭 **Your agent** is Claude Code or OpenCode, whichever you choose for this step ([how to work in each](../docs/working-with-your-agent.md)).
+>
+> - **Claude Code:** a new thread in Claude Desktop's **Code** tab, on your fork's folder.
+> - **OpenCode:** a new session on the top folder of your fork.
+>
+> Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
-> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../docs/set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
 Every branch reaches every other site through OSPF; HQ sees each branch as one summary; you can explain any line of any routing table; and pulling the HQ-to-branch-1 link or stopping HQ's main staff router loses only a few seconds of pings.
 
-### How Claude reaches the tools
+### How your agent reaches the tools
 
-| Tool | How Claude drives it |
+| Tool | How your agent drives it |
 | --- | --- |
 | FRRouting | command line: `vtysh -c 'show ip route'`, `show ip ospf neighbor` inside each router |
 | ping and tshark | command line inside lab hosts, output to files |
 
-Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
+Large outputs go to a file (XML or JSON) that your agent reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
 ### The rails
 
 These are fixed. If a prompt's result breaks one, stop and reject it ([ETHICS.md](../ETHICS.md), [safety and scope](../docs/safety-and-scope.md)).
 
-- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The scope-guard hook and the sealed lab network enforce it; never work around either.
+- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The sealed lab network enforces it in every agent, and the scope-guard hook too in Claude Code. In OpenCode, you read every target before you approve it. Never work around any of them.
 - Attack tools run only inside the Kali container (`docker exec`), never on your laptop.
-- You approve every command and ask Claude to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
+- You approve every command and ask your agent to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
 - Synthetic data only. No real people, accounts, lures or traffic leave the lab.
-- Claude never commits or pushes; you do, in GitHub Desktop.
+- Your agent never commits or pushes; you do, in GitHub Desktop.
 
 ### Instructions
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 05 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-05-routing-between-sites/README.md first. Start step-05-routing-between-sites/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which links should OSPF prefer, and what is the backup path for each branch?** Decide costs so traffic takes the path you want, and name each branch's backup. The sharp question: if two paths have equal cost, what will OSPF do, and do you want that? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which links should OSPF prefer, and what is the backup path for each branch?** Decide costs so traffic takes the path you want, and name each branch's backup. The sharp question: if two paths have equal cost, what will OSPF do, and do you want that? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 05 in the Decisions table of step-05-routing-between-sites/NOTES.md. The question is: Which links should OSPF prefer, and what is the backup path for each branch? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -104,7 +109,7 @@ Remove dynamic routing from HQ and branch 1, then add static routes so a branch-
 Replace the static routes with single-area OSPF across HQ and the three branches, with router IDs, passive interfaces on host-facing ports and the link costs from my design call. Show me the neighbours on each router, the DR and BDR on any shared segment and why each was elected, and HQ's routing table. Write the IOS form in ios/routing.txt (router ospf, router-id, network ... area 0 or ip ospf area, passive-interface).
 ```
 
-**5.** Break an adjacency on purpose and have Claude find it. Then race it on the next one.
+**5.** Break an adjacency on purpose and have your agent find it. Then race it on the next one.
 
 ```text
 Change the hello timer on branch 2's uplink so its OSPF neighbour drops, without telling me which setting you changed. Then I'll race you: we both diagnose it from show commands and I write my answer in NOTES.md before you give yours.
@@ -122,7 +127,7 @@ Add a floating static route on branch 1 to HQ over the backup path from my desig
 Add a second HQ router for the staff VLAN and run VRRP so both share one virtual gateway address, with the first as master. Run a continuous ping from a staff desktop to a branch, stop the master router, and show me the backup take over and how many pings were lost. Explain how HSRP, Cisco's version, differs, and write its IOS form in ios/routing.txt (standby ip, standby priority, standby preempt).
 ```
 
-**8. AI-closed check.** Claude shows you three routing tables with one wrong route planted. With AI closed, find it and say which route a packet to a given address will take, and why. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**8. AI-closed check.** Your agent shows you three routing tables with one wrong route planted. With AI closed, find it and say which route a packet to a given address will take, and why. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -270,11 +275,11 @@ Use the work-checker skill on step-05-routing-between-sites. Then run every test
 
 - [ ] **Static first:** routing tables explained line by line.
 - [ ] **OSPF:** four routers in one area, passive host ports, costs from your design call.
-- [ ] **The race:** your diagnosis written before Claude's.
+- [ ] **The race:** your diagnosis written before your agent's.
 - [ ] **Backup:** a floating static route shown taking over.
 - [ ] **Gateway:** VRRP failover with ping loss measured.
 - [ ] **AI-closed:** the planted wrong route found.
-- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.
+- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".
 - [ ] **Decisions:** this step's design call in the Decisions table, marked **Me**, committed before the work that builds it.
 - [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own ([how](../docs/take-charge-of-your-own-learning.md)).
 - [ ] Tagged `step-05-done` and pushed to your fork.

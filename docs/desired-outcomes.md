@@ -13,8 +13,8 @@ Everyone who finishes the book and a Panaversity program should be:
 
 ## How this bootcamp builds each one
 
-1. **A self-directed learner.** Security changes every month. You learn each tool from its own docs, question every command Claude proposes before you approve it, pass an AI-closed check in every milestone, and end every step with three reflection lines in `NOTES.md` ([Take charge of your own learning](take-charge-of-your-own-learning.md)).
-2. **A confident AI-native professional.** You let Claude drive real networking and security tools, then judge its work against evidence: a capture, a test, a replayed attack, a benchmark against plain rules (step 22). You explain to a CISO what happened, what you fixed and what is still at risk (steps 18 and 32).
+1. **A self-directed learner.** Security changes every month. You learn each tool from its own docs, question every command your agent proposes before you approve it, pass an AI-closed check in every milestone, and end every step with three reflection lines in `NOTES.md` ([Take charge of your own learning](take-charge-of-your-own-learning.md)).
+2. **A confident AI-native professional.** You let your agent drive real networking and security tools, then judge its work against evidence: a capture, a test, a replayed attack, a benchmark against plain rules (step 22). You explain to a CISO what happened, what you fixed and what is still at risk (steps 18 and 32).
 3. **A builder who contributes.** You build Sentinel, a security AI Worker a small or mid-size firm could pay for, run it for a second company in the capstone, and price it in a one-page proposal (step 33).
 4. **A responsible steward of AI.** You attack only what you own, use only synthetic data, keep a person in charge of every change Sentinel proposes, and prove from the audit trail that no action ran without approval ([ETHICS.md](../ETHICS.md)).
 

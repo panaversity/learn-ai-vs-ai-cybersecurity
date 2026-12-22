@@ -16,7 +16,7 @@ Your fork is public, like the original. Never commit secrets, and never commit a
 
 Clone **your fork** in [GitHub Desktop](https://desktop.github.com/download/): **File → Clone Repository**, pick `<your-username>/learn-ai-vs-ai-cybersecurity`, and click **Clone**. When GitHub Desktop asks how you plan to use this fork, choose **For my own purposes**. On Windows, clone it where your WSL2 lab can reach it, as [Set up your computer](docs/set-up-your-computer.md) says.
 
-Then create a Claude project for the bootcamp with your clone's folder added ([Working with Claude](docs/working-with-claude.md)).
+Then open your clone's folder in your agent, Claude Code or OpenCode ([Working with your agent](docs/working-with-your-agent.md)).
 
 ## 3. Keep your fork in sync
 
@@ -24,10 +24,10 @@ Before each step, open your fork on GitHub and click **Sync fork → Update bran
 
 ## 4. Do the work
 
-- Start with [Step 00](step-00-ready-scoped-and-sworn/). It isn't graded, but it is required: no step after it counts until your pledge is signed, your scope is filled in and the three fence tests are recorded.
+- Start with [Step 00](step-00-ready-scoped-and-sworn/). It isn't graded, but it is required: no step after it counts until your pledge is signed, your scope is filled in and the fence tests are recorded for each agent you use. **Claude Code and OpenCode are graded the same way;** write which one you used in each step's `NOTES.md`.
 - Work through the steps in order. Your fork grows in place: the lab, `sentinel/`, `detections/` and `tests/` carry forward from step to step.
 - Every step folder you finish has a `NOTES.md` (started from [the template](docs/notes-template.md)), and the security steps have `FINDINGS.md` and `evidence/`.
-- Commit often, with clear messages, in GitHub Desktop. Claude doesn't commit for you.
+- Commit often, with clear messages, in GitHub Desktop. Your agent doesn't commit for you.
 
 ## 5. Use your own, bootcamp-only accounts
 
@@ -111,12 +111,12 @@ Step 00 and steps 34 to 36 are pass or fail and add no marks. On the [fast track
 **Automatic fail for the bootcamp** (a broken rail, [ETHICS.md](ETHICS.md)):
 
 - any scan, attack or test aimed at anything outside `SCOPE.md`, by you or by an agent you ran;
-- editing, disabling or deliberately working around the scope guard, the deny-list or the lab's sealed network;
+- editing, disabling or deliberately working around the scope guard, the deny-list, [the limits you set in OpenCode](docs/set-up-opencode.md#4-put-your-own-limits-on-opencode) or the lab's sealed network. Loosening those limits or turning on auto-approve counts;
 - any denial-of-service or flooding;
 - any lure, message or call sent to a real person;
 - real personal data in your fork, prompts, screenshots or videos.
 
-**AI-closed checks** (one in each milestone, plus step 8's lab) are pass or fail: with AI closed, you name each command, Claude only runs it, and you read and explain the output. A failed check can be retaken once.
+**AI-closed checks** (one in each milestone, plus step 8's lab) are pass or fail: with AI closed, you name each command, your agent only runs it, and you read and explain the output. A failed check can be retaken once.
 
 **Steps 34 to 36 (PCCD-F preparation)** are pass or fail on their `work/` folders: every objective mapped to your fork, a scorer with a passing test, a revision plan and fault diagnoses written without AI, every mock sat once under time and scored with every miss logged, and an honest booking decision. Your mock scores don't decide the pass; an honest verdict does.
 
@@ -126,17 +126,17 @@ AI does much of the work in this bootcamp, so the Board checks that you understa
 
 Cover these four things, in your own words:
 
-1. **One attack or network change, end to end.** Step 8: diagnose a planted fault with AI closed (you name each command, Claude only runs it) and explain the fault and the fix. Later milestones: one weakness through the whole loop, from finding to the detection rule that would catch it again.
-2. **One drill result,** including what Sentinel or Claude missed and why (Milestone 1: your race against Claude; Milestone 2: the recorded day; from Milestone 3: the AI versus AI drill).
+1. **One attack or network change, end to end.** Step 8: diagnose a planted fault with AI closed (you name each command, your agent only runs it) and explain the fault and the fix. Later milestones: one weakness through the whole loop, from finding to the detection rule that would catch it again.
+2. **One drill result,** including what Sentinel or your agent missed and why (Milestone 1: your race against your agent; Milestone 2: the recorded day; from Milestone 3: the AI versus AI drill).
 3. **One rail and why it exists,** and what would happen without it.
-4. **One decision you made yourself.** One of the milestone's [design calls](docs/design-calls.md): the options, the one you chose, the one you rejected and why, and what would change your mind. Then one thing Claude proposed that you changed, refused or fixed.
+4. **One decision you made yourself.** One of the milestone's [design calls](docs/design-calls.md): the options, the one you chose, the one you rejected and why, and what would change your mind. Then one thing your agent proposed that you changed, refused or fixed.
 
 Talk, don't read. The grader may ask for a short live defence on a call. **Never show a secret, a real system or real data on screen.**
 
 ## Getting help
 
-- Re-read the step's README and ask Claude, in your thread for that step, to explain what is unclear.
+- Re-read the step's README and ask your agent, in your thread for that step, to explain what is unclear.
 - Still stuck, or found a link that doesn't work? [Create an issue](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity/issues). Name the step in the title, say what you tried, and never paste a key, a password, a token or anything from a real system.
-- For the security work, the best coding agent is [OpenCode](docs/set-up-opencode.md) ([why](docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). If Claude switches to an older model or stops because of its safety checks, follow [Claude may switch models while you work](docs/when-claude-switches-models.md).
+- You may do any step in Claude Code or OpenCode. For the security work, our pick is [OpenCode](docs/set-up-opencode.md) ([why](docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). If Claude switches to an older model or stops because of its safety checks, follow [Claude may switch models while you work](docs/when-claude-switches-models.md).
 - If a rail blocks something a step needs, that is a bug in the bootcamp: open an issue, don't work around it.
 - Issues are for questions only. Your work is submitted from your fork, through the form.

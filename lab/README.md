@@ -12,7 +12,7 @@ The bootcamp's lab, ready-made: the devices and the cables of a small bank on yo
 | `down.sh` | **The emergency stop**: everything down in seconds | Nobody |
 | `status.sh` | What is running, memory, and a warning if anything publishes a port | Nobody |
 | `build-images.sh` | Pulls and builds the images, once, before the lab is sealed (`--tools` for every tool group too) | Nobody |
-| `configs/` | Your saved device configurations | You, through Claude |
+| `configs/` | Your saved device configurations | You, through your agent |
 | `soc/` | Wazuh 5 on the internal SOC network | Nobody (step 14 tunes its rules through its API) |
 | `tools/` | Tool groups started only in the steps that use them (table below) | Nobody |
 | `images/` | The lab's own images: router, switch, RADIUS, desktop, Kali (tools preinstalled), web, files, directory, mail, and the tool images | Nobody |
@@ -21,11 +21,11 @@ The bootcamp's lab, ready-made: the devices and the cables of a small bank on yo
 
 **Weak on purpose.** The servers ship with the kind of mistakes real companies make (a default password, a share open to guests, an unhardened directory). Finding and fixing them is your work from step 13 on. Every password in these files is made up, for this lab only.
 
-**Kali's work folder.** Kali writes scan output to `/work`, which is `evidence-kali/` at your fork's root (git-ignored). Claude copies the summary into the step's `evidence/`; the raw output stays out of git.
+**Kali's work folder.** Kali writes scan output to `/work`, which is `evidence-kali/` at your fork's root (git-ignored). Your agent copies the summary into the step's `evidence/`; the raw output stays out of git.
 
 ## Tool groups
 
-Each tool starts only in the steps that need it, so your laptop never runs them all at once. Claude starts a group with `lab/up.sh --with <group>`; `lab/down.sh` stops everything.
+Each tool starts only in the steps that need it, so your laptop never runs them all at once. Your agent starts a group with `lab/up.sh --with <group>`; `lab/down.sh` stops everything.
 
 | Group | What it is | Steps | Memory (estimate) | How it stays inside the rails |
 | --- | --- | --- | --- | --- |

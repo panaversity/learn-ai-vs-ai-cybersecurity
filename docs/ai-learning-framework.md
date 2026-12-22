@@ -13,8 +13,8 @@ Classes are built on the steps, not on reading: you read at home and build in cl
 ## Defend: the proof someone else can check
 
 - **Project defences** at steps 8, 14, 18, 22, 27, 30 and 33 ([SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)).
-- **AI-closed checks** in every milestone: you name each command, Claude only runs it, and you read and explain the output. Step 8's troubleshooting lab is the biggest, and the fast track's test-out.
-- **AI versus AI drills** from Milestone 3: Raider attacks, Sentinel defends, and you record what each missed. Milestones 1 and 2 use a race against Claude and a recorded day of alerts.
+- **AI-closed checks** in every milestone: you name each command, your agent only runs it, and you read and explain the output. Step 8's troubleshooting lab is the biggest, and the fast track's test-out.
+- **AI versus AI drills** from Milestone 3: Raider attacks, Sentinel defends, and you record what each missed. Milestones 1 and 2 use a race against your agent and a recorded day of alerts.
 - **Gates:** the stack checkpoint after step 12 (Sentinel files a case, refuses a caller who isn't signed in, passes the cross-tenant test); the Sentinel scorecard at milestones 4 and 7; the readiness gate in step 36 (both mocks of a paper at 80 percent or better).
 - **The exam:** PCCD-F, then CCNA and SecAI+ ([exam guide](pccd-f-exam-guide.md)).
 

@@ -4,7 +4,7 @@
 
 **Steps:** [02 Address Plan and Subnetting at Exam Speed](../../step-02-address-plan-and-subnetting/), [03 Switching](../../step-03-switching/).
 
-> 🧭 **Use Claude for this class.** The security work starts in step 13, and for that we recommend [OpenCode](../set-up-opencode.md) as the best coding agent ([why](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this class.** The prompts, the evidence and the grading are the same. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
@@ -47,19 +47,19 @@
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 02 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-02-address-plan-and-subnetting/README.md first. Start step-02-address-plan-and-subnetting/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: How will you split addresses across 40 branches, and what does an address tell you at a glance?** Decide the block for branches, how big each branch's block is, where each zone sits inside it, and whether the third octet should mean the branch. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: How will you split addresses across 40 branches, and what does an address tell you at a glance?** Decide the block for branches, how big each branch's block is, where each zone sits inside it, and whether the third octet should mean the branch. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 02 in the Decisions table of step-02-address-plan-and-subnetting/NOTES.md. The question is: How will you split addresses across 40 branches, and what does an address tell you at a glance? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
 ```
 
-**3.** Have Claude draft a plan. Then find its mistake: every draft has at least one (an overlap, a wrong broadcast address, a summary that doesn't summarise).
+**3.** Have your agent draft a plan. Then find its mistake: every draft has at least one (an overlap, a wrong broadcast address, a summary that doesn't summarise).
 
 ```text
 Draft an IPv4 address plan for Valmora following my design call in step-02-address-plan-and-subnetting/NOTES.md: HQ plus 40 branches, each with staff, servers, ATMs, guests, voice and management subnets, inside 10.66.0.0/16, the lab's block in SCOPE.md (so every address in the plan stays in scope). Give each subnet its network address, mask, first and last usable host and broadcast address, and give the summary route for each branch and for all branches. Write it to step-02-address-plan-and-subnetting/plan-ipv4.md. I will check it myself, so don't tell me where you think it might be wrong.
@@ -87,7 +87,7 @@ Start NetBox with lab/up.sh --with netbox and load my plan into it through its R
 Create tools/subnet/ as a small TypeScript project with Vitest. Write a function that takes an IPv4 address with a prefix and returns the network, broadcast, first and last host and the number of usable hosts, and one that checks whether a list of subnets can be summarised. Use my ten hand answers from NOTES.md as the test cases. If a test fails, tell me whether the code or my answer is wrong and why.
 ```
 
-**8.** Drill for speed with AI closed. Claude writes ten questions at a time and times you; after each round it writes the next round from your mistakes.
+**8.** Drill for speed with AI closed. Your agent writes ten questions at a time and times you; after each round it writes the next round from your mistakes.
 
 ```text
 Give me a timed subnetting drill: ten questions, one at a time, mixing "which subnet is this host in", "how many hosts", "what mask fits N hosts" and "what is the summary". Don't show any working. Time each answer. After ten, show my score and times, then write the next ten aimed at the kinds of question I got wrong. Log each round in NOTES.md.
@@ -99,7 +99,7 @@ Give me a timed subnetting drill: ten questions, one at a time, mixing "which su
 Read docs/building-in-go.md first and follow its rules. Set up go/ in my fork as one Go module, then write go/cmd/subnet: a command that takes an IPv4 address with a prefix and prints the network, broadcast, first and last host and the number of usable hosts, using Go's net/netip package. Test it against the same worked answers as tools/subnet/. Then run both programs on the same twenty inputs and show me any answer that differs. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
 ```
 
-**10. AI-closed check.** Ten subnetting questions in a row, each in under 30 seconds, no calculator and no AI. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**10. AI-closed check.** Ten subnetting questions in a row, each in under 30 seconds, no calculator and no AI. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -121,13 +121,13 @@ The plan fits 40 branches with room to double, each branch summarises to one IPv
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 03 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-03-switching/README.md first. Start step-03-switching/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which switch should be the spanning-tree root, and which VLAN is native on the trunks?** Pick the root on purpose (and a backup root), and pick a native VLAN. The sharp question: what happens if you leave both to default? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which switch should be the spanning-tree root, and which VLAN is native on the trunks?** Pick the root on purpose (and a backup root), and pick a native VLAN. The sharp question: what happens if you leave both to default? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 03 in the Decisions table of step-03-switching/NOTES.md. The question is: Which switch should be the spanning-tree root, and which VLAN is native on the trunks? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -171,7 +171,7 @@ Replace the two separate links with one LACP bundle (Linux bond in 802.3ad mode)
 Write tests/zones.sh: from one host in each VLAN, try to reach one host in every other VLAN and print a matrix of reached or blocked. At this stage there is no router between VLANs, so every cross-zone cell must be blocked. Run it and save the matrix to evidence/zones.txt.
 ```
 
-**9. AI-closed check.** Claude moves one access port into the wrong VLAN without telling you. With AI closed, find which port and fix it, naming each command. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. AI-closed check.** Your agent moves one access port into the wrong VLAN without telling you. With AI closed, find which port and fix it, naming each command. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 

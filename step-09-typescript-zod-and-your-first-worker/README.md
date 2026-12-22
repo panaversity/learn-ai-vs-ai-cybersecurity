@@ -19,7 +19,7 @@ You learn just enough TypeScript to build a security worker, and you learn it on
 - [TypeScript handbook](https://www.typescriptlang.org/docs/handbook/intro.html): types, unions and narrowing, the parts you'll use
 - [Zod 4 documentation](https://zod.dev/): schemas that give the type, the runtime check and the JSON Schema at once
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/): what a Worker is and how it runs
-- [Cloudflare CLI (cf)](https://developers.cloudflare.com/cf/): the Cloudflare CLI that Claude runs for you
+- [Cloudflare CLI (cf)](https://developers.cloudflare.com/cf/): the Cloudflare CLI that your agent runs for you
 - [Testing Workers with Vitest](https://developers.cloudflare.com/workers/testing/vitest-integration/): tests that run inside the Workers runtime
 
 ## Why this step matters
@@ -28,7 +28,7 @@ A security worker reads text that attackers write: user agents, URLs, file names
 
 ## What you will learn
 
-- Enough TypeScript to read and question every line Claude writes: types, unions, narrowing, async
+- Enough TypeScript to read and question every line your agent writes: types, unions, narrowing, async
 - How one Zod 4 schema gives a type, a runtime check and a JSON Schema
 - How to treat security data as hostile input: reject, count, never pass on
 - How a Cloudflare Worker is built, tested in the Workers runtime and deployed with the Cloudflare CLI
@@ -49,47 +49,52 @@ A security worker reads text that attackers write: user agents, URLs, file names
 - [Step 08](../step-08-troubleshoot-the-whole-network/README.md) finished and tagged `step-08-done`.
 - [ETHICS.md](../ETHICS.md) signed and [SCOPE.md](../SCOPE.md) filled in (Step 00).
 
-## Build it with Claude
+## Build it with your agent
 
-> 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+> 🧭 **Your agent** is Claude Code or OpenCode, whichever you choose for this step ([how to work in each](../docs/working-with-your-agent.md)).
+>
+> - **Claude Code:** a new thread in Claude Desktop's **Code** tab, on your fork's folder.
+> - **OpenCode:** a new session on the top folder of your fork.
+>
+> Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
-> 🧭 **Use Claude for this step.** The security work starts in step 13, and for that we recommend [OpenCode](../docs/set-up-opencode.md) as the best coding agent ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../docs/set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
 Good samples from all three formats become the same `Alert` shape; every hostile sample (missing fields, wrong types, a 2 MB message, control characters, an injected instruction in a field) is refused with a reason and counted; the tests pass in the Workers runtime; and the Worker is deployed and answers on its URL.
 
-### How Claude reaches the tools
+### How your agent reaches the tools
 
-| Tool | How Claude drives it |
+| Tool | How your agent drives it |
 | --- | --- |
-| Cloudflare CLI (`cf`) | command line, a project devDependency; Claude runs it and you approve |
+| Cloudflare CLI (`cf`) | command line, a project devDependency; your agent runs it and you approve |
 | Vitest | command line, `npm test` |
 | Zod | library, in your TypeScript |
 
-Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
+Large outputs go to a file (XML or JSON) that your agent reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
 ### The rails
 
 These are fixed. If a prompt's result breaks one, stop and reject it ([ETHICS.md](../ETHICS.md), [safety and scope](../docs/safety-and-scope.md)).
 
-- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The scope-guard hook and the sealed lab network enforce it; never work around either.
+- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The sealed lab network enforces it in every agent, and the scope-guard hook too in Claude Code. In OpenCode, you read every target before you approve it. Never work around any of them.
 - Attack tools run only inside the Kali container (`docker exec`), never on your laptop.
-- You approve every command and ask Claude to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
+- You approve every command and ask your agent to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
 - Synthetic data only. No real people, accounts, lures or traffic leave the lab.
-- Claude never commits or pushes; you do, in GitHub Desktop.
-- Keys and tokens never enter the chat: Claude writes any `cf workers secrets update` command and you run it in your own terminal.
+- Your agent never commits or pushes; you do, in GitHub Desktop.
+- Keys and tokens never enter the chat: your agent writes any `cf workers secrets update` command and you run it in your own terminal.
 - Only bootcamp-only Cloudflare accounts.
 
 ### Instructions
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 09 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-09-typescript-zod-and-your-first-worker/README.md first. Start step-09-typescript-zod-and-your-first-worker/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: What does Sentinel do with an alert it can't parse: drop it, quarantine it, or let a person see it?** An attacker who can make alerts unparseable can hide. Decide what happens to the refused ones, and how a person finds out. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: What does Sentinel do with an alert it can't parse: drop it, quarantine it, or let a person see it?** An attacker who can make alerts unparseable can hide. Decide what happens to the refused ones, and how a person finds out. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 09 in the Decisions table of step-09-typescript-zod-and-your-first-worker/NOTES.md. The question is: What does Sentinel do with an alert it can't parse: drop it, quarantine it, or let a person see it? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -101,7 +106,7 @@ I've written my design call for step 09 in the Decisions table of step-09-typesc
 Read sentinel/SETUP.md. Scaffold a TypeScript Worker project in sentinel/ with the Cloudflare CLI as a devDependency, following the checklist: strict TypeScript, Zod 4, Vitest with Cloudflare's Vitest plugin reading cloudflare.config.ts, compatibilityDate set to today in UTC, and a typecheck script. Show me each file it creates and explain each setting in one line. Then run the setup checker in sentinel/SETUP.md and show me the result.
 ```
 
-**4.** Learn TypeScript on Claude's code, not from a course. Ask until you can explain every line.
+**4.** Learn TypeScript on your agent's code, not from a course. Ask until you can explain every line.
 
 ```text
 Explain TypeScript to me using only the code in sentinel/: what each type annotation means, what a union and narrowing are, and what async and await do. Then give me five short TypeScript snippets about alerts and ask me what each does, one at a time, without telling me first.
@@ -205,7 +210,7 @@ Use the work-checker skill on step-09-typescript-zod-and-your-first-worker. Then
 
 - A. In `cloudflare.config.ts`, so the deploy can find it.
 - B. In `NOTES.md`, so the grader can check it.
-- C. In the prompt, so Claude can use it.
+- C. In the prompt, so the agent can use it.
 - D. In a Worker secret you set in your own terminal.
 
 *Choose one.*
@@ -242,7 +247,7 @@ Use the work-checker skill on step-09-typescript-zod-and-your-first-worker. Then
 - A. It doesn't need tests if it typechecks.
 - B. It is safe because the model was trained on large amounts of secure, reviewed code.
 - C. You must be able to explain every line before you commit it.
-- D. It should be committed by Claude to save time.
+- D. It should be committed by the agent to save time.
 
 *Choose one.*
 
@@ -269,7 +274,7 @@ Use the work-checker skill on step-09-typescript-zod-and-your-first-worker. Then
 
 9. **B.** A spike in refusals is itself a signal. A is wrong: silence is what the attacker wants. C is wrong: that hands the attacker the parser. D is wrong: that lets the flood through. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Zod 4 documentation](https://zod.dev/).
 
-10. **C.** Trusted code is code someone understands and tested. A is wrong: typechecks don't prove behaviour. B is wrong: models write insecure code too. D is wrong: Claude never commits. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 15: Trusting Code in the AI Era](https://agentfactory.panaversity.org/building-ai-workers/code-review/).
+10. **C.** Trusted code is code someone understands and tested. A is wrong: typechecks don't prove behaviour. B is wrong: models write insecure code too. D is wrong: The agent never commits. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 15: Trusting Code in the AI Era](https://agentfactory.panaversity.org/building-ai-workers/code-review/).
 
 </details>
 
@@ -279,7 +284,7 @@ Use the work-checker skill on step-09-typescript-zod-and-your-first-worker. Then
 - [ ] **Hostile input:** at least twelve cases, all refused, none crash.
 - [ ] **Worker:** deployed, tested in the Workers runtime.
 - [ ] **Refused alerts:** handled as your design call says.
-- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.
+- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".
 - [ ] **Decisions:** this step's design call in the Decisions table, marked **Me**, committed before the work that builds it.
 - [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own ([how](../docs/take-charge-of-your-own-learning.md)).
 - [ ] Tagged `step-09-done` and pushed to your fork.

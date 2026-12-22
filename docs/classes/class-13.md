@@ -6,7 +6,9 @@
 
 **After this class:** finish the steps at home, record the defence, and submit milestone 6.
 
-> 🛡️ **Best coding agent for the security work in this class: [OpenCode](../set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this class.** The prompts, the evidence and the grading are the same.
+>
+> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
@@ -61,13 +63,13 @@
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 28 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-28-otp-done-right/README.md first. Start step-28-otp-done-right/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: How long should the cooling-off be after a SIM or device change, and what does it block?** Decide the length and which actions it pauses (new payees, raised limits, large transfers). The sharp question: what does a real customer who just bought a new phone experience? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: How long should the cooling-off be after a SIM or device change, and what does it block?** Decide the length and which actions it pauses (new payees, raised limits, large transfers). The sharp question: what does a real customer who just bought a new phone experience? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 28 in the Decisions table of step-28-otp-done-right/NOTES.md. The question is: How long should the cooling-off be after a SIM or device change, and what does it block? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -111,7 +113,7 @@ Write detection rules for an OTP tried against a different payee than it was iss
 Read docs/building-in-go.md first and follow its rules. Write go/cmd/otp with the same rules as my TypeScript service: codes from crypto/rand, bound to the amount and payee, only a hash stored, compared in constant time, a short expiry and an attempt limit. Synthetic transfers only, and no real message is ever sent. Run the same tests against it, then have fifty goroutines try the same right code at once and show me that exactly one is accepted. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
 ```
 
-**9. AI-closed check.** Read an OTP message with AI closed and say whether it lets the customer spot a relay, and what is missing if not. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. AI-closed check.** Read an OTP message with AI closed and say whether it lets the customer spot a relay, and what is missing if not. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -133,13 +135,13 @@ An OTP issued for one payee and amount is refused for any other; codes expire wi
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 29 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-29-account-takeover-and-money-mules/README.md first. Start step-29-account-takeover-and-money-mules/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: How long does a new payee wait, and which transfers go to hold-and-review?** Decide the new-payee wait and the rules that send a transfer to review (amount, new device, new payee, velocity). The sharp question: how many honest customers does your rule delay each day, and is that acceptable? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: How long does a new payee wait, and which transfers go to hold-and-review?** Decide the new-payee wait and the rules that send a transfer to review (amount, new device, new payee, velocity). The sharp question: how many honest customers does your rule delay each day, and is that acceptable? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 29 in the Decisions table of step-29-account-takeover-and-money-mules/NOTES.md. The question is: How long does a new payee wait, and which transfers go to hold-and-review? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -189,7 +191,7 @@ Read docs/building-in-go.md first and follow its rules. Write go/cmd/risk: it re
 Approve this drill: Raider generates a new synthetic takeover log that the test set doesn't have, with different timings and amounts, and replays it into Sentinel. Show me time to detect, time to hold, money held versus money that would have left, and the mules found. Record it in NOTES.md.
 ```
 
-**10. AI-closed check.** Read a page of synthetic login and transfer events with AI closed and point out the takeover and the first mule account. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**10. AI-closed check.** Read a page of synthetic login and transfer events with AI closed and point out the takeover and the first mule account. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -211,13 +213,13 @@ Replaying the synthetic takeover, Sentinel raises a case within minutes, the ris
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 30 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-30-the-inside-job/README.md first. Start step-30-the-inside-job/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Who may use break-glass, for how long, and who reviews it afterwards?** Decide the roles, the time limit, the reason required and who reviews each use. The sharp question: what happens if the person who used break-glass is also the reviewer? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Who may use break-glass, for how long, and who reviews it afterwards?** Decide the roles, the time limit, the reason required and who reviews each use. The sharp question: what happens if the person who used break-glass is also the reviewer? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 30 in the Decisions table of step-30-the-inside-job/NOTES.md. The question is: Who may use break-glass, for how long, and who reviews it afterwards? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -261,7 +263,7 @@ Read docs/building-in-go.md first and follow its rules. Write a package go/inter
 Approve this drill: Raider uses a synthetic staff account to try the inside job end to end (raise a limit, add a payee, move money, cover tracks). Show me where maker-checker stopped it, what Sentinel raised and when, and anything that got through. Record it in NOTES.md.
 ```
 
-**9. AI-closed check.** Read an audit log excerpt with AI closed and point out the action a single person shouldn't have been able to take alone. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. AI-closed check.** Read an audit log excerpt with AI closed and point out the action a single person shouldn't have been able to take alone. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 

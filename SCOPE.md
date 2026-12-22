@@ -1,6 +1,6 @@
 # SCOPE.md: what you may test
 
-This file is the written scope for every step of the bootcamp, like the rules of engagement a client signs before a real test. **You may scan, attack or test only what is listed here.** The scope-guard hook (`.claude/hooks/scope-guard.mjs`) reads the `scope` block below before every command Claude runs, and blocks any command aimed at anything else. The sealed lab network blocks what the hook can't see.
+This file is the written scope for every step of the bootcamp, like the rules of engagement a client signs before a real test. **You may scan, attack or test only what is listed here.** The scope-guard hook (`.claude/hooks/scope-guard.mjs`) reads the `scope` block below before every command Claude Code runs, and blocks any command aimed at anything else. OpenCode has no such hook, so there you check every target against this file yourself. The sealed lab network blocks what the hook can't see.
 
 **What is in scope**
 
@@ -20,12 +20,12 @@ If you find a weakness in a system that isn't yours, by accident, stop, don't te
 ## How to change it
 
 - Add your own Worker host names (`host your-sentinel.your-subdomain.workers.dev`) when you deploy them, and lab networks you add from your own address plan (`net ...`). Nothing else.
-- Claude may suggest a change, but it can't make one without your approval: the hook asks you first. Read every scope change yourself.
+- Your agent may suggest a change, but it can't make one without your approval: the hook (Claude Code) or your settings (OpenCode) ask you first. Read every scope change yourself.
 - Every change is committed, so your grader can see what was in scope at each step.
 
 ## The scope block (read by the hook)
 
-Each line is `net <network>`, `host <name>` (a `*.` prefix covers every name under it) or `setup <name>`. `setup` names are places Claude may download from or read during set-up (package registries, image registries, docs). They are **never** attack targets: the hook refuses any attack command aimed at them.
+Each line is `net <network>`, `host <name>` (a `*.` prefix covers every name under it) or `setup <name>`. `setup` names are places your agent may download from or read during set-up (package registries, image registries, docs). They are **never** attack targets: the hook refuses any attack command aimed at them.
 
 ```scope
 # Valmora HQ lab (lab/valmora.clab.yml): HQ zones, branches, WAN links and the lab's simulated internet edge

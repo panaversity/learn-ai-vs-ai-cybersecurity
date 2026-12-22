@@ -1,14 +1,14 @@
 # The practice network: Valmora HQ on your laptop
 
-Nothing physical is needed. Every router, switch and server is a small container, and one text file, `lab/valmora.clab.yml`, wires them together. It ships ready-made in this repo: the devices and the cables. **You** give it its addresses, switching, routing, services and security in Milestone 1, from your own address plan, and Claude shows the Cisco IOS form of every configuration beside it.
+Nothing physical is needed. Every router, switch and server is a small container, and one text file, `lab/valmora.clab.yml`, wires them together. It ships ready-made in this repo: the devices and the cables. **You** give it its addresses, switching, routing, services and security in Milestone 1, from your own address plan, and your agent shows the Cisco IOS form of every configuration beside it.
 
 ## Where you practise
 
 | Where | What it is | What you do there | Who drives it |
 | --- | --- | --- | --- |
-| **Valmora's lab** (default, graded) | [containerlab](https://containerlab.dev/): routers run [FRRouting](https://docs.frrouting.org/) (OSPF, BGP, a Cisco-like command line, `vtysh`), switches are Linux bridges with VLANs, servers, staff desktops and the Kali attacker are containers | Design, build, break and fix the network; every attack and defence from step 13 on | Claude, through the command line, with you approving every command |
+| **Valmora's lab** (default, graded) | [containerlab](https://containerlab.dev/): routers run [FRRouting](https://docs.frrouting.org/) (OSPF, BGP, a Cisco-like command line, `vtysh`), switches are Linux bridges with VLANs, servers, staff desktops and the Kali attacker are containers | Design, build, break and fix the network; every attack and defence from step 13 on | Your agent, through the command line, with you approving every command |
 | Cisco Packet Tracer (optional) | Cisco's own simulator for real IOS commands | Typing the IOS that CCNA tests, if you choose. Never graded | You (it has only a screen) |
-| Cisco Modeling Labs Free (optional) | Real Cisco router and switch images, up to 5 network devices | Real IOS that Claude can reach over SSH | Claude; x86 Windows laptops only |
+| Cisco Modeling Labs Free (optional) | Real Cisco router and switch images, up to 5 network devices | Real IOS that your agent can reach over SSH | Your agent; x86 Windows laptops only |
 
 ## The topology
 
@@ -69,7 +69,7 @@ The lab is sealed, and Step 00 proves it:
 - **No route out.** No device has a route to a private network outside the lab's own ranges, or to the real internet. The edge router's "internet" is the documentation range only.
 - **Tools join only when a step needs them.** NetBox, Batfish, the Suricata and Zeek sensors, GoPhish, BloodHound CE, Velociraptor and the AI red-team toolbox are tool groups that `lab/up.sh --with <group>` starts; the sensors share hq-rtr's network and GoPhish runs inside Kali, so neither adds a way out ([the list](../lab/README.md#tool-groups)).
 - **Outbound traffic dropped.** The lab can download packages only while `lab/build-images.sh` builds the images, before the seal; after that, nothing leaves.
-- **Attack tools live only in Kali.** Claude runs them as `docker exec clab-valmora-kali <tool> ...`, and the scope guard checks every target.
+- **Attack tools live only in Kali.** Your agent runs them as `docker exec clab-valmora-kali <tool> ...`, and every target is checked first: by the scope guard in Claude Code, by you in OpenCode.
 
 Tested on a Mac on 20 December 2026: with the lab sealed, Kali couldn't reach the internet or the old management network, even after adding a route itself; Wazuh's network could be reached from the lab but not passed through.
 

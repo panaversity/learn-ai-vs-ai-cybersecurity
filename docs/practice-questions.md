@@ -20,7 +20,7 @@ The practice questions aren't graded. Answer each on your own first: the point i
 
 ## More questions, and a new mock
 
-- **New questions.** Ask for more ("write 10 more questions for step 7") and Claude writes a set on that step's content only, with its key written first and checked by code before you see a question. They are Claude-written, and their keys aren't checked by an expert.
+- **New questions.** Ask for more ("write 10 more questions for step 7") and your agent writes a set on that step's content only, with its key written first and checked by code before you see a question. They are Claude-written, and their keys aren't checked by an expert.
 - **A new mock.** Ask for one ("write a new Paper S mock") and it writes a full paper in the right domain counts, saved in `step-36-timed-practice-and-booking/work/mock-s-c/` (or `mock-n-c/`), and runs it timed. A Claude-written mock never counts toward step 36's readiness gate.
 
 ## The AI basics bank

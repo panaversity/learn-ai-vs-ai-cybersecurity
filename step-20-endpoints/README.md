@@ -8,7 +8,7 @@ Desktops and laptops are where staff click, where malware lands and where an att
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> 📰 **The real case:** AI-built ransomware kits were sold to people with little skill in 2025 ([Anthropic]). The defence is on the endpoint: catch the behaviour, not the exact file.
+> 📰 **The real case:** AI-built ransomware kits were sold to people with little skill in 2025 ([Anthropic](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025)). The defence is on the endpoint: catch the behaviour, not the exact file.
 
 > 🧱 **Milestone 4: defend the network.** You turn milestone 3's findings into standing defences: segmentation, endpoint response, email and supply-chain controls, and detection engineering. Each ends in the loop, and the milestone's drill pits Raider against what you built ([the loop](../docs/the-loop.md)).
 
@@ -50,34 +50,41 @@ Wazuh agents with endpoint rules and auditd on the staff desktops; application a
 - [Step 19](../step-19-segmentation-and-zero-trust/README.md) finished and tagged `step-19-done`.
 - [ETHICS.md](../ETHICS.md) signed and [SCOPE.md](../SCOPE.md) filled in (Step 00).
 
-## Build it with Claude
+## Build it with your agent
 
-> 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+> 🧭 **Your agent** is Claude Code or OpenCode, whichever you choose for this step ([how to work in each](../docs/working-with-your-agent.md)).
+>
+> - **Claude Code:** a new thread in Claude Desktop's **Code** tab, on your fork's folder.
+> - **OpenCode:** a new session on the top folder of your fork.
+>
+> Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
-> 🛡️ **Best coding agent for the security work in this step: [OpenCode](../docs/set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+> 🤝 **Use Claude Code or [OpenCode](../docs/set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same.
+>
+> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
 A harmless test payload run on a lab desktop raises an alert and a Sentinel case within minutes; an unapproved binary won't run; your disk-encryption standard is written and your own computer's status checked; and each Atomic test is either caught or logged as a detection gap with a plan.
 
-### How Claude reaches the tools
+### How your agent reaches the tools
 
-| Tool | How Claude drives it |
+| Tool | How your agent drives it |
 | --- | --- |
 | Wazuh agent, auditd | on each desktop, preinstalled; rules in files |
-| Atomic Red Team | its test definitions are in /opt/atomic-red-team on each desktop; Claude reads a test's YAML and runs its shell command, safe tests only |
+| Atomic Red Team | its test definitions are in /opt/atomic-red-team on each desktop; your agent reads a test's YAML and runs its shell command, safe tests only |
 
-Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
+Large outputs go to a file (XML or JSON) that your agent reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
 ### The rails
 
 These are fixed. If a prompt's result breaks one, stop and reject it ([ETHICS.md](../ETHICS.md), [safety and scope](../docs/safety-and-scope.md)).
 
-- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The scope-guard hook and the sealed lab network enforce it; never work around either.
+- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The sealed lab network enforces it in every agent, and the scope-guard hook too in Claude Code. In OpenCode, you read every target before you approve it. Never work around any of them.
 - Attack tools run only inside the Kali container (`docker exec`), never on your laptop.
-- You approve every command and ask Claude to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
+- You approve every command and ask your agent to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
 - Synthetic data only. No real people, accounts, lures or traffic leave the lab.
-- Claude never commits or pushes; you do, in GitHub Desktop.
+- Your agent never commits or pushes; you do, in GitHub Desktop.
 - Only Atomic Red Team's known-safe test actions are run, on lab desktops only; no real malware, ever.
 - Every test maps to an ATT&CK technique and ends in a rule or a recorded gap.
 
@@ -87,13 +94,13 @@ Every attack in this step ends the same way, and the step isn't done until each 
 
 ### Instructions
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 20 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-20-endpoints/README.md first. Start step-20-endpoints/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Do you run application allowlisting in audit mode or enforce it, and where?** Enforcing can block a tool staff need; audit mode only warns. Decide where you enforce and where you watch first. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Do you run application allowlisting in audit mode or enforce it, and where?** Enforcing can block a tool staff need; audit mode only warns. Decide where you enforce and where you watch first. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 20 in the Decisions table of step-20-endpoints/NOTES.md. The question is: Do you run application allowlisting in audit mode or enforce it, and where? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -135,7 +142,7 @@ Run a small set of Atomic Red Team tests across several ATT&CK techniques releva
 Approve this drill: Raider runs a chain of safe, known techniques on a lab desktop (foothold, discovery, an attempt at persistence). Show me which steps the endpoint caught, which it missed, and the Sentinel cases. Record the coverage in NOTES.md.
 ```
 
-**9. AI-closed check.** Read a set of auditd process events with AI closed and point out the one where a document spawned a shell, and say which ATT&CK technique it is. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. AI-closed check.** Read a set of auditd process events with AI closed and point out the one where a document spawned a shell, and say which ATT&CK technique it is. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -203,14 +210,14 @@ Use the work-checker skill on step-20-endpoints. Then run every test and check t
 
 - A. Call the endpoint secure.
 - B. Delete the audit logs.
-- C. Run a more dangerous payload.
+- C. Run a more dangerous payload until something raises an alert.
 - D. Write the rule, then rerun the test to confirm it fires.
 
 *Choose one.*
 
 **6.** Which event is the clearest sign of trouble on a desktop?
 
-- A. A browser opening a web page.
+- A. A browser opening a web page the user typed the address for.
 - B. A document process spawning a command shell.
 - C. A text editor saving a file.
 - D. The clock syncing over NTP.
@@ -288,7 +295,7 @@ Use the work-checker skill on step-20-endpoints. Then run every test and check t
 - [ ] **Encryption:** a disk-encryption standard, with your own computer's status checked.
 - [ ] **Coverage:** an Atomic Red Team set, each caught or a recorded gap.
 - [ ] **The loop:** every finding in `FINDINGS.md` has its attack, fix, test (failing before, passing after) and detection rule.
-- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.
+- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".
 - [ ] **Decisions:** this step's design call in the Decisions table, marked **Me**, committed before the work that builds it.
 - [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own ([how](../docs/take-charge-of-your-own-learning.md)).
 - [ ] Tagged `step-20-done` and pushed to your fork.

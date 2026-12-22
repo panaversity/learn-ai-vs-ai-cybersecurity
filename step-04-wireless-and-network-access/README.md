@@ -4,7 +4,7 @@ You control who gets onto Valmora's network at all. In the lab, staff sign in to
 
 > 🏦 **Valmora's ask:** A contractor once plugged a laptop into a branch wall socket and got the staff network. Farah wants the network to ask who you are before it lets you in, and branch Wi-Fi where a guest can never reach a teller.
 
-> 🎓 **In a class?** This step is part of **class 3 of 15** (with step 05). Open the [class 3 workspace](../docs/classes/class-03.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 5 of 26** at the beginner pace, or **class 3 of 15** (with step 05) at the faster pace. Open the [class 3 workspace](../docs/classes/class-03.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** CCNA 2 (Switching and network access); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

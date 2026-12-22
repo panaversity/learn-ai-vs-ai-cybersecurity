@@ -4,7 +4,7 @@ You design the addresses for a bank with a head office and forty branches, in IP
 
 > 🏦 **Valmora's ask:** Valmora is opening forty branches over three years. Farah wants one address plan that never has to be redone, where a glance at an address tells her the branch and the zone, and that her auditors can read.
 
-> 🎓 **In a class?** This step is part of **class 2 of 15** (with step 03). Open the [class 2 workspace](../docs/classes/class-02.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 3 of 26** at the beginner pace, or **class 2 of 15** (with step 03) at the faster pace. Open the [class 2 workspace](../docs/classes/class-02.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** CCNA 1 (Network infrastructure and connectivity); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

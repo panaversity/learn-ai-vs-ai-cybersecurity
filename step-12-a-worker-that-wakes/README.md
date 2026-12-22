@@ -4,7 +4,7 @@ Sentinel stops being something you ask and becomes something that watches. Alert
 
 > 🏦 **Valmora's ask:** Farah's team goes home at six. She wants something that reads every alert all night, files what matters, and wakes a person only when it should.
 
-> 🎓 **In a class?** This step is part of **class 7 of 15** (with steps 11 and 13). Open the [class 7 workspace](../docs/classes/class-07.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 12 of 26** at the beginner pace, or **class 7 of 15** (with steps 11 and 13) at the faster pace. Open the [class 7 workspace](../docs/classes/class-07.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

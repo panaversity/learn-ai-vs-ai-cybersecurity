@@ -4,7 +4,7 @@ You join head office and the branches into one network. You start with static ro
 
 > 🏦 **Valmora's ask:** When a branch's link to head office went down last year, its tellers sat idle for four hours. Farah wants every branch to find another path on its own, in seconds, and to know why each packet goes the way it does.
 
-> 🎓 **In a class?** This step is part of **class 3 of 15** (with step 04). Open the [class 3 workspace](../docs/classes/class-03.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 6 of 26** at the beginner pace, or **class 3 of 15** (with step 04) at the faster pace. Open the [class 3 workspace](../docs/classes/class-03.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** CCNA 3 (IP routing); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

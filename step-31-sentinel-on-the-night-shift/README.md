@@ -4,7 +4,7 @@ Sentinel takes the night shift. It runs 24/7 on Cloudflare: a watch desk per com
 
 > 🏦 **Valmora's ask:** Farah wants to sleep. She wants Sentinel to handle the first hour of anything that happens at night, wake a person only for what needs one, and never change a system without that person's yes.
 
-> 🎓 **In a class?** This step is part of **class 14 of 15** (with step 32). Open the [class 14 workspace](../docs/classes/class-14.md) for the day's plan. In class: instructions 1 to 5. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 25 of 26** at the beginner pace, or **class 14 of 15** (with step 32) at the faster pace. Open the [class 14 workspace](../docs/classes/class-14.md) for the day's plan. In class: instructions 1 to 5. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 2 (Securing AI systems), SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

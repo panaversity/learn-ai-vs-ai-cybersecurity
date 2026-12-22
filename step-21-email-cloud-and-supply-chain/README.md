@@ -4,7 +4,7 @@ You defend the three doors that don't look like the network: email, cloud accoun
 
 > 🏦 **Valmora's ask:** Valmora's riskiest day isn't a network attack; it's a convincing email to a teller and a leaked key in a repo. Farah wants the bank's email hard to spoof, its secrets out of its code, and someone watching what it depends on.
 
-> 🎓 **In a class?** This step is part of **class 10 of 15** (with steps 20 and 22). Open the [class 10 workspace](../docs/classes/class-10.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 18 of 26** at the beginner pace, or **class 10 of 15** (with steps 20 and 22) at the faster pace. Open the [class 10 workspace](../docs/classes/class-10.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 2 (Securing AI systems), SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

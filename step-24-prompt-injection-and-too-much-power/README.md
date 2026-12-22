@@ -4,7 +4,7 @@ The most common attack on AI workers is the simplest: write instructions into te
 
 > 🏦 **Valmora's ask:** Farah read that an AI agent at another company was told, by a line hidden in an email, to forward customer data. She wants to see that Valmora's worker can be fooled, and then that being fooled no longer matters.
 
-> 🎓 **In a class?** This step is part of **class 11 of 15** (with steps 23 and 25). Open the [class 11 workspace](../docs/classes/class-11.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 21 of 26** at the beginner pace, or **class 11 of 15** (with steps 23 and 25) at the faster pace. Open the [class 11 workspace](../docs/classes/class-11.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 2 (Securing AI systems). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

@@ -4,7 +4,7 @@ Every machine and router now sends its logs to Wazuh, and Sentinel goes live: a 
 
 > 🏦 **Valmora's ask:** Farah's rival bank was robbed through logins from thousands of addresses, and nobody saw the pattern because the logs were in forty places. She wants one place where everything is seen, a worker that reads it all night, and a ranked list of what to fix first.
 
-> 🎓 **In a class?** This step is part of **class 8 of 15** (with steps 15 and 16). Open the [class 8 workspace](../docs/classes/class-08.md) for the day's plan. In class: instructions 1 to 5. At home: the rest, the practice questions and `NOTES.md`. After this step, submit milestone 2. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 13 of 26** at the beginner pace, or **class 8 of 15** (with steps 15 and 16) at the faster pace. Open the [class 8 workspace](../docs/classes/class-08.md) for the day's plan. In class: instructions 1 to 5. At home: the rest, the practice questions and `NOTES.md`. After this step, submit milestone 2. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** CCNA 4 (Network services and security); SecAI+ 1 (Basic AI concepts related to cybersecurity), SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

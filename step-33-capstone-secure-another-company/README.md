@@ -4,7 +4,7 @@ You do the whole bootcamp again, for a new client, on your own. You choose a sec
 
 > 🏦 **Valmora's ask:** Farah has referred you to a friend who runs a hospital group. The hospital wants what Valmora has: a network that holds, a 24/7 AI defender, and a proposal it can take to its board.
 
-> 🎓 **In a class?** This step is part of **class 15 of 15**. Open the [class 15 workspace](../docs/classes/class-15.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. After this step, submit milestone 7. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 26 of 26** at the beginner pace, or **class 15 of 15** at the faster pace. Open the [class 15 workspace](../docs/classes/class-15.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. After this step, submit milestone 7. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** all CCNA domains; all SecAI+ domains. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

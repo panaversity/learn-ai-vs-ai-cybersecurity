@@ -1,5 +1,7 @@
 # Class 10 of 15: Endpoints, email and cloud, and detection
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers classes 17 to 19: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [20 Endpoints](../../step-20-endpoints/), [21 Email, Cloud and Supply Chain](../../step-21-email-cloud-and-supply-chain/), [22 Detection Engineering](../../step-22-detection-engineering/).
 
 **After this class:** finish the steps at home, record the defence, and submit milestone 4.

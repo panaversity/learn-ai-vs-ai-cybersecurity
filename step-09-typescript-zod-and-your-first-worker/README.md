@@ -4,7 +4,7 @@ You learn just enough TypeScript to build a security worker, and you learn it on
 
 > 🏦 **Valmora's ask:** Farah's last vendor's tool crashed when a log line had an emoji in it, and nobody noticed for a week. She wants every piece of security data checked at the door: what is malformed or hostile is refused and counted, never passed on.
 
-> 🎓 **In a class?** This step is part of **class 6 of 15** (with step 10). Open the [class 6 workspace](../docs/classes/class-06.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 10 of 26** at the beginner pace, or **class 6 of 15** (with step 10) at the faster pace. Open the [class 6 workspace](../docs/classes/class-06.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** CCNA 5 (AI, and network operations and management); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

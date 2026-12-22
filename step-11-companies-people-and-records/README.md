@@ -4,7 +4,7 @@ Sentinel becomes a product that serves companies. People sign in with Better Aut
 
 > 🏦 **Valmora's ask:** If Sentinel works, Farah's friends at other banks will want it. But a bank's alerts are among its most secret data. She needs proof, run on every change, that no other company can ever see Valmora's cases.
 
-> 🎓 **In a class?** This step is part of **class 7 of 15** (with steps 12 and 13). Open the [class 7 workspace](../docs/classes/class-07.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 12 of 26** at the beginner pace, or **class 7 of 15** (with steps 12 and 13) at the faster pace. Open the [class 7 workspace](../docs/classes/class-07.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 2 (Securing AI systems). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

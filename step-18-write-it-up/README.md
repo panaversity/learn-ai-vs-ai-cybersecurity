@@ -4,7 +4,7 @@ A test nobody can read is worth nothing. You turn milestone 3's findings into a 
 
 > 🏦 **Valmora's ask:** Farah has to take your findings to the board and to the regulator. She needs a report that a non-technical director understands in the first page and a fixer can act on in the rest, with proof that what you reported is really fixed.
 
-> 🎓 **In a class?** This step is part of **class 9 of 15** (with steps 17 and 19). Open the [class 9 workspace](../docs/classes/class-09.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. After this step, submit milestone 3. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 16 of 26** at the beginner pace, or **class 9 of 15** (with steps 17 and 19) at the faster pace. Open the [class 9 workspace](../docs/classes/class-09.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. After this step, submit milestone 3. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

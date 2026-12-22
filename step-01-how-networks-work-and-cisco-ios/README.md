@@ -4,7 +4,7 @@ You learn the network the way an engineer does: by watching it. Claude captures 
 
 > 🏦 **Valmora's ask:** Farah's first question to any engineer is simple: "When a customer opens our app, what actually crosses the wire?" She wants you able to answer it from a capture, not from memory, and every router managed over an encrypted line from day one.
 
-> 🎓 **In a class?** This step is part of **class 1 of 15** (with step 00). Open the [class 1 workspace](../docs/classes/class-01.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 2 of 26** at the beginner pace, or **class 1 of 15** (with step 00) at the faster pace. Open the [class 1 workspace](../docs/classes/class-01.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** CCNA 1 (Network infrastructure and connectivity), CCNA 4 (Network services and security); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

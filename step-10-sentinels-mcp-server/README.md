@@ -4,7 +4,7 @@ Sentinel gets hands. You build its first tools (read alerts, look up an asset, e
 
 > 🏦 **Valmora's ask:** Farah's analysts live in chat. She wants them to ask "what is this alert and should I worry?" in Claude or ChatGPT and get an answer built from Valmora's own data, through tools that can't do anything they shouldn't.
 
-> 🎓 **In a class?** This step is part of **class 6 of 15** (with step 09). Open the [class 6 workspace](../docs/classes/class-06.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 11 of 26** at the beginner pace, or **class 6 of 15** (with step 09) at the faster pace. Open the [class 6 workspace](../docs/classes/class-06.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** CCNA 5 (AI, and network operations and management); SecAI+ 2 (Securing AI systems), SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

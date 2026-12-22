@@ -1,5 +1,7 @@
 # Class 1 of 15: Networks, packets and Cisco IOS
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers classes 1 to 2: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [00 Ready, Scoped and Sworn](../../step-00-ready-scoped-and-sworn/), [01 How Networks Work, and Cisco IOS](../../step-01-how-networks-work-and-cisco-ios/).
 
 > 🧭 **Use Claude for this class.** The security work starts in step 13, and for that we recommend [OpenCode](../set-up-opencode.md) as the best coding agent ([why](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).

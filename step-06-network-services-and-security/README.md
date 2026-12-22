@@ -4,7 +4,7 @@ You give Valmora the services every network quietly depends on (DHCP, DNS, NAT, 
 
 > 🏦 **Valmora's ask:** Farah's auditors found branch routers sending logs nowhere, clocks ten minutes apart, and an access list that allowed "any any" at the bottom. She wants the services that make logs trustworthy, and traffic between sites encrypted.
 
-> 🎓 **In a class?** This step is part of **class 4 of 15** (with step 07). Open the [class 4 workspace](../docs/classes/class-04.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 7 of 26** at the beginner pace, or **class 4 of 15** (with step 07) at the faster pace. Open the [class 4 workspace](../docs/classes/class-04.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** CCNA 4 (Network services and security); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

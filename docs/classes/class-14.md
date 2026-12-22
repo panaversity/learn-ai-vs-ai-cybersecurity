@@ -1,5 +1,7 @@
 # Class 14 of 15: Sentinel's night shift, incident response and governance
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers class 25: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [31 Sentinel on the Night Shift](../../step-31-sentinel-on-the-night-shift/), [32 Incident Response and Governance](../../step-32-incident-response-and-governance/).
 
 > 🛡️ **Best coding agent for the security work in this class: [OpenCode](../set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; it can run free or entirely on your laptop; and its rails are ready in your fork ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).

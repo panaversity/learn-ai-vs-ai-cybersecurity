@@ -4,7 +4,7 @@ Now the bank gets its servers. You start the ready-made Valmora HQ lab (a Samba 
 
 > 🏦 **Valmora's ask:** Farah inherited servers nobody has a list of. Before any testing, she wants to know what Valmora owns, what each machine exposes, and that the obvious doors are shut.
 
-> 🎓 **In a class?** This step is part of **class 7 of 15** (with steps 11 and 12). Open the [class 7 workspace](../docs/classes/class-07.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 13 of 26** at the beginner pace, or **class 7 of 15** (with steps 11 and 12) at the faster pace. Open the [class 7 workspace](../docs/classes/class-07.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** CCNA 1 (Network infrastructure and connectivity), CCNA 2 (Switching and network access), CCNA 4 (Network services and security); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

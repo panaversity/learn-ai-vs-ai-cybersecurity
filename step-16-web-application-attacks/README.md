@@ -4,7 +4,7 @@ Valmora's website and a practice app teach the web's worst holes: injection, bro
 
 > 🏦 **Valmora's ask:** Valmora's new customer portal was built fast. Farah wants to know, before customers do, whether a login box can be fooled into handing over someone else's account.
 
-> 🎓 **In a class?** This step is part of **class 8 of 15** (with steps 14 and 15). Open the [class 8 workspace](../docs/classes/class-08.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 15 of 26** at the beginner pace, or **class 8 of 15** (with steps 14 and 15) at the faster pace. Open the [class 8 workspace](../docs/classes/class-08.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

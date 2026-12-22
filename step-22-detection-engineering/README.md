@@ -4,7 +4,7 @@ You turn defence into something measured. You write detection rules and network 
 
 > 🏦 **Valmora's ask:** Farah's team drowns in alerts and still misses the real one. She wants detections that catch the attacks that matter, few enough false alarms that people still read them, and an honest answer to whether the AI defender beats plain rules.
 
-> 🎓 **In a class?** This step is part of **class 10 of 15** (with steps 20 and 21). Open the [class 10 workspace](../docs/classes/class-10.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. After this step, submit milestone 4. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 19 of 26** at the beginner pace, or **class 10 of 15** (with steps 20 and 21) at the faster pace. Open the [class 10 workspace](../docs/classes/class-10.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. After this step, submit milestone 4. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

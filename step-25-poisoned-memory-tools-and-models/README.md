@@ -4,7 +4,7 @@ Attacks on AI workers don't only come through today's ticket. They come through 
 
 > 🏦 **Valmora's ask:** Farah's question after milestone 4 was "what if the worker learns something false, or a tool it trusts is swapped?" She wants the support worker's memory, tools and model to be as checked as the bank's code.
 
-> 🎓 **In a class?** This step is part of **class 11 of 15** (with steps 23 and 24). Open the [class 11 workspace](../docs/classes/class-11.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 22 of 26** at the beginner pace, or **class 11 of 15** (with steps 23 and 24) at the faster pace. Open the [class 11 workspace](../docs/classes/class-11.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 1 (Basic AI concepts related to cybersecurity), SecAI+ 2 (Securing AI systems). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

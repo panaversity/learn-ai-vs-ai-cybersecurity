@@ -1,5 +1,7 @@
 # Class 13 of 15: The bank robbery pattern
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers class 24: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [28 OTP Done Right](../../step-28-otp-done-right/), [29 Account Takeover and Money Mules](../../step-29-account-takeover-and-money-mules/), [30 The Inside Job](../../step-30-the-inside-job/).
 
 **After this class:** finish the steps at home, record the defence, and submit milestone 6.

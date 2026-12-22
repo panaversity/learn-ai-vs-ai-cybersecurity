@@ -4,7 +4,7 @@ You take on the two things attackers want most: passwords and the directory that
 
 > 🏦 **Valmora's ask:** Farah knows most break-ins end at the directory, where one over-privileged account opens everything. She wants passwords that resist guessing and a directory where no single account is a master key.
 
-> 🎓 **In a class?** This step is part of **class 9 of 15** (with steps 18 and 19). Open the [class 9 workspace](../docs/classes/class-09.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 16 of 26** at the beginner pace, or **class 9 of 15** (with steps 18 and 19) at the faster pace. Open the [class 9 workspace](../docs/classes/class-09.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** CCNA 4 (Network services and security); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

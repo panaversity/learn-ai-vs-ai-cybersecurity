@@ -23,8 +23,8 @@
 | **Size** | 37 steps, 8 milestones, 7 recorded defences |
 | **Prepares you for** | Panaversity PCCD-F, Cisco CCNA and CompTIA SecAI+ |
 | **Who can join** | Anyone who can read simple code and knows what an IP address is. Networking is taught from zero |
-| **What you need** | A laptop with 16 GB of memory, free security tools and one paid Claude plan (Pro or above) |
-| **Pace** | On your own, or in a class of 15 weekly sessions |
+| **What you need** | A laptop with 16 GB of memory (the target minimum, still being tested on Windows and Intel Macs), free security tools and one paid Claude plan (Pro or above) |
+| **Pace** | On your own, or in a class: 26 sessions over two quarters for beginners, 15 for people with experience |
 | **Start** | [Open Step 00](step-00-ready-scoped-and-sworn/) |
 
 > [!IMPORTANT]
@@ -167,7 +167,7 @@ Three working rules: **machine-readable output to a file** (scans write XML or J
 
 Anyone who passes [Step 00](step-00-ready-scoped-and-sworn/)'s readiness checks: Git and GitHub Desktop, reading simple code, and what an IP address and a port are, each with a test and a short link to learn what's missing. **No other bootcamp is required.** TypeScript, Zod, Cloudflare, MCP, Better Auth, Neon and Pi Durable are taught from the start in steps 9 to 12. Graduates of the other Panaversity bootcamps move faster: [Build and Sell MCP Apps](https://github.com/panaversity/learn-mcp) graduates go through steps 9 to 11 quickly.
 
-**Your computer:** a Windows laptop or a Mac with 16 GB of memory, used as it is: no dual boot and no reinstall. [Set up your computer](docs/set-up-your-computer.md) has the directions for both.
+**Your computer:** a Windows laptop or a Mac with 16 GB of memory (the target minimum), used as it is: no dual boot and no reinstall. [Set up your computer](docs/set-up-your-computer.md) has the directions for both.
 
 It leads to work as a network engineer, security analyst, penetration tester or security-minded forward deployed engineer, to running security for small and mid-size firms, and to selling them security AI Workers like Sentinel.
 
@@ -230,7 +230,7 @@ The book, *The AI Agent Factory*, covers how to govern and secure AI Workers and
 
 > 💬 **Have a question? [Create an issue](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity/issues).** Name the step in the title. Never paste a key, a password, a token or anything from a real system.
 
-Two skills come with your fork: the [work-checker](docs/work-checker.md), which checks a step before you commit it (including that nothing secret or real is in it), and [practice-questions](docs/practice-questions.md), which asks you a step's questions one at a time and runs step 36's mocks as timed sittings.
+Two skills come with your fork: the [work-checker](docs/work-checker.md), which checks a step before you commit it (including that nothing secret or real is in it), and [practice-questions](docs/practice-questions.md), which asks you a step's questions (and step 35's 40 AI basics questions) one at a time and runs step 36's mocks as timed sittings.
 
 ### What it costs
 
@@ -335,13 +335,13 @@ The bootcamp has Step 00, **33 build steps in seven milestones** with a recorded
 | 7 Respond, govern and prove it | 31 to 33 | Step 33 | Sentinel runs the first hour of an incident and writes the report | A full timed incident, Sentinel first, people approving | 170 | 23 to 30 |
 | 8 Exams | 34 to 36 | None | | | Pass or fail | 20 to 26 |
 
-Grades are out of 1,000. Step 00 and the exam steps are pass or fail. The hours are rough estimates, about **220 to 280 hours in all**, until a pilot cohort measures them. Three things keep it there: the lab ships ready-made, related topics share a step, and extras sit in **Go further** lists that are never graded.
+Grades are out of 1,000. Step 00 and the exam steps are pass or fail. The hours are rough estimates, about **300 to 360 hours in all** if you are new to networking or code and **220 to 280** if you aren't, until a pilot cohort measures them. Three things keep it there: the lab ships ready-made, related topics share a step, and extras sit in **Go further** lists that are never graded.
 
 **Fast track.** If you already hold CCNA, you can test out of Milestone 1 by passing step 8's AI-closed troubleshooting lab ([how](docs/fast-track.md)).
 
 **Stack checkpoint.** Steps 9 to 12 are time-boxed at about 20 hours together, with a ready-made project setup (configuration, not solution code) and a checker. To go on to step 13, you show Sentinel filing a case from a recorded alert, its tools refusing a caller who isn't signed in, and the cross-tenant test passing. If you stall, take the slower path: an extra week on steps 9 to 12.
 
-> 🎓 **Taking this bootcamp in a class?** It is taught in **15 classes of 3 hours** (45 hours in class), about 12 hours a week of work over a 15-week semester; practice questions and mocks are done at home, and steps 34 to 36 come after class 15. Start with the [Student Guide](docs/student-guide.md), then work from [Your class, week by week](docs/classes/README.md). The [semester edition](docs/semester-edition.md) has the timetable and an extended pace of 22 classes for schools whose learners start from zero. In a class you submit after each milestone; on your own, you submit once at the end.
+> 🎓 **Taking this bootcamp in a class?** **New to networking or code? Take the 26-class beginner pace** (two quarters of 13 classes), which we recommend for most learners. If you already work with networks or write software, take the faster pace of 15 classes. Classes are 3 hours, and both paces cover the same steps, milestones and exams; practice questions, mocks and steps 34 to 36 are done at home. Start with the [Student Guide](docs/student-guide.md), then work from [Your class, week by week](docs/classes/README.md). The [semester edition](docs/semester-edition.md) has both timetables. In a class you submit after each milestone; on your own, you submit once at the end.
 
 ## The tools
 

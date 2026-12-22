@@ -4,7 +4,7 @@ Milestone 1 ends the way CCNA and real jobs do: with a broken network and a cloc
 
 > 🏦 **Valmora's ask:** Before Farah trusts the network to the security work, she wants proof that you can fix it at 2 a.m. without help: five faults, one hour, and an explanation of each that her team could follow.
 
-> 🎓 **In a class?** This step is part of **class 5 of 15**. Open the [class 5 workspace](../docs/classes/class-05.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. After this step, submit milestone 1. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 9 of 26** at the beginner pace, or **class 5 of 15** at the faster pace. Open the [class 5 workspace](../docs/classes/class-05.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. After this step, submit milestone 1. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** CCNA 1 (Network infrastructure and connectivity), CCNA 2 (Switching and network access), CCNA 3 (IP routing), CCNA 4 (Network services and security), CCNA 5 (AI, and network operations and management); not on SecAI+. PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

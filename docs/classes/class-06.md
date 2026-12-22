@@ -1,5 +1,7 @@
 # Class 6 of 15: TypeScript, Zod and Sentinel's MCP server
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers classes 10 to 11: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [09 TypeScript, Zod and Your First Worker](../../step-09-typescript-zod-and-your-first-worker/), [10 Sentinel's MCP Server](../../step-10-sentinels-mcp-server/).
 
 > 🧭 **Use Claude for this class.** The security work starts in step 13, and for that we recommend [OpenCode](../set-up-opencode.md) as the best coding agent ([why](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).

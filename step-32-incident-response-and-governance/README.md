@@ -4,7 +4,7 @@ You run a live incident on Valmora HQ from the first alert to the last report: t
 
 > 🏦 **Valmora's ask:** When the rival bank was robbed, it took them three days to say what happened. Farah wants Valmora to know in an hour, tell the regulator on time, and show any auditor, with evidence, that the bank's controls work.
 
-> 🎓 **In a class?** This step is part of **class 14 of 15** (with step 31). Open the [class 14 workspace](../docs/classes/class-14.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 25 of 26** at the beginner pace, or **class 14 of 15** (with step 31) at the faster pace. Open the [class 14 workspace](../docs/classes/class-14.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 3 (AI-assisted security), SecAI+ 4 (AI governance, risk and compliance). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

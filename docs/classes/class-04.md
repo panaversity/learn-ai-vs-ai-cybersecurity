@@ -1,5 +1,7 @@
 # Class 4 of 15: Network services and security, and the network as code
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers classes 7 to 8: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [06 Network Services and Security Basics](../../step-06-network-services-and-security/), [07 AI and the Network as Code](../../step-07-the-network-as-code/).
 
 > 🧭 **Use Claude for this class.** The security work starts in step 13, and for that we recommend [OpenCode](../set-up-opencode.md) as the best coding agent ([why](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).

@@ -2,6 +2,8 @@
 
 Each class has a workspace: the reading, the job, a plan for the 3 hours, every instruction and prompt for its steps copied word for word, and the home work. The step README is always the source; if a workspace and a step ever differ, follow the step.
 
+**The numbers here follow the 15-class pace.** At the [26-class beginner pace](../semester-edition.md#the-beginner-pace-26-classes), which we recommend for most learners, find your class in that table and open the workspace it names.
+
 > ⚠️ [Claude may switch models while you work](../when-claude-switches-models.md), and [why OpenCode is the best coding agent for the security work, and how to set it up](../set-up-opencode.md): read both before class 1.
 
 | Class | Workspace | Steps |
@@ -22,7 +24,7 @@ Each class has a workspace: the reading, the job, a plan for the 3 hours, every 
 | 14 | [Sentinel's night shift, incident response and governance](class-14.md) | 31, 32 |
 | 15 | [Capstone defences](class-15.md) | 33 |
 
-After class 15: steps 34 to 36 at home, then PCCD-F.
+After the last class: steps 34 to 36 at home, then PCCD-F.
 
 ---
 

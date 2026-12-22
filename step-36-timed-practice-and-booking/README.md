@@ -4,9 +4,9 @@ You sit the mocks under exam conditions: two timed mocks of each PCCD-F paper, w
 
 > 🏦 **Valmora's ask:** Farah has the exam budget approved. She'll release it for each exam the day you show her the two mock scores that pass the gate.
 
-> 🎓 **In a class?** The exam steps 34 to 36 are done at home after class 15. Studying on your own? Do them after the capstone ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** The exam steps 34 to 36 are done at home after the last class. Studying on your own? Do them after the capstone ([semester edition](../docs/semester-edition.md)).
 
-> ⏱️ **Exam preparation, at home after class 15.** Steps 34 to 36 deploy nothing and add nothing to Sentinel. They are graded pass or fail on the evidence in each step's `work/` folder. PCCD-F is your first exam; its two papers mirror Cisco's CCNA 200-301 v2.0 and CompTIA's SecAI+ (CY0-001), and passing a paper is your signal to book the exam it mirrors ([PCCD-F exam guide](../docs/pccd-f-exam-guide.md)). This bootcamp prepares you for these exams; it isn't endorsed by Cisco or CompTIA.
+> ⏱️ **Exam preparation, at home after the last class.** Steps 34 to 36 deploy nothing and add nothing to Sentinel. They are graded pass or fail on the evidence in each step's `work/` folder. PCCD-F is your first exam; its two papers mirror Cisco's CCNA 200-301 v2.0 and CompTIA's SecAI+ (CY0-001), and passing a paper is your signal to book the exam it mirrors ([PCCD-F exam guide](../docs/pccd-f-exam-guide.md)). This bootcamp prepares you for these exams; it isn't endorsed by Cisco or CompTIA.
 
 ## Learn first
 

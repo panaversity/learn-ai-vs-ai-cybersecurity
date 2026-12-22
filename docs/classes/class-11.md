@@ -1,5 +1,7 @@
 # Class 11 of 15: Valmora's AI worker, prompt injection and poisoning
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers classes 20 to 22: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [23 Valmora's AI Support Worker](../../step-23-valmoras-ai-support-worker/), [24 Prompt Injection and Too Much Power](../../step-24-prompt-injection-and-too-much-power/), [25 Poisoned Memory, Tools and Models](../../step-25-poisoned-memory-tools-and-models/).
 
 > 🛡️ **Best coding agent for the security work in this class: [OpenCode](../set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; it can run free or entirely on your laptop; and its rails are ready in your fork ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).

@@ -1,5 +1,7 @@
 # Class 5 of 15: Troubleshooting lab: Milestone 1 defence
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers class 9: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [08 Troubleshoot the Whole Network](../../step-08-troubleshoot-the-whole-network/).
 
 **After this class:** finish the steps at home, record the defence, and submit milestone 1.

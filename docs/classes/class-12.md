@@ -1,5 +1,7 @@
 # Class 12 of 15: AI in production and the AI red team
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers class 23: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [26 Data Leaks and AI in Production](../../step-26-data-leaks-and-ai-in-production/), [27 AI Red Team in CI](../../step-27-ai-red-team-in-ci/).
 
 **After this class:** finish the steps at home, record the defence, and submit milestone 5.

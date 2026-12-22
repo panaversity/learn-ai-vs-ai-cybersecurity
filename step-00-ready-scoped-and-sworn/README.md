@@ -4,7 +4,7 @@ Before you touch a single tool, you set up the three things every ethical hacker
 
 > 🏦 **Valmora's ask:** Farah, Valmora's CISO, will let you near her bank only once you've signed what you will and won't do, written down exactly what you may touch, and shown her that your AI assistant physically can't go anywhere else.
 
-> 🎓 **In a class?** Do instructions 1 to 5 at home **before class 1** (they download several gigabytes), then finish the step in class 1 with the [class 1 workspace](../docs/classes/class-01.md). Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** Do instructions 1 to 5 at home **before class 1** (they download several gigabytes), then finish the step in class 1 with the [class 1 workspace](../docs/classes/class-01.md). New to networking or code? Choose the [26-class beginner pace](../docs/semester-edition.md#which-pace-to-choose). Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 4 (AI governance, risk and compliance). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 

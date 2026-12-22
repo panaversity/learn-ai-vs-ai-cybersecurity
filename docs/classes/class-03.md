@@ -1,5 +1,7 @@
 # Class 3 of 15: Wireless, network access and routing
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers classes 5 to 6: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [04 Wireless and Network Access](../../step-04-wireless-and-network-access/), [05 Routing Between Sites](../../step-05-routing-between-sites/).
 
 > 🧭 **Use Claude for this class.** The security work starts in step 13, and for that we recommend [OpenCode](../set-up-opencode.md) as the best coding agent ([why](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).

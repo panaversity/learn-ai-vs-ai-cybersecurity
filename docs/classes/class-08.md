@@ -1,5 +1,7 @@
 # Class 8 of 15: Sentinel goes live, the threat model, recon and web attacks
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers classes 13 to 15: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [14 See Everything, Then Think Like an Attacker](../../step-14-see-everything-think-like-an-attacker/), [15 Recon and Vulnerability Management](../../step-15-recon-and-vulnerability-management/), [16 Web Application Attacks](../../step-16-web-application-attacks/).
 
 **After this class:** finish the steps at home, record the defence, and submit milestone 2.

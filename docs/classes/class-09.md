@@ -1,5 +1,7 @@
 # Class 9 of 15: Passwords and the directory, the report, and segmentation
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers classes 16 to 17: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [17 Passwords and the Directory](../../step-17-passwords-and-the-directory/), [18 Write It Up](../../step-18-write-it-up/), [19 Segmentation and Zero Trust](../../step-19-segmentation-and-zero-trust/).
 
 **After this class:** finish the steps at home, record the defence, and submit milestone 3.

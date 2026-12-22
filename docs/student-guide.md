@@ -12,6 +12,10 @@ For learners taking **AI vs. AI** in a class. Two pages, two jobs: this page, on
 5. **Know how you are graded:** per step out of 10 against the public rubric, seven recorded defences, an AI-closed check each milestone, and the rails, which fail the bootcamp if broken ([SUBMITTING.md](../SUBMITTING.md)).
 6. **Get help** in an [issue](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity/issues), never with a secret or anything from a real system.
 
+## Choose your pace
+
+**Most learners should take the [26-class beginner pace](semester-edition.md#which-pace-to-choose).** The 15-class pace is for people who already work with networks or write software. The steps, the grading and the exams are the same. The list below uses the 15-class numbers; the [beginner timetable](semester-edition.md#the-beginner-pace-26-classes) shows which workspace to open for each of the 26 classes.
+
 ## The classes
 
 ### Class 1: Networks, packets and Cisco IOS
@@ -74,7 +78,7 @@ Steps 31, 32. [Workspace](classes/class-14.md).
 
 Steps 33. [Workspace](classes/class-15.md). Submit milestone 7 after it.
 
-### After class 15
+### After the last class
 
 Steps 34 to 36 at home: know the exams, revise your weak domains, sit the timed mocks, then PCCD-F. A pass on Paper N is your signal to book CCNA, and on Paper S to book SecAI+ ([PCCD-F exam guide](pccd-f-exam-guide.md)).
 

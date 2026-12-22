@@ -1,5 +1,7 @@
 # Class 2 of 15: Address plan, subnetting and switching
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers classes 3 to 4: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [02 Address Plan and Subnetting at Exam Speed](../../step-02-address-plan-and-subnetting/), [03 Switching](../../step-03-switching/).
 
 > 🧭 **Use Claude for this class.** The security work starts in step 13, and for that we recommend [OpenCode](../set-up-opencode.md) as the best coding agent ([why](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).

@@ -1,5 +1,7 @@
 # Class 7 of 15: Companies and records, a worker that wakes, and the bank's lab started
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers classes 12 to 13: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [11 Companies, People and Records](../../step-11-companies-people-and-records/), [12 A Worker That Wakes](../../step-12-a-worker-that-wakes/), [13 Valmora HQ: Start It, Map It, Harden It](../../step-13-valmora-hq-start-map-harden/).
 
 > 🛡️ **Best coding agent for the security work in this class: [OpenCode](../set-up-opencode.md).** You choose the model, so one company's safety checks can't stop allowed work; it can run free or entirely on your laptop; and its rails are ready in your fork ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Paste the same prompts, once its fence tests pass ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). Use Claude for planning, Sentinel's code and writing up. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).

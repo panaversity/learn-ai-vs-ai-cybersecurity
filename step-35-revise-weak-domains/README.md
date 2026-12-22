@@ -4,9 +4,9 @@ You revise the way an engineer does: by fixing things that break. For each weak 
 
 > 🏦 **Valmora's ask:** Farah's advice to every new engineer: "Don't reread your notes. Break something and fix it."
 
-> 🎓 **In a class?** The exam steps 34 to 36 are done at home after class 15. Studying on your own? Do them after the capstone ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** The exam steps 34 to 36 are done at home after the last class. Studying on your own? Do them after the capstone ([semester edition](../docs/semester-edition.md)).
 
-> ⏱️ **Exam preparation, at home after class 15.** Steps 34 to 36 deploy nothing and add nothing to Sentinel. They are graded pass or fail on the evidence in each step's `work/` folder. PCCD-F is your first exam; its two papers mirror Cisco's CCNA 200-301 v2.0 and CompTIA's SecAI+ (CY0-001), and passing a paper is your signal to book the exam it mirrors ([PCCD-F exam guide](../docs/pccd-f-exam-guide.md)). This bootcamp prepares you for these exams; it isn't endorsed by Cisco or CompTIA.
+> ⏱️ **Exam preparation, at home after the last class.** Steps 34 to 36 deploy nothing and add nothing to Sentinel. They are graded pass or fail on the evidence in each step's `work/` folder. PCCD-F is your first exam; its two papers mirror Cisco's CCNA 200-301 v2.0 and CompTIA's SecAI+ (CY0-001), and passing a paper is your signal to book the exam it mirrors ([PCCD-F exam guide](../docs/pccd-f-exam-guide.md)). This bootcamp prepares you for these exams; it isn't endorsed by Cisco or CompTIA.
 
 > 🧮 **CCNA from zero needs more time.** CCNA alone often takes 150 hours or more for someone new to networking. If that's you, plan extra revision here (subnetting speed, show-command reading, IOS forms in Packet Tracer as optional practice) before you book it.
 
@@ -101,38 +101,45 @@ Read step-34-know-the-exams/work/baseline.md. Write step-35-revise-weak-domains/
 Create a throwaway branch drill/<domain> in my fork, start the lab from it, and plant one fault in a weak CCNA domain without telling me what. I name every command; you only run it and show me the output. When I say done, reveal the fault and record my diagnosis, time and result in work/drills.md. Repeat for each weak CCNA domain, then delete the branch.
 ```
 
-**5.** Run SecAI+ scenario drills on your own AI systems.
+**5.** Practise the AI basics: 40 questions on SecAI+ Domain 1 ([ai-basics](ai-basics/questions.md)). The steps practise this domain least, so do them even if your baseline looks fine.
+
+```text
+Use the practice-questions skill on step-35-revise-weak-domains/ai-basics. Ask me the 40 questions one at a time, in as many sittings as I need. When I finish, write my score for each objective (1.1, 1.2 and 1.3) and the numbers I missed in work/ai-basics.md, with the source to read for each miss. The next day, ask me the missed ones again.
+```
+
+**6.** Run SecAI+ scenario drills on your own AI systems.
 
 ```text
 For each weak SecAI+ domain, give me a scenario based on Sentinel or the support worker (for example, a Sentinel finding with a subtle error, an audit-trail excerpt, or a tool description that's been changed). I answer with AI closed: what's wrong, why, and what to do. Then compare with the right answer and log it in work/drills.md.
 ```
 
-**6.** Drill subnetting and show-command reading for speed.
+**7.** Drill subnetting and show-command reading for speed.
 
 ```text
 Give me timed subnetting drills and show-command reading drills (a routing table, an OSPF neighbour list, a VLAN brief) at exam speed, ten at a time, aimed at my mistakes. Log my times.
 ```
 
-**7.** Measure again.
+**8.** Measure again.
 
 ```text
 Give me a second timed practice set in the same shape as my baseline (40 questions, both papers in their weights), with questions I haven't seen in the baseline. Score it with my scorer and write work/progress.md comparing each domain with the baseline.
 ```
 
-**8. AI-closed check.** The fault drills are the AI-closed check: you name every command. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. AI-closed check.** The fault drills are the AI-closed check: you name every command. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
-**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-35-revise-weak-domains. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-35-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-35-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 
 - `work/revision-plan.md`
 - `work/drills.md` with each drill's fault, diagnosis, time and result
+- `work/ai-basics.md` with your score by objective
 - `work/progress.md` comparing with the baseline
 
 ## Testing targets
@@ -266,6 +273,7 @@ Use the work-checker skill on step-35-revise-weak-domains. Then run every test a
 
 - [ ] **Plan:** from the baseline, weakest first.
 - [ ] **Drills:** CCNA fault drills and SecAI+ scenario drills, logged.
+- [ ] **AI basics:** the 40 questions done, scored by objective, and the misses tried again.
 - [ ] **Speed:** subnetting and show-command drills timed.
 - [ ] **Progress:** a second set compared with the baseline.
 - [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.

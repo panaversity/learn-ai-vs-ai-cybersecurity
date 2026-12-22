@@ -187,7 +187,7 @@ Two more are worth knowing, but we found few scores for today's models: Microsof
 
 **These tests also show why we suggest OpenCode.** In the Cyber Defense Benchmark, a test of *defence*, Claude Opus 5.5 and Fable 5.2 refused the task and scored zero, while the older Claude Opus 5 came first. In CyberGym-E2E-AA, [Opus 5.5, GPT-6 Astra and GPT-6 Sol refused at least 98 percent of the tasks](https://artificialanalysis.ai/articles/artificial-analysis-cyber-index). A low score can mean "wouldn't", not "couldn't".
 
-**What about Claude Opus 5.6?** It came out on 21 December 2026, and we found no score for it yet on the Cyber Index, the Cyber Defense Benchmark or Sn1per's test. Anthropic reports 91.2 percent on its own test of finding known flaws again, against 81.2 percent for Opus 5.5, but [it ran that test with the safety checks switched off](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6). You will use it with the checks on. OpenCode offers Opus 5.6 as well, at $4.00 / $20.00, and [the refusals don't go away](when-claude-switches-models.md#why-it-happens) because you changed the agent.
+**What about Claude Opus 5.6 and Sonnet 5.6?** They came out on 21 December 2026, and we found no score for either yet on the Cyber Index, the Cyber Defense Benchmark or Sn1per's test. On Anthropic's own test of finding known flaws again, Opus 5.6 scored 91.2 percent and Sonnet 5.6 scored 85.6, against 81.2 for Opus 5.5. But [it ran that test with the safety checks switched off](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), it gives no scores for GPT or Gemini, and you will use both models with the checks on. OpenCode offers both, Opus 5.6 at $4.00 / $20.00 and Sonnet 5.6 at half that, $2.00 / $10.00, and [the refusals don't go away](when-claude-switches-models.md#why-it-happens) because you changed the agent.
 
 ### Ten models you can use in OpenCode
 
@@ -251,14 +251,14 @@ Claude is still the strongest on long, hard work, and free is good enough to lea
 
 Published benchmark figures, where higher is better:
 
-| Benchmark | Claude Opus 5.6 | Claude Opus 5.5 | DeepSeek V4.1 Flash 1214 | Muse Glimmer 1.5 |
-| --- | --- | --- | --- | --- |
-| Terminal-Bench 4.1 | 73.0 | 66.4 | 61.1 | 34.9 |
-| Terminal-Bench Science | 79.3 | 63.3 | 46.5 | 18.1 |
-| OSWorld V2.1 | 89.9 | 87.2 | 83.3 | not compared |
-| SWE-sweep | not found | 10.1 | 13.1 | not compared |
+| Benchmark | Claude Opus 5.6 | Claude Sonnet 5.6 | Claude Opus 5.5 | DeepSeek V4.1 Flash 1214 | Muse Glimmer 1.5 |
+| --- | --- | --- | --- | --- | --- |
+| Terminal-Bench 4.1 | 73.0 | 67.9 | 66.4 | 61.1 | 34.9 |
+| Terminal-Bench Science | 79.3 | 74.9 | 63.3 | 46.5 | 18.1 |
+| OSWorld V2.1 | 89.9 | 89.1 | 87.2 | 83.3 | not compared |
+| SWE-sweep | not found | not found | 10.1 | 13.1 | not compared |
 
-The Opus 5.6 figures are Anthropic's own, from [its launch page](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) and, for OSWorld, [a summary of its system card](https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch). The Opus 5.5 and DeepSeek figures were published with [DeepSeek's 14 December release](https://venturebeat.com/ai/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control/). The Glimmer figures are from Meta and [Artificial Analysis](https://artificialanalysis.ai/models/muse-glimmer-1-5). They were run with different settings, so read them as a rough guide. **None of them measures security work:** for that, see [the section above](#which-models-are-best-for-security-work). Your own test matters more: give a new model a piece of a step you have already finished, and see whether its answer passes the step's checks.
+The Opus 5.6 and Sonnet 5.6 figures are Anthropic's own, from [its launch page](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) and, for OSWorld, [a summary of its system card](https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch). The Opus 5.5 and DeepSeek figures were published with [DeepSeek's 14 December release](https://venturebeat.com/ai/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control/). The Glimmer figures are from Meta and [Artificial Analysis](https://artificialanalysis.ai/models/muse-glimmer-1-5). They were run with different settings, so read them as a rough guide. **None of them measures security work:** for that, see [the section above](#which-models-are-best-for-security-work). Your own test matters more: give a new model a piece of a step you have already finished, and see whether its answer passes the step's checks.
 
 ---
 

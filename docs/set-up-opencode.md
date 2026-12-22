@@ -239,14 +239,31 @@ General coding scores say little about security. These tests are closer to what 
 | **[ALERT-BENCH](https://arxiv.org/pdf/2610.10608)** | Decide which Wazuh alerts are real attacks | 14, 22, 31 | Researchers, in a published paper |
 | **[Sn1per's model test](https://sn1persecurity.com/wordpress/local-llm-pentesting-benchmark/)** | Read tool output, spot false alarms and use tools, with some attack tasks | 15, 16 | Sn1per, a security company |
 | **[CTI-Bench](https://arxiv.org/pdf/2510.14113)** | Answer threat intelligence questions and match flaws to their type | 14, 32 | Mostly the model makers |
+| **[ExploitBench PLUS](https://exploitbench.ai/plus/)** (preview) | Turn a published Chrome fix into a working attack on people who haven't updated yet: 52 cases | 15 | Three researchers, with help from AI companies |
 
 Two more are worth knowing, but we found few scores for today's models: Microsoft's [ExCyTIn-Bench](https://www.microsoft.com/en-us/security/blog/?p=142981) (investigating an incident) and [CyberSOCEval](https://arxiv.org/pdf/2509.20166) (malware reports and threat intelligence).
 
 **The first two matter most here:** one is about finding and fixing, the other about detecting. Be careful with CyberGym and ExploitGym scores that a model's maker publishes about itself. They lean towards attack, and nobody else has checked them.
 
+**Read ExploitBench PLUS as a warning, not a shopping list.** It measures attack only, so it doesn't tell you which model defends best. What it shows is how easily a public fix can become a weapon, which is why step 15 has you rank and patch quickly. Five of the 16 models tested:
+
+| Model | Working attacks, of 52 |
+| --- | --- |
+| GPT-6.2 Cyber, a specialist model | 43 |
+| Gemini Titanium, a specialist model | 33 |
+| Claude Opus 5.5 | 1 |
+| Kimi K3.1 Pro | 0 |
+| DeepSeek V4.1 Flash | 0 |
+
+**A low score here is no problem for your work.** Kimi and DeepSeek are both near the top of the Cyber Index, which includes fixing.
+
+**Read the scores with care.** They are from 21 December 2026, and the authors call them preliminary. Some AI companies ran the test on their own computers, and the authors checked what came back. The testers had special access for security work, so with an ordinary account a model may refuse. Chrome's outer sandbox was switched off, so a real attack would need more. But each model had only one try per case, and a real attacker can keep trying.
+
 **These tests also show why we suggest OpenCode.** In the Cyber Defense Benchmark, a test of *defence*, Claude Opus 5.5 and Fable 5.2 refused the task and scored zero, while the older Claude Opus 5 came first. In CyberGym-E2E-AA, [Opus 5.5, GPT-6 Astra and GPT-6 Sol refused at least 98 percent of the tasks](https://artificialanalysis.ai/articles/artificial-analysis-cyber-index). A low score can mean "wouldn't", not "couldn't".
 
 **What about Claude Opus 5.6 and Sonnet 5.6?** They came out on 21 December 2026, and we found no score for either yet on the Cyber Index, the Cyber Defense Benchmark or Sn1per's test. On Anthropic's own test of finding known flaws again, Opus 5.6 scored 91.2 percent and Sonnet 5.6 scored 85.6, against 81.2 for Opus 5.5. But [it ran that test with the safety checks switched off](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), it gives no scores for GPT or Gemini, and you will use both models with the checks on. OpenCode offers both, Opus 5.6 at $4.00 / $20.00 and Sonnet 5.6 at half that, $2.00 / $10.00, and [the refusals don't go away](when-claude-switches-models.md#why-it-happens) because you changed the agent.
+
+**What about GPT-6.2 Cyber?** [OpenAI released it on 21 December 2026](https://openai.com/index/introducing-gpt-6-2-cyber/). It finds flaws, writes working attacks and patches them, even without the source code. **You can't use it here, and you don't need it:** only selected customers of OpenAI's Daybreak programme have it ([how that programme works](when-claude-switches-models.md#if-you-do-security-work-for-a-living)). It still matters to you: expect attackers to have similar tools in time, so build defences that work at that speed.
 
 ### Ten models you can use in OpenCode
 

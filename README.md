@@ -383,7 +383,7 @@ The labs stay on free tools, but you should recognise the commercial ones.
 | Firewall | nftables, OPNsense | Cisco, Palo Alto Networks, Fortinet |
 | Vulnerability scanning | nmap scripts, Nuclei (OpenVAS optional) | Tenable Nessus, Qualys |
 | SOAR | the lab bridge's playbooks (Shuffle optional) | Cortex XSOAR, Splunk SOAR, Tines |
-| AI security model | Claude, or any model you choose, running Sentinel and Raider | Frontier models built for cyber defence, such as Google's [Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) (December 2026), which only vetted partners can use |
+| AI security model | Claude, or any model you choose, running Sentinel and Raider | Frontier models built for cyber defence, such as Google's [Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) and OpenAI's [GPT-6.2 Cyber](https://openai.com/index/introducing-gpt-6-2-cyber/) (both December 2026), which only vetted partners and selected customers can use |
 
 Models like these will keep changing. What doesn't change is what you build around them: the scope rules, the approvals, the audit trail and the tests. Sentinel is built so that you can swap the model and run the same benchmark again (step 22).
 

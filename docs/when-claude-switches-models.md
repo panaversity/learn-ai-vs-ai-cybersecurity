@@ -40,7 +40,11 @@ The checks can't see that the target is a practice bank on your laptop. Anthropi
 6. **Report a wrong flag** with **Send feedback**. That is how the checks improve.
 7. **For the cybersecurity work itself,** move to [OpenCode](#keep-working-in-opencode-for-free) with a different model, once its rails are set up and tested. You don't have to wait for Claude to stop you.
 
-**If you do security work for a living,** look at Anthropic's [Cyber Verification Program](https://support.claude.com/en/articles/14604842). Anthropic said on 21 December that [applying is now simpler and faster](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), with fewer false alarms for verified defenders. On a paid plan, an individual can apply for its Defense Access tier (incident response, malware analysis, detection engineering and similar work). It asks for government photo ID, keeps extra data and has security requirements. Penetration testing access is for organisations only. The page doesn't mention students, some checks still apply after approval, and **this bootcamp doesn't require it**.
+### If you do security work for a living
+
+**Anthropic:** look at its [Cyber Verification Program](https://support.claude.com/en/articles/14604842). Anthropic said on 21 December that [applying is now simpler and faster](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), with fewer false alarms for verified defenders. On a paid plan, an individual can apply for its Defense Access tier (incident response, malware analysis, detection engineering and similar work). It asks for government photo ID, keeps extra data and has security requirements. Penetration testing access is for organisations only. The page doesn't mention students, some checks still apply after approval, and **this bootcamp doesn't require it**.
+
+**OpenAI:** its programme is called [Daybreak](https://openai.com/daybreak/). The Daybreak plugin in Codex scans your own code and proposes fixes, and needs no approval. Daybreak Blue gives approved defenders fewer refusals. Daybreak Red is for approved organisations that do authorised attack testing, and some of them get [GPT-6.2 Cyber](https://openai.com/index/introducing-gpt-6-2-cyber/). OpenAI says it will let in many more defenders in the new year. The bootcamp doesn't need this either.
 
 ## What never to do
 

@@ -92,7 +92,7 @@ Before a milestone, read your reflection lines from the earlier steps. Your "Nex
 
 ### Read the job market once a milestone
 
-At the end of each milestone, read five security job postings for the role you want (SOC analyst, network security engineer, cloud security, AI security). Note every requirement that appears in at least three of them, mark the ones the bootcamp already gives you evidence for (a step, a file, a defence), and pick one gap for your "Next on my own" line, or for a step's **Go further** task. By the capstone you will have a list of what employers ask for and the work in your fork that shows it.
+At the end of each milestone, read five security job postings for the role you want ([SOC analyst](the-soc.md), network security engineer, cloud security, AI security). Note every requirement that appears in at least three of them, mark the ones the bootcamp already gives you evidence for (a step, a file, a defence), and pick one gap for your "Next on my own" line, or for a step's **Go further** task. By the capstone you will have a list of what employers ask for and the work in your fork that shows it.
 
 ## Signs you are drifting
 

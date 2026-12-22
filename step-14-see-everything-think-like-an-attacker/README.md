@@ -39,6 +39,7 @@ Wazuh agents on every server and desktop, syslog from every router, Suricata's a
 
 ## Key concepts
 
+- **SOC:** a Security Operations Center: the team that watches a company's systems around the clock and answers attacks. This step starts yours ([the SOC](../docs/the-soc.md))
 - **SIEM:** a system that collects logs from everywhere, correlates them and raises alerts
 - **Lab bridge:** a small Go program inside the lab that sends alerts out to Sentinel over one signed outbound connection, and runs only approved actions from a short allow-list
 - **Kill chain:** the attacker's steps in order: here, Recon, Get in, Stay in, Steal

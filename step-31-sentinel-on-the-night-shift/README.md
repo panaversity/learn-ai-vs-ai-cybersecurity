@@ -310,6 +310,7 @@ Use the work-checker skill on step-31-sentinel-on-the-night-shift. Then run ever
 
 ## References
 
+- [The SOC](../docs/the-soc.md)
 - [Cloudflare Workflows](https://developers.cloudflare.com/workflows/)
 - [Shuffle](https://shuffler.io/docs)
 - [Sentinel's architecture](../docs/sentinel-architecture.md)

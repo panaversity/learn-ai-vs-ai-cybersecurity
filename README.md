@@ -179,7 +179,7 @@ Anyone who passes [Step 00](step-00-ready-scoped-and-sworn/)'s readiness checks:
 
 **Your computer:** a Windows laptop or a Mac with 16 GB of memory (the target minimum), used as it is: no dual boot and no reinstall. [Set up your computer](docs/set-up-your-computer.md) has the directions for both.
 
-It leads to work as a network engineer, security analyst, penetration tester or security-minded forward deployed engineer, to running security for small and mid-size firms, and to selling them security AI Workers like Sentinel.
+It leads to work as a network engineer, security analyst, penetration tester or security-minded forward deployed engineer, to running security for small and mid-size firms, and to selling them security AI Workers like Sentinel. Many security analysts work in a **Security Operations Center (SOC)**, the team that watches a company around the clock. You build a small one here: [the SOC](docs/the-soc.md) shows its roles and which steps practise each.
 
 **How your work gets seen.** You finish with a public portfolio: a fork with a tested fix and a detection rule for each attack, a professional report and seven recorded defences. Graded work counts toward the [Official All Pakistan AI Talent Ranking](https://github.com/panaversity/learn-mcp/blob/main/RANKING.md), which Panaversity uses to choose engineers to deploy to its clients and which is open to employers looking for talent. A place in the ranking is an opportunity, not a promise of a job.
 

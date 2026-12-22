@@ -75,6 +75,8 @@ Tested on a Mac on 20 December 2026: with the lab sealed, Kali couldn't reach th
 
 ## The SOC: Wazuh 5, and what to expect
 
+A SOC is the team that watches a company's systems around the clock ([what it does, and who works in one](the-soc.md)). In the lab, it is this network, Sentinel and you.
+
 Wazuh 5 differs from the 4.x guides you'll find online: alerts are called **findings** and agents enrol with a **token**. Its generated passwords and the enrolment token are written to `lab/secrets/`, which never goes into git. Two things the Mac test found, which become exercises:
 
 - **Wazuh ships its Suricata rules switched off.** Step 14 turns them on.

@@ -94,6 +94,7 @@ Steps 34 to 36 at home: know the exams, revise your weak domains, sit the timed 
 | AI-closed | You name each command and read each result yourself; your agent only runs the command |
 | Design call | A decision that is yours: you choose first and commit it, then your agent argues against it |
 | Tenant | One company served by Sentinel; one company's data must never reach another's |
+| SOC | Security Operations Center: the team that watches a company's systems around the clock ([the SOC](the-soc.md)) |
 | SIEM | A system that gathers logs and alerts from every machine in one place (Wazuh here) |
 | Detection rule | A rule that spots an attack in logs or traffic (Sigma, Suricata) |
 

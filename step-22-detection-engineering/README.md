@@ -316,6 +316,7 @@ Use the work-checker skill on step-22-detection-engineering. Then run every test
 
 ## References
 
+- [The SOC](../docs/the-soc.md)
 - [Sigma rules](https://sigmahq.io/docs/basics/rules.html)
 - [Suricata documentation](https://docs.suricata.io/en/latest/)
 - [The loop](../docs/the-loop.md)

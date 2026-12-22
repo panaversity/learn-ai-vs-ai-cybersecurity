@@ -11,11 +11,11 @@
 
 *A Panaversity bootcamp (course code FDE-561), the hands-on companion to [The AI Agent Factory](https://agentfactory.panaversity.org/) for networking and cyber security. It stands alone: you need no other bootcamp first. It prepares you for **PCCD-F**, Panaversity Certified Cyber Defender: Foundations, and through it for Cisco's **CCNA** and CompTIA's **SecAI+**.*
 
-**Defend yourself and your country, and build a career doing it.** You build your own AI security team, in your own sealed lab:
+**Defend yourself and your country, and build a career doing it.** Build your own AI-powered security operations center ([SOC](docs/the-soc.md)), then test it with your own AI red team, all in your own sealed lab:
 
-- 🔵 **Sentinel**, your AI defender: it watches around the clock, investigates alerts and recommends action.
-- 🔴 **Raider**, your safe practice attacker, so your drills are truly AI against AI.
-- 🧑‍💻 **You**, the person who approves every change and stays in charge.
+- 🔵 **Sentinel**, your AI defender, on the blue team: it watches around the clock, investigates alerts and recommends action.
+- 🔴 **Raider**, your safe practice attacker, the red team, so your drills are truly AI against AI.
+- 🧑‍💻 **You**, on both sides: the person who approves every change and stays in charge.
 
 | At a glance | |
 | --- | --- |

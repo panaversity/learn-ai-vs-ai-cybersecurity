@@ -95,6 +95,7 @@ Steps 34 to 36 at home: know the exams, revise your weak domains, sit the timed 
 | Design call | A decision that is yours: you choose first and commit it, then your agent argues against it |
 | Tenant | One company served by Sentinel; one company's data must never reach another's |
 | SOC | Security Operations Center: the team that watches a company's systems around the clock ([the SOC](the-soc.md)) |
+| Red team, blue team, purple team | The attackers (with permission), the defenders, and both working together to improve the defence ([more](the-soc.md#red-blue-and-purple-teams)) |
 | SIEM | A system that gathers logs and alerts from every machine in one place (Wazuh here) |
 | Detection rule | A rule that spots an attack in logs or traffic (Sigma, Suricata) |
 

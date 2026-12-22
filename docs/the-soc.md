@@ -4,6 +4,8 @@ A **Security Operations Center (SOC)**, said "sock", is the team that watches an
 
 In this bootcamp **you build a small one**. Your lab has its own SOC network, Wazuh collects the logs, Sentinel works the night shift, and you are the person who approves.
 
+Sentinel is the AI analyst inside your SOC, not the whole SOC. The SOC is Wazuh, Sentinel and you together, because Sentinel proposes and a person decides.
+
 ## What a SOC does, and where you do it
 
 | The work | In plain words | Your steps |
@@ -28,6 +30,18 @@ Many SOCs sort their analysts into tiers. Names and duties differ from company t
 | **SOC manager** | Runs the team and reports to the CISO | Measures itself: false alarms, wrong calls, cost | Setting the limits and signing the report |
 
 **You practise all five.** This is also the answer to "will AI take the Tier 1 job?" Sentinel can read more alerts than any person. It still makes mistakes, which is why step 31 measures them and a person approves every action. The skill to build is the one above triage: setting the limits, checking the machine and owning the decision.
+
+## Red, blue and purple teams
+
+| Team | What it does | In this bootcamp |
+| --- | --- | --- |
+| **Red** | Plays the attacker, with written permission, to find the weaknesses before a criminal does | You and Raider, in steps 15 to 17 and in every drill |
+| **Blue** | Defends: watches, detects, responds and closes the holes. The SOC is part of it | You and Sentinel, from step 13 on |
+| **Purple** | Both sides working together: each attack is shown to the defenders, who check it was caught and improve the defence. Usually a way of working, not a separate team | [The loop](the-loop.md): attack, fix, test, detection rule. In step 22 you replay your own attacks against your rules |
+
+**A red team exercise isn't the same as a penetration test.** A penetration test looks for as many holes as it can in an agreed set of systems, and ends in a report like yours in step 18. A red team goes after one goal, such as reaching the payment system, often without telling the defenders, to learn whether anyone notices. Both need written permission first ([SCOPE.md](../SCOPE.md)).
+
+**An "AI red team" is narrower.** It attacks an AI system itself, with prompt injection for example, to see what it can be tricked into. You build one in step 27.
 
 ## The tools
 
@@ -64,9 +78,10 @@ You will see **SOC 2** in contracts and job postings. It is an accountants' repo
 
 - [IBM: what is a security operations center?](https://www.ibm.com/think/topics/security-operations-center)
 - [Palo Alto Networks: SOC roles and responsibilities](https://www.paloaltonetworks.com/cyberpedia/soc-roles-and-responsibilities)
+- [IBM: what is red teaming?](https://www.ibm.com/think/topics/red-teaming), which also explains blue and purple teams
 - [Fortinet: what is a SOC?](https://www.fortinet.com/resources/cyberglossary/what-is-soc), with the ways to run one
 
-These companies sell SOC products and services, so read them for the ideas, not for what to buy.
+These companies sell security products and services, so read them for the ideas, not for what to buy.
 
 ---
 

@@ -126,7 +126,7 @@ Add a cron trigger every 15 minutes that, per company, groups alerts from the sa
 Replay sentinel/test/samples/recorded-day.jsonl (500 synthetic alerts for Valmora and 50 for Northwind Test) through ingest. Show me how many cases were filed, grouped and refused, and three explanations. Then replay the same day again and show that nothing new is filed. Then send 5,000 duplicates in a minute and show the queue, the dead-letter queue and the cost.
 ```
 
-**8. Go further (optional, not graded).** Build a worker that wakes, in Go. For learning only, never deployed: Sentinel itself stays in TypeScript.
+**8. Go further (optional, not graded).** Build a worker that wakes, in Go. For learning only, never deployed: Sentinel itself stays in TypeScript. The Go Sentinel stops here; only the TypeScript one gets approvals and the night shift in step 31.
 
 ```text
 Read docs/building-in-go.md first and follow its rules. Add a worker to the Go Sentinel: a fixed number of goroutines take alerts from a Neon table used as a queue, file each alert once even when it arrives twice, and give up after three failures into a dead-letter table. Add the 15-minute sweep with a ticker, and a small investigation loop with the official Anthropic Go SDK, with a limit on steps and a daily budget. Replay the recorded day, stop the process halfway and start it again, and show me that nothing was lost or filed twice. Then list what Queues, Durable Objects and Pi Durable did for us that we now had to write. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.

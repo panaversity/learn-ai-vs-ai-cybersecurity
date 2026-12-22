@@ -49,6 +49,8 @@ The FBI describes ARTEX as an open-source, multi-agent platform written in Go ([
 
 **The Go versions of Sentinel (steps 9 to 12) are for learning only and are never deployed.** They show you how much Queues, Durable Objects, Better Auth and Pi Durable do for you.
 
+**Where the optional versions stop.** The Go Sentinel stops after step 12: it has no incident Workflows, no approvals and no connection to the bridge, and in step 31 it only answers the test set so that you can compare scores. The TypeScript bridge stops after step 14: it sends findings, and step 31's approved actions are only in the Go bridge. The Go Raider does the same job as the TypeScript one, but later drills use the TypeScript Raider.
+
 | Step | What you build | Where it goes in your fork |
 | --- | --- | --- |
 | [02](../step-02-address-plan-and-subnetting/) | Subnet calculator | `go/cmd/subnet` |

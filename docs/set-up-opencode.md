@@ -192,7 +192,7 @@ This is instruction 10 of [Step 00](../step-00-ready-scoped-and-sworn/). Save th
 
 **Helper agents are switched off** in this set-up, because each one can carry rules of its own. If a prompt mentions the bootcamp's skills (the work-checker and the practice questions), ask OpenCode to read `skills/work-checker/SKILL.md` or `skills/practice-questions/SKILL.md` and follow it.
 
-**Sentinel and Raider.** Sentinel runs on Claude by default, and so does Raider when a step uses Claude as the attacker. If OpenCode plays Raider, the same drill plan, approval and scope apply, and you show the same drill passes.
+**Sentinel and Raider.** Both are programs you build, and each thinks with the model you set in its config (Claude by default). That is separate from the model OpenCode uses to help you write them. The build prompts for Sentinel, the lab bridge and Raider are the same in Claude and OpenCode. If you let OpenCode itself play the attacker, the same drill plan, approval and scope apply, and you show the same drill passes.
 
 ## If something goes wrong
 

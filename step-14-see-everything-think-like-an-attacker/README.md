@@ -138,10 +138,10 @@ Start the bridge and connect it to Sentinel. Then show me a lab scan becoming a 
 Help me start threat-model.md. For Valmora, set out the attacker's chain (Recon, Get in, Stay in, Steal) and the defender's (Prevent, Detect, Respond), then three attack trees: steal money from customer accounts, read customers' data, stop the bank. Map each leaf to an ATT&CK technique id. I'll rank the risks myself; don't rank them for me.
 ```
 
-**10. Go further (optional, not graded).** Build the bridge again in TypeScript, and compare. The Go bridge is the graded one.
+**10. Go further (optional, not graded).** Build the bridge again in TypeScript, and compare. The Go bridge is the graded one, and the only one that gets step 31's approved actions.
 
 ```text
-Read docs/building-in-go.md first and follow its rules. Write tools/bridge-ts/ in TypeScript with the same job as lab/bridge/, checked against the same signing examples. Run it in place of the Go bridge, never beside it. Compare the two: image size, memory, start time, how many packages each depends on, and what each does when Sentinel is unreachable for a minute. Then put the Go bridge back, and help me write three lines on which one a client's network team would rather install. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+Read docs/building-in-go.md first and follow its rules. Write tools/bridge-ts/ in TypeScript with the same job as lab/bridge/, checked against the same signing examples. Run it in place of the Go bridge, never beside it. Compare the two: image size, memory, start time, how many packages each depends on, and what each does when Sentinel is unreachable for a minute. This version only sends findings: the approved actions in step 31 go into the Go bridge alone. Then put the Go bridge back, and help me write three lines on which one a client's network team would rather install. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
 ```
 
 **11. AI versus AI drill.** Sentinel explains a recorded day of the lab's own alerts.

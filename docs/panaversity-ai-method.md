@@ -22,7 +22,7 @@ Once, in Step 00: fork and clone with GitHub Desktop, open your fork's folder in
 
 ## Step 3: Write the four-part brief
 
-A good brief has four parts: **the goal** (what done looks like), **the context** (the files, the lab, what earlier steps built), **the limits** (the rails, the scope, what must not change) and **the evidence** you want back (a test, a capture, a replay, a file and line). Each step's prompts are written this way. Read one before you paste it, and add what only you know.
+A good brief has four parts: **the goal** (what done looks like), **the context** (the files, the lab, what earlier steps built), **the limits** (the rails, the scope, what must not change) and **the evidence** you want back (a test, a capture, a replay, a file and line). Each step's prompts are written this way. Read one before you paste it, and add what only you know. Spend your words on what the files can't tell your agent: who will use the result, what to show as proof and what to leave out. When something is wrong, offer your theory as a theory: "I suspect the firewall rule. Test that against at least one other explanation before you change anything, and show me the evidence that proves the cause."
 
 ## Step 4: Improve the work with the Dr. Gilsdorf method
 
@@ -30,9 +30,14 @@ Named after Zia Khan's MBA professor at Arizona State University, who had studen
 
 1. **Your agent runs the checks and grades the work out of 10,** each grade citing its evidence: a test result, a file and line, a capture.
 2. **Your agent improves it until it reaches 9.5 and every check passes.** A failed test always outweighs a grade.
-3. **A second AI reviews it independently** at each milestone, ideally by opening the same folder in your other agent (OpenCode if you built in Claude Code, Claude Code if you built in OpenCode) or in Codex, review only, without the first agent's grades. If you have only one, ask your agent to zip the step's work (never `lab/secrets/`, `.dev.vars`, `.env` or `node_modules/`) for ChatGPT on the web.
+3. **A second AI reviews it independently** at each milestone, ideally by opening the same folder in your other agent (OpenCode if you built in Claude Code, Claude Code if you built in OpenCode) or in Codex, review only, without the first agent's grades. If you have only one, ask your agent to zip the step's work (never `lab/secrets/`, `.dev.vars`, `.env` or `node_modules/`) for ChatGPT on the web. Ask it to go through the requirements one by one:
+
+   ```text
+   Check this step's work against the step's README, its submission checklist, the captures and the test results. Don't rely on what its author says was checked. For each requirement, say: met, not met, or could not be checked, and give the evidence. Then list each problem, with how serious it is and a fix. Don't change any files.
+   ```
+
 4. **Paste the review back into your agent,** which fixes what holds up and says why it rejects the rest.
-5. **Your agent runs every check again,** because a fix can break what passed before.
+5. **Your agent runs every check again,** because a fix can break what passed before. Between fixes, ask for only the checks the change touches: newer models check more by default, and running everything after every small fix is slow. The full run at the end always happens.
 
 In security work, add one more reviewer: **Raider**. A defence that hasn't been attacked hasn't been checked.
 
@@ -42,6 +47,8 @@ In security work, add one more reviewer: **Raider**. A defence that hasn't been 
 2. **Run the [work-checker](work-checker.md).** It checks the files, the notes, the rails and that no secret is staged.
 3. **Read the diff in GitHub Desktop,** every file. Nothing from `lab/secrets/`, no real data, no change to `.claude/`.
 4. **Commit by hand,** tag `step-NN-done` and push to your fork. Never open a pull request to the bootcamp repo.
+
+**When a new model comes out, change very little.** Your briefs, your checks and your approvals stay the same, because they say what the job needs, not how one model behaves. Try an old brief unchanged on three to five jobs whose right answers you know, such as prompts from steps you have finished. Compare the quality, the time and the cost. Then add or remove a line only for a problem you saw.
 
 ## Rules that never change
 

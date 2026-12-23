@@ -8,7 +8,7 @@ This is the pattern behind the Bank of Khyber case: logins from thousands of add
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> 📰 **The real case:** Bank of Khyber, December 2026: about PKR 160 million taken using AI tools and more than 6,000 IP addresses, moved fast into dozens of accounts and wallets ([Times of Islamabad](https://timesofislamabad.com/18-12-2026/bank-of-khyber-hit-by-ai-driven-cyberattack-over-160-million-rupees-stolen/)).
+> 📰 **The real case:** Bank of Khyber, December 2026: about PKR 160 million taken using AI tools and more than 6,000 IP addresses, moved fast into dozens of accounts and wallets ([Times of Islamabad](https://timesofislamabad.com/18-12-2026/bank-of-khyber-hit-by-ai-driven-cyberattack-over-160-million-rupees-stolen/)). The same month in Bangladesh, money from about 3,600 Krishi Bank accounts was moved to about 3,500 mobile money accounts and 100 bank accounts in two evenings ([The Daily Star](https://www.thedailystar.net/business/news/krishi-bank-customers-lose-about-tk-3cr-cyberattack-4366411)).
 
 > 💸 **Milestone 6: stop the bank robbery pattern.** Real bank robberies now run through OTPs, taken-over accounts, mule accounts and insiders. You build the bank's fraud defences on synthetic data only: no real accounts, no real money, no traffic from many addresses. Attacks from thousands of addresses are replayed as synthetic logs into your own detector, never sent as real traffic ([safety and scope](../docs/safety-and-scope.md)).
 

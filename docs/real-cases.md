@@ -6,6 +6,7 @@ The bootcamp cites these as cases, with dates and sources, **never as proof of e
 
 | When | Victim | What AI did | Outcome | Status and source | Defended in |
 | --- | --- | --- | --- | --- | --- |
+| Dec 2026 | Banks in Bangladesh: the central bank named 14 institutions | AI powered a coordinated attack launched from inside the country, the central bank found in its initial assessment | Customers' money taken at several banks, most at Krishi Bank (about Tk 270 million); at least 34 banks suspended or limited online banking | Reported: [The Daily Star, 23 Dec 2026](https://www.thedailystar.net/news/crime-justice/news/ai-driven-cyberattacks-pound-digital-banking-4367506); [more below](#the-december-2026-attacks-on-bangladeshs-banks) | Milestone 6 (account takeover, mules), step 32 |
 | Dec 2026 | Bank of Khyber, Pakistan | AI tools drove logins from more than 6,000 IP addresses | About PKR 160 million taken from customer accounts; app and internet banking suspended while branches and ATMs ran; one arrest; possible insider help being looked at | Reported: [Times of Islamabad, 18 Dec 2026](https://timesofislamabad.com/18-12-2026/bank-of-khyber-hit-by-ai-driven-cyberattack-over-160-million-rupees-stolen/) | Milestone 6 (account takeover, mules, insider) |
 | Nov 2026 | Executives' and law firms' clients, US | AI voice and video impersonation of executives and lawyers | About US$129 million; three people charged by US prosecutors (charges, not convictions) | Reported: [ITPro, 6 Nov 2026](https://www.itpro.com/security/cyber-crime/three-charged-after-impersonating-ceos-and-attorneys-in-usd129-million-deepfake-fraud-scheme) | Milestones 6 and 7 |
 | Oct 2026 | Over 2,250 Microsoft 365 tenants | A group Microsoft tracks as Storm-0940 used AI agents through a supply-chain foothold in a remote-support tool | Tenants targeted at scale; some compromised | Confirmed: [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/); reported by [Dark Reading](https://www.darkreading.com/cyberattacks-data-breaches/microsoft-storm-0940-connectwise-supply-chain-attack) | Milestones 4 and 7 |
@@ -82,16 +83,40 @@ Through November and December 2026 more than twenty Australian organisations —
 
 Sources: [2026 Australian cyberattacks (overview)](https://en.wikipedia.org/wiki/2026_Australian_cyberattacks); [iTnews, 21 Dec 2026 (Kmart and Aldi)](https://www.itnews.com.au/news/kmart-and-aldi-australia-disclose-cyberattacks-631219); [ABC News, 21 Dec 2026 (why Australia, the global pattern)](https://www.abc.net.au/news/2026-12-21/cyber-attacks-targeting-australia-global-issue/107510270); [SBS News, 17 Dec 2026 (what stolen data is worth)](https://www.sbs.com.au/news/article/cyber-attacks-are-increasing-daily-what-is-your-data-really-worth/rmxy1bb82); Department of Home Affairs: [Sky News, Dec 2026](https://news.sky.com/story/australias-department-for-national-security-hit-by-cyber-attack-13625974). News reports are cited as reports, not proof of exactly how each attack worked.
 
+## The December 2026 attacks on Bangladesh's banks
+
+*Read on 23 December 2026, while the investigation was still running. The figures will change.*
+
+**What was reported.** Bangladesh's central bank named 14 institutions as attacked: 12 banks, a finance company and the mobile money service Nagad. It found that AI was used: its initial assessment describes a coordinated operation, powered by AI and launched from inside the country ([The Daily Star](https://www.thedailystar.net/news/crime-justice/news/ai-driven-cyberattacks-pound-digital-banking-4367506)). At least 34 banks suspended or limited online banking, some only as a precaution, and customers queued at branches.
+
+**How the money left.** At Krishi Bank, about 3,600 customer accounts were hit on the evenings of 16 and 17 December. The money went to about 3,500 mobile money accounts and 100 bank accounts ([The Daily Star](https://www.thedailystar.net/business/news/krishi-bank-customers-lose-about-tk-3cr-cyberattack-4366411)). Elsewhere too, it moved between local banks and into mobile money, and was quickly cashed out ([Prothom Alo](https://en.prothomalo.com/bangladesh/ux3s1e8pl0)).
+
+| What happened | Where you build the defence |
+| --- | --- |
+| Money from thousands of accounts sent to thousands of new places in two evenings | Step 29 (spot the takeover, hold the payment, find the mule accounts) |
+| The central bank froze accounts whose owners had never been fully checked | Step 29 (mule accounts need weak identity checks to exist) |
+| It happened in the evening, over two days | Step 31 (Sentinel's night shift) |
+| Whole online services were switched off to be safe | Step 32 (contain the attack without stopping the bank, and tell customers) |
+
+**What isn't settled.**
+
+- **How the AI was used:** the central bank says AI powered the attack, but the details aren't public yet.
+- **The amount** at Krishi Bank was first reported as about Tk 30 million, then [Tk 250 million](https://barlekhatoday.com/en/news/bn-20261222-25438), then Tk 270 million.
+- **Who was hit:** Citizens Bank is on the list but says it wasn't attacked. Nagad says the attempts failed and came from outside its network.
+
+Step 32 teaches the habit this calls for: write what the evidence shows, say what isn't known yet, and date it.
+
 ## A breach that teaches the response: Hargreaves Lansdown
 
 In December 2026 the UK investment platform Hargreaves Lansdown confirmed a cyber-attack that exposed some customers' personal and account data; no report says AI was involved ([MoneySavingExpert](https://www.moneysavingexpert.com/news/2026/12/hargreaves-lansdown-cyber-attack/)). It is in the bootcamp for its notices. Read them before you draft Valmora's in step 32: say plainly whether "some" or "all" customers are affected (the firm was criticised for not doing so), name the one address genuine emails come from, list what the firm will never ask for (to install software, share a screen, move money or pay through a link), and say how long former customers' data is kept.
 
 ## What the cases teach, and where
 
-- **Speed and scale beat people alone** (the espionage campaign, FortiGate, Bank of Khyber): the main theme, and why Sentinel watches all night from step 31.
+- **Speed and scale beat people alone** (the espionage campaign, FortiGate, Bank of Khyber, Bangladesh's banks): the main theme, and why Sentinel watches all night from step 31.
 - **Weak logins on network devices are still the door** (FortiGate): Milestone 1, where you harden every device you configure, and step 19 on.
 - **Voices and faces can no longer approve money** (Arup, the US impersonation case): Milestone 6's payment rules, where a call is never proof.
 - **AI agents are both attacker and target** (Hugging Face, Storm-0940): Milestone 5.
+- **Stolen money needs somewhere to go** (Bangladesh's banks, Bank of Khyber): step 29, where you find the mule accounts and hold the payment.
 - **Insiders and fake workers** (the North Korean workers, Bank of Khyber's insider question): Milestone 6.
 
 ## Left out on purpose

@@ -4,7 +4,7 @@
 
 # AI vs. AI in the Hackpocalypse: Hands-On Ethical Hacking and Cyber Defense
 
-**Against ARTEX-class attackers, only AI can defend against AI.** Is that really true? Here you build an AI defender, attack it with your own AI attacker in a sealed lab, and measure where it beats plain rules and where it doesn't.
+**ARTEX-class AI attackers never sleep. Only AI can defend against AI.** Don't take our word for it: build an AI defender, attack it with your own AI attacker in a sealed lab, and measure where it beats ordinary security rules and where it doesn't.
 
 **In short:** 37 steps, with 7 build milestones and 3 exam steps. Networking is taught from zero. Prepares you for PCCD-F, Cisco CCNA and CompTIA SecAI+.
 

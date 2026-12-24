@@ -45,7 +45,7 @@ Everything ARTEX learns lives in two graphs, stored as plain tables in Postgres;
 | 6 | Rewrites a failed request and retries at once; uses a new credential almost as soon as it has it; hops between servers, so blocking addresses helps only briefly (as reported in The Conversation) | Step 22: the three "autonomous agent" rules, which key on behaviour, not addresses | Step 22's replay |
 | 7 | Hits banks: data on about 67,000 people taken from South Korean financial institutions (Trellix, as reported) | Milestone 6: OTP, account takeover, mules and the insider | Steps 28 to 30 |
 
-**The defender's advantage.** Autonomous attacks are noisy: bursts of activity across many hosts, fast retries, credentials used instantly. A detector that watches behaviour can hear them, and Sentinel answers in seconds, not hours. That is the bootcamp's theme: only AI can defend against AI, with people approving what it does.
+**The defender's advantage.** Autonomous attacks are noisy: bursts of activity across many hosts, fast retries, credentials used instantly. A detector that watches behaviour can hear them, and Sentinel answers in seconds, not hours. Google's threat team, which has seen ARTEX in real break-ins since late August, reports the same: the tools trade stealth for speed, in bursts of actions lasting seconds, so good monitoring can still catch them ([Google and Mandiant, 30 Oct 2026](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks)). That is the bootcamp's theme: only AI can defend against AI, with people approving what it does.
 
 ## Build your own AOF: meet Raider
 
@@ -152,6 +152,7 @@ At the end of the capstone (step 33) you score your capstone company against the
 - [BBC News, 18 Dec 2026](https://www.bbc.com/news/articles/cm879zv1v791o): the surge in attacks since November, the AOF name, the 166-instruction log and the advice.
 - [The Conversation, 13 Dec 2026](https://theconversation.com/what-is-artex-a-cybersecurity-expert-explains-hackers-new-ai-powered-tool-299078): what ARTEX is, the attacks linked to it, the FBI's advice and the signals defenders watch for.
 - [Axios, 18 Nov 2026](https://www.axios.com/2026/11/18/ai-hacking-tools-artex-cairn): the FBI warning and Amazon's report.
+- [Google Threat Intelligence Group and Mandiant, 30 Oct 2026](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks): ARTEX and similar tools in real incidents, why they are noisy, and five layers of defence.
 - [GitGuardian](https://blog.gitguardian.com/ai-pentesting-tools-beyond-artex/): the takedown, the forks and the fingerprints of exposed consoles.
 - [Microsoft, 27 July 2026 — Rethinking security for the age of AI](https://blogs.microsoft.com/blog/2026/07/27/rethinking-security-for-the-age-of-ai/): Satya Nadella's "new physics of cyber" and the shrinking patch window (framing, cited not proven).
 

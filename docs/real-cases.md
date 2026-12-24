@@ -21,6 +21,23 @@ The bootcamp cites these as cases, with dates and sources, **never as proof of e
 | Aug 2025 | Buyers on criminal forums | Someone with little skill used AI to build and sell ransomware kits | Kits sold for US$400 to US$1,200 | Confirmed: [Anthropic](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025) | Milestone 4 (endpoint detection) |
 | Feb 2024 | Arup, Hong Kong office | A deepfake video call with a fake CFO and colleagues | HK$200 million (about US$25 million) paid out | Confirmed by Arup, as reported by [Fortune](https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/) | Milestone 6 (payment approval) |
 
+## Who was hit: the two pictures
+
+The two pictures near the top of the [README](../README.md) show 40 organisations and 26 countries hit by cyberattacks in 2026, as of 23 December. They are a selection, not a full list. Being shown says who was hit, not who was to blame, and some were hit only through a supplier.
+
+**AI marks.** Nine organisations carry an AI mark, because the victim, an investigator, an official or a news report links AI to the attack: Woolworths and Australia Post (Australia's minister for cyber security linked AI-powered tools to both on [17 December](https://minister.homeaffairs.gov.au/TonyBurke/Pages/press-conference-17122026.aspx), without saying which technology was used where), Bank of Khyber, Krishi Bank (from the central bank's initial assessment), Hugging Face, Barracuda (its activity matched ARTEX), DoorDash, Ivanti and Carnegie Mellon University. For the rest, the sources we used don't say that AI was used, which doesn't prove it wasn't.
+
+| Where it was reported | Organisations and countries |
+| --- | --- |
+| [The Next Web, 18 Dec 2026](https://thenextweb.com/news/cyberattacks-worldwide-december-2026-artex), attacks confirmed by victims or governments | Woolworths, DoorDash, LG Energy Solution, Australia Post, AGCO, Nestlé, Standard Chartered, Hargreaves Lansdown, Changi Airport, Munich Re, Bunnings, Principal, David Jones, Ryanair, Jet2, Wizz Air, AJ Bell, Atlas Copco, Sainsbury's, Homebase (through its parent company), HashiCorp, Orlen, Lakeland; Redsys (Spain); the UK's welfare department (DWP) |
+| [Cyber Incidents Top 40, 23 Dec 2026](https://www.sitg-consulting.com/post/cyber-incidents-top-40-23-december-2026) | Ivanti, Caixa Geral de Depósitos, Bank of Maharashtra, Kmart Australia, IKEA, Booking.com, Eurostar, Quest Diagnostics, Orlando Health, Carnegie Mellon University, KHNP; Belgium (tax authority), Canada (Government of Alberta), France (OPPER and publishers), Israel (three digital service providers), Japan (Nojima, Mynaportal), Kenya (commercial banks), Libya (government websites), Luxembourg (land registry), South Africa (Sportsmans Warehouse), Poland (Tauron) and Spain (DGT) |
+| [PlayCISO's list, Dec 2026](https://playciso.com/blog/confirmed-data-breaches-december-2026) | The Warehouse Group (New Zealand) |
+| Elsewhere on this page | Bank of Khyber, Krishi Bank, Hugging Face, NAB; Argentina (healthcare organisations), Mexico (government agencies) and the United States (state benefits systems) |
+| [Coles Group's announcement, 16 Nov 2026](https://www.colesgroup.com.au/DownloadFile.axd?file=%2FReport%2FComNews%2F20261116%2F03161766.pdf) | Coles: a cyber security incident in its IT environment. At that point it had found no evidence that customer, staff or supplier data was compromised |
+| [Reading the wave](reading-the-wave.md) | Barracuda |
+
+Logos and names belong to their owners. They are used only to identify who was hit, and nobody shown endorses this bootcamp. Where we had no freely licensed logo, or only an old one, the picture shows the name in plain text.
+
 ## The numbers behind the theme
 
 Mostly from Mandiant's [M-Trends 2026](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026), Mandiant's own figures for 2025, plus what front-line responders report (marked with their source):
@@ -36,6 +53,7 @@ Mostly from Mandiant's [M-Trends 2026](https://cloud.google.com/blog/topics/thre
 | From public fix to working attack | In a test on 52 known Chrome flaws, the best AI model built a working attack from the published fix in 43 (83%). Preliminary results, with Chrome's outer sandbox switched off ([ExploitBench PLUS](https://exploitbench.ai/plus/), 21 Dec 2026) | Step 15 (a published patch starts the clock: patch the exposed systems first) |
 | Old ways in, much faster | The same responders say attackers aren't doing anything new: they get in the same ways, and many attacks stop at finding a way in and stealing credentials | Milestone 1 and steps 15 to 17 (the basics, passwords and the directory), step 29 (account takeover) |
 | AI agents in real attacks | Since October 2026 Canada's Cyber Centre has seen a significant increase in attackers using AI agents, against its government and worldwide; it judges agentic AI will almost certainly lower the barrier to attack ([National Cyber Threat Assessment 2027-2028](https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2027-2028)) | Steps 9 to 14 (Sentinel), step 22 (behaviour rules), [the adversary](the-adversary.md) |
+| Speed of an AI-run break-in | In one cloud campaign, attackers using agent tools went from the first stolen account to deep access in about four hours, and once in 15 minutes ([Google and Mandiant, 30 Oct 2026](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks)) | Steps 12 and 31 (Sentinel's sweep and night shift), step 21 (cloud identities) |
 | Reports to a regulator | The UK's ICO received 3,270 cyber incident reports in the months to September 2026, 49 short of its record for a full year (2023); its director of cyber called it "a wake-up call" ([BBC News, 18 Dec 2026](https://www.bbc.com/news/articles/cm879zv1v791o)) | Step 32 (notifications ready before you need them) |
 | One attacker, many agents | One attacker's ARTEX log: 166 short instructions drove more than 120,000 actions, day and night; Horizon3's CEO says work that took a skilled hacker days or weeks now takes hours ([BBC News, 18 Dec 2026](https://www.bbc.com/news/articles/cm879zv1v791o)) | Steps 12 and 31 (Sentinel's sweep), step 22 (behaviour rules) |
 | After the breach, the customers | Stolen data flows into criminal networks, so customers face targeted scams and fraud for months and years ([BBC News, 18 Dec 2026](https://www.bbc.com/news/articles/cm879zv1v791o)) | Milestone 6 (account takeover, mules, scam warnings) |
@@ -58,6 +76,21 @@ Three open-source frameworks give anyone an autonomous attacker: point one at a 
 
 ## The December 2026 Australian wave
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/wakeup-dark.png">
+    <img alt="A wake-up call for the world: the December 2026 wave of cyberattacks hit a whole country at once, and cheap AI attack tools make it a global problem; this bootcamp is the answer, where you build the AI defender." src="../assets/wakeup-light.png">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/cE_jHTbnsHM">
+    <img src="https://img.youtube.com/vi/cE_jHTbnsHM/maxresdefault.jpg" alt="Watch on YouTube: A wake-up call for the world — the December 2026 AI cyberattack wave" width="720">
+  </a>
+  <br>
+  <em>📺 <strong>The wake-up call</strong>, the December 2026 wave in 32 seconds (<a href="https://youtu.be/cE_jHTbnsHM">watch on YouTube</a>).</em>
+</p>
+
 Through November and December 2026 more than twenty Australian organisations — supermarkets, banks, a fertility clinic, hospitals and federal and state departments — reported data theft or disruption in overlapping incidents affecting millions of people ([2026 Australian cyberattacks](https://en.wikipedia.org/wiki/2026_Australian_cyberattacks); some reporting puts the count higher). No group has been attributed, and as of 10 December the Prime Minister saw no sign of a foreign state. What makes it a bootcamp case is the government's own read of **why** it scaled: the Australian Signals Directorate warned that attackers increasingly use AI tools to find flaws and break into networks within minutes, and Cyber Security Minister Tony Burke named the ARTEX platform as an example of how criminal groups scale intrusions. Per-victim AI involvement is not individually proven, so treat each detail as a cited, developing claim and attribute every figure to the right company — the discipline you practise in step 32.
 
 | Victim | What was reported | Where you build the defence |
@@ -70,7 +103,7 @@ Through November and December 2026 more than twenty Australian organisations —
 | Attorney-General's Dept | Personal data on about 2,500 family-dispute practitioners exposed; the register was taken offline | Step 32 (contain and notify) |
 | Qld Justice Dept | A phishing attack exposed about 11,200 documents, including closed- and children's-court judgements | Milestone 1; social engineering |
 | Kmart (Wesfarmers) | Customer records (names, emails, order numbers, items) accessed through marketing platform Yotpo; no passwords, addresses or payment details; Yotpo aware 10 Dec, contained 14 Dec | Steps 13 and 21 (third-party risk) |
-| Aldi, Coles | Smaller incidents, each said to expose no customer data (internal and supplier systems); listed to show the scale | Steps 13 and 21 |
+| Aldi, Coles | Smaller incidents, neither reported to have exposed customer data. Coles [announced its own on 16 November](https://www.colesgroup.com.au/DownloadFile.axd?file=%2FReport%2FComNews%2F20261116%2F03161766.pdf), before the December wave; listed to show the scale | Steps 13 and 21 |
 | Dept of Home Affairs | Took some non-core portals and online forms offline as a precaution while investigating | Step 32 (contain and communicate) |
 | Hospitals (Cabrini, Albury Wodonga) | A ransomware group claims to hold records; Cabrini's own investigation found no patient records affected | Milestone 4; step 32 |
 

@@ -1,15 +1,85 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-    <img alt="AI vs. AI: Hands-On Ethical Hacking and Cyber Defense Against ARTEX-Class Attackers" src="assets/hero-light.png">
-  </picture>
+  <img alt="AI vs. AI in the Hackpocalypse: Hands-On Ethical Hacking and Cyber Defense. A teal AI face and a red AI face stare each other down above a city at night, while a person sits at the screens between them." src="assets/hero.jpg">
 </p>
 
-# AI vs. AI: Hands-On Ethical Hacking and Cyber Defense Against ARTEX-Class Attackers
+# AI vs. AI in the Hackpocalypse: Hands-On Ethical Hacking and Cyber Defense
 
-**Only AI can defend against AI.**
+**Against ARTEX-class attackers, only AI can defend against AI.** Is that really true? Here you build an AI defender, attack it with your own AI attacker in a sealed lab, and measure where it beats plain rules and where it doesn't.
 
-*A Panaversity bootcamp (course code FDE-561), the hands-on companion to [The AI Agent Factory](https://agentfactory.panaversity.org/) for networking and cyber security. It stands alone: you need no other bootcamp first. It prepares you for **PCCD-F**, Panaversity Certified Cyber Defender: Foundations, and through it for Cisco's **CCNA** and CompTIA's **SecAI+**.*
+**In short:** 37 steps, with 7 build milestones and 3 exam steps. Networking is taught from zero. Prepares you for PCCD-F, Cisco CCNA and CompTIA SecAI+.
+
+**Go straight to the course:** [Start with Step 00](step-00-ready-scoped-and-sworn/) · [At a glance](#at-a-glance) · [What you build](#what-you-build) · [Who it is for](#who-it-is-for) · [Roadmap](#roadmap)
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=cAlZ1wzpif8">
+    <img src="https://img.youtube.com/vi/cAlZ1wzpif8/maxresdefault.jpg" alt="Watch on YouTube: The AI Hackpocalypse Explained, a video by MARK&amp;AI" width="720">
+  </a>
+  <br>
+  <em>📺 <strong>Start here: the AI hackpocalypse explained</strong>, by the YouTube channel MARK&amp;AI (<a href="https://www.youtube.com/watch?v=cAlZ1wzpif8">watch on YouTube</a>). The claims in it are the channel's own; ours are sourced below.</em>
+</p>
+
+## The danger: the hackpocalypse
+
+Picture an ordinary morning. Your card is refused at the shop. Your bank's app won't open. The supermarket shelves are half empty. The airport is checking passengers in by hand, and the website that pays your benefits is down. Nobody can tell you when any of it will be back.
+
+Each of these has already happened somewhere:
+
+- **Banks:** at least 34 banks in Bangladesh suspended or limited online banking in December 2026, after attacks that the central bank's initial assessment says were powered by AI ([The Daily Star](https://www.thedailystar.net/news/crime-justice/news/ai-driven-cyberattacks-pound-digital-banking-4367506)).
+- **Savings:** in Pakistan, the Bank of Khyber reported about PKR 160 million taken in an AI-driven attack ([Times of Islamabad](https://timesofislamabad.com/18-12-2026/bank-of-khyber-hit-by-ai-driven-cyberattack-over-160-million-rupees-stolen/)).
+- **Shops:** in Australia, attacks hit more than twenty big organisations within weeks, and supermarket shelves were left empty. The minister for cyber security linked AI-powered tools to two of them, Woolworths and Australia Post ([press conference](https://minister.homeaffairs.gov.au/TonyBurke/Pages/press-conference-17122026.aspx)). AI use hasn't been shown in every case ([more](docs/real-cases.md#the-december-2026-australian-wave)).
+- **Airports:** in September 2025, ransomware at one software supplier disrupted check-in at airports across Europe ([Al Jazeera](https://www.aljazeera.com/news/2025/9/22/cyberattack-on-european-airports-caused-by-ransomware-eu-finds)). No AI was reported in that one.
+- **Benefits:** Kansas took its unemployment system offline in December 2026, after an attack its own investigation confirmed used AI ([Kansas Department of Labor](https://content.govdelivery.com/accounts/KSOG/bulletins/4368105)).
+- **Governments:** Canada lost about 125,000 documents from its export permit system to attackers who appeared to use AI tools ([SecurityWeek](https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/)).
+
+People have started to call this the **hackpocalypse**: hack plus apocalypse, the fear that AI hacking will bring modern life to a halt. These are some of the organisations and countries already hit.
+
+<p align="center">
+  <a href="docs/real-cases.md#who-was-hit-the-two-pictures">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/hit-orgs-dark.png">
+      <img alt="Well-known names, hit in 2026: 40 organisations hit by cyberattacks this year, from Woolworths, Sainsbury's and IKEA to Standard Chartered, Ryanair, Orlen and Hugging Face. Nine carry a mark showing that AI use was reported." src="assets/hit-orgs-light.png">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="docs/real-cases.md#who-was-hit-the-two-pictures">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/hit-countries-dark.png">
+      <img alt="26 countries, hit in 2026: the flags of countries where an attack on an organisation was confirmed or reported this year, from Australia, the United States and the United Kingdom to Pakistan, Bangladesh, India, Japan and Kenya." src="assets/hit-countries-light.png">
+    </picture>
+  </a>
+</p>
+
+## What is going on?
+
+Every name in the first picture is an organisation hit by a cyberattack in 2026, directly or through a company it relies on. Every flag in the second is a country where it happened. No kind of organisation looks safe.
+
+**Why now?** A big part of the answer is a new kind of tool. In July 2026 a developer put a program called **ARTEX** online for free, to help companies find their own weak spots. It turns an AI chatbot into a hacker that keeps working by itself. Criminals downloaded it too. Its author took it offline in October, but copies had already spread.
+
+<p align="center">
+  <a href="https://youtu.be/e9aHS76XumM">
+    <img src="https://img.youtube.com/vi/e9aHS76XumM/maxresdefault.jpg" alt="Watch on YouTube: How ARTEX works, the autonomous AI attack framework explained" width="480">
+  </a>
+  <br>
+  <em>📺 <strong>How ARTEX works, and how you defend against it</strong> (<a href="https://youtu.be/e9aHS76XumM">watch on YouTube</a>) · more in <a href="docs/the-adversary.md">the adversary</a>.</em>
+</p>
+
+**What makes it so hard to stop?** It isn't cleverer than a good human hacker. It is faster, and it never gets tired. In one case a criminal typed only 166 short instructions. The AI agents then carried out more than 120,000 actions, day and night, and stole private data from a university in Japan.
+
+**Is it always AI?** No. Some of these attacks were ordinary ones, done by people. That is why only some names in the first picture carry a red AI mark.
+
+**What does it mean for you?** When a company loses your data, you are the one who gets the scam calls. You can protect yourself and your family in an evening: [Get ready at home](docs/get-ready-at-home.md).
+
+**Is the world ending?** No. Security veterans who [spoke to the BBC](https://www.bbc.com/future/article/20261209-the-ai-hackpocalypse-is-coming-heres-how-to-get-ready) expect it to get worse before it gets better, with disruptions that come and go like big storms. In the long run they expect the defenders to win. For now there aren't enough of them, and that is the gap this bootcamp trains you to fill.
+
+**Can it be stopped?** Often, yes. AI attackers mostly use old tricks at a new speed, so the basics still work: updates, a second sign-in step, limited access and good monitoring. The hard part is watching day and night at the speed of a machine. An AI defender, with a person in charge, can help, and in this bootcamp **you build one**.
+
+*The facts about ARTEX and the 166 instructions are from [Joe Tidy's report for BBC News, 18 December 2026](https://www.bbc.com/news/articles/cm879zv1v791o), which also inspired this introduction. The "hackpocalypse" views are from [Thomas Germain's article for the BBC, 10 December 2026](https://www.bbc.com/future/article/20261209-the-ai-hackpocalypse-is-coming-heres-how-to-get-ready). For more, see the [real cases](docs/real-cases.md) and [the adversary](docs/the-adversary.md).*
+
+## The answer: build your own AI defender
+
+*A Panaversity bootcamp (course code FDE-561), the hands-on companion to [The AI Agent Factory](https://agentfactory.panaversity.org/) for networking and cyber security. It stands alone: you need no other bootcamp first.*
 
 **Defend yourself and your country, and build a career doing it.** Build your own AI-powered security operations center ([SOC](docs/the-soc.md)), then test it with your own AI red team, all in your own sealed lab:
 
@@ -17,41 +87,17 @@
 - 🔴 **Raider**, your safe practice attacker, the red team, so your drills are truly AI against AI.
 - 🧑‍💻 **You**, on both sides: the person who approves every change and stays in charge.
 
-| At a glance | |
+## At a glance
+
+| | |
 | --- | --- |
 | **How you learn** | Find the weakness, test it, fix it, prove the fix, detect the next one |
-| **Size** | 37 steps, 7 milestones and 3 exam steps, 7 recorded defences |
-| **Prepares you for** | Panaversity PCCD-F, Cisco CCNA and CompTIA SecAI+ |
+| **Size** | 37 steps: Step 00, 33 build steps in 7 milestones, and 3 exam steps. 7 recorded defences |
+| **Prepares you for** | PCCD-F (Panaversity Certified Cyber Defender: Foundations), and through it Cisco's CCNA and CompTIA's SecAI+ |
 | **Who can join** | Anyone who can read simple code and knows what an IP address is. Networking is taught from zero |
 | **What you need** | A laptop with 16 GB of memory (the target minimum, still being tested on Windows and Intel Macs), free security tools and an AI coding agent: OpenCode (can be free), Claude Code (needs a paid Claude plan, Pro or above), or both |
 | **Pace** | On your own, or in a class: 26 sessions over two quarters for beginners, 15 for people with experience |
 | **Start** | [Open Step 00](step-00-ready-scoped-and-sworn/) |
-
-> [!IMPORTANT]
-> **A whole country, at once.** In the last weeks of 2026 a wave of cyberattacks hit more than twenty of Australia's biggest organisations: supermarkets left with empty shelves and online orders frozen into 2027, a major bank's app knocked offline, a fertility clinic, hospitals, and federal and state departments breached, the personal data of millions exposed ([real cases](docs/real-cases.md#the-december-2026-australian-wave)). The same two-month surge hit the United States, France and Germany. Officials and analysts blamed no single state and pointed to widely available AI attack tools, which put the power of a skilled team in anyone's hands. That doesn't make every attack in the wave an AI attack: AI use hasn't been shown in each case, and no one has established a single coordinated campaign. Closer to home, the Bank of Khyber in Pakistan reported about PKR 160 million taken in an AI-driven attack ([Times of Islamabad](https://timesofislamabad.com/18-12-2026/bank-of-khyber-hit-by-ai-driven-cyberattack-over-160-million-rupees-stolen/)), Bangladesh's central bank named 14 financial institutions as targets of a coordinated attack that, in its initial assessment, was powered by AI, though one of the banks named denies being attacked ([The Daily Star](https://www.thedailystar.net/news/crime-justice/news/ai-driven-cyberattacks-pound-digital-banking-4367506)), and a year earlier Anthropic found attackers using Claude Code for 80 to 90 percent of an espionage campaign, advising defenders to apply AI in return ([Anthropic](https://www.anthropic.com/news/disrupting-AI-espionage)). **AI that scans, guesses passwords, writes lures and moves money runs faster than any team of people can watch**. This bootcamp's thesis is that only defenders who work with AI can keep up. It is a thesis you test, not a promise: in step 22 you measure where your AI defender beats plain rules and where it doesn't.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/wakeup-dark.png">
-    <img alt="A wake-up call for the world: the December 2026 wave of cyberattacks hit a whole country at once, and cheap AI attack tools make it a global problem; this bootcamp is the answer, where you build the AI defender." src="assets/wakeup-light.png">
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://youtu.be/cE_jHTbnsHM">
-    <img src="https://img.youtube.com/vi/cE_jHTbnsHM/maxresdefault.jpg" alt="Watch on YouTube: A wake-up call for the world — the December 2026 AI cyberattack wave" width="720">
-  </a>
-  <br>
-  <em>📺 <strong>The wake-up call</strong> — the December 2026 wave in 32 seconds (<a href="https://youtu.be/cE_jHTbnsHM">watch on YouTube</a>).</em>
-</p>
-
-<p align="center">
-  <a href="https://youtu.be/e9aHS76XumM">
-    <img src="https://img.youtube.com/vi/e9aHS76XumM/maxresdefault.jpg" alt="Watch on YouTube: How ARTEX works — the autonomous AI attack framework explained" width="720">
-  </a>
-  <br>
-  <em>📺 <strong>How ARTEX works</strong> — the two graphs, the planner-and-worker loop, and the Barracuda chain, ending on how you defend it (<a href="https://youtu.be/e9aHS76XumM">watch on YouTube</a>) · more in <a href="docs/the-adversary.md">the adversary</a>.</em>
-</p>
 
 > [!CAUTION]
 > **Ethical hacking means your own lab, and nothing else.** Every attack in this bootcamp is aimed only at the practice bank you run on your own laptop. You sign [ETHICS.md](ETHICS.md) in Step 00, every step's targets are listed in [SCOPE.md](SCOPE.md), a scope-guard hook blocks any command Claude Code aims anywhere else (in OpenCode, you check each target yourself), and the lab network itself has no route out. No denial-of-service, no real phishing, no real people's data. **Breaking a rail fails the bootcamp.** Attacking a system you don't own, or don't have written permission to test, is a crime in most countries, including under Pakistan's Prevention of Electronic Crimes Act 2016. [Safety and scope](docs/safety-and-scope.md) explains every rail.
@@ -111,7 +157,7 @@ These are attacks where AI did real work and the attacker got something: money, 
 
 **Why speed decides it.** Mandiant's [M-Trends 2026](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026) puts the mean time to exploit a vulnerability at about **7 days before** a patch exists. It also found the time from a break-in to the hand-off to a second criminal group fell from more than 8 hours in 2022 to **22 seconds** in 2025. No person on call answers in 22 seconds. That is the case for Sentinel watching 24/7, with people approving what it does. Mandiant also says 2025 was not the year breaches came directly from AI: most still began with basic human and system failures. So the bootcamp teaches the basics first. The BBC reports a global surge of attacks since November 2026, driven mostly by ARTEX and dozens of copycat Agentic Offensive Frameworks: one attacker's log shows 166 short instructions turned into more than 120,000 actions ([BBC News, 18 Dec 2026](https://www.bbc.com/news/articles/cm879zv1v791o)). The advice hasn't changed (patch, multi-factor sign-in, least access, watch for unusual automated behaviour); what has changed is how fast you must do it. Microsoft's Satya Nadella calls this a new "physics of cyber": AI can find a software flaw faster than security teams build and ship the fix, so the window between a flaw being found and used keeps shrinking ([Microsoft, 27 July 2026](https://blogs.microsoft.com/blog/2026/07/27/rethinking-security-for-the-age-of-ai/)). By December the warnings had grown sharper: Microsoft's president, Brad Smith, told Fox News' *Sunday Briefing* (13 December 2026) that an AI-related cyber incident could disrupt US food, water or power within 60 days, and that AI "is now being weaponized" ([Business Insider, Dec 2026](https://businessinsider.jp/article/2612-microsoft-brad-smith-cybersecurity-perfect-storm)). Treat that as one leader's on-air warning rather than a forecast to bank on, but note who is saying it, and how fast they expect things to move. Name the shift precisely, though: this is not the start of "cyber warfare" — most of what is confirmed is crime, not states — but the moment attack became cheap, fast and scalable while defence lagged behind. Closing that gap is what you do here.
 
-[Real cases](docs/real-cases.md) has all twelve cases, what each one teaches, and the ones left out on purpose.
+[Real cases](docs/real-cases.md) has every case, what each one teaches, and the ones left out on purpose.
 
 ## The practice network: a whole bank on your laptop
 
@@ -442,7 +488,7 @@ Pick the route that fits your goal:
 | 5 | [Build Serverless Ambient AI Workers (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ambient-ai-workers) | Founders after the Academy, or builders after bootcamp 3 and the book's Labs 33 and 34 | Make the worker ambient: standing duties, its own identity, browser and computer, any model | PCSF-F (Domain 9) |
 | 6 | [Build Composable AI Workers (The AI-Native Founders Academy Part III)](https://github.com/panaversity/learn-composable-ai-workers) | Graduates of the Academy Part II | Take the worker apart into bricks with contracts, run it on any runtime, connect it to anyone | PCSF-P |
 | 7 | [Build Physical AI Workers Ready for the Model Hardware Standard (The AI-Native Founders Academy Part IV)](https://github.com/panaversity/learn-physical-ai) | Graduates of the Academy Part III | Give the worker a body: sensors and actuators behind three checks, ready for MHS | PCPAI-F |
-| 8 | **AI vs. AI: Hands-On Ethical Hacking and Cyber Defense Against ARTEX-Class Attackers** (you are here) | Anyone who passes its Step 00; no other bootcamp required | Build and run a company network with AI, attack it only in your own lab, defend it, and build Sentinel, a security AI Worker that runs 24/7 | PCCD-F, then CCNA and SecAI+ |
+| 8 | **AI vs. AI in the Hackpocalypse: Hands-On Ethical Hacking and Cyber Defense** (you are here) | Anyone who passes its Step 00; no other bootcamp required | Build and run a company network with AI, attack it only in your own lab, defend it, and build Sentinel, a security AI Worker that runs 24/7 | PCCD-F, then CCNA and SecAI+ |
 
 The book's [Practise in a bootcamp](https://agentfactory.panaversity.org/how-to-use-this-book/#practise-in-a-bootcamp) says which one fits you.
 

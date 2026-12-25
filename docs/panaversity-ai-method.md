@@ -20,6 +20,8 @@ Before you paste a prompt, read the step's summary and Valmora's ask, and write 
 
 Once, in Step 00: fork and clone with GitHub Desktop, open your fork's folder in Claude Code or OpenCode ([how](working-with-your-agent.md)), and test the five rails ([safety and scope](safety-and-scope.md)). Every step: a new thread, the lab started with `lab/up.sh`, and `lab/status.sh` green before you begin.
 
+**Work on your own computer, not in a cloud session.** For other work, the cloud suits jobs that can run on their own in the background. Here you want close control, and the rails protect you only when your agent runs locally, on your fork's folder ([why](safety-and-scope.md)).
+
 ## Step 3: Write the four-part brief
 
 A good brief has four parts: **the goal** (what done looks like), **the context** (the files, the lab, what earlier steps built), **the limits** (the rails, the scope, what must not change) and **the evidence** you want back (a test, a capture, a replay, a file and line). Each step's prompts are written this way. Read one before you paste it, and add what only you know. Spend your words on what the files can't tell your agent: who will use the result, what to show as proof and what to leave out. When something is wrong, offer your theory as a theory: "I suspect the firewall rule. Test that against at least one other explanation before you change anything, and show me the evidence that proves the cause."

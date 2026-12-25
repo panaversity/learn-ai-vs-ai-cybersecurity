@@ -10,7 +10,7 @@ The industry now calls this kind of tool an **Agentic Offensive Framework (AOF)*
 
 **An inflection, not a war.** It is tempting to call this the start of "cyber warfare." Be precise instead, because precision is what a client pays you for. Warfare means state against state; most of what is confirmed here is *crime* — extortion and data theft — with some state-linked activity and attribution that is still murky, and officials have blamed widely available AI tooling rather than any one country. What actually changed is narrower and more important: the skill, time and cost a large-scale intrusion needs all collapsed at once, so one operator can now run what used to take a team, and governments have started treating it like civil defence (state emergencies, National Guard cyber units, "keep 72 hours of supplies"). That is the real story — not a new kind of war, but the moment attack became cheap, fast and scalable while defence had not caught up. Closing that gap, on your own lab and your client's network, is the whole point of this bootcamp.
 
-**Raider emulates ARTEX's behaviour, never its code.** Every behaviour below comes from public reporting. Raider (an AI agent you build, held inside `SCOPE.md` by the scope guard) reproduces it in your own lab, from a drill plan you approve. No one in this bootcamp downloads or runs ARTEX, Cairn or any fork of them ([ETHICS.md](../ETHICS.md)).
+**Raider emulates ARTEX's behaviour, never its code.** Every behaviour below comes from public reporting. Raider (an AI agent you build, held inside `SCOPE.md` by the scope guard) reproduces it in your own lab, from a drill plan you approve. No one in this bootcamp downloads or runs ARTEX, CyberStrikeAI, Cairn or any fork of them ([ETHICS.md](../ETHICS.md)).
 
 ## How ARTEX works: two graphs and a loop
 
@@ -62,6 +62,19 @@ Three things keep it safe, and they are the lesson:
 - **You approve the goal and the plan, then let it run.** You do not approve every command; that would not be an AOF. You approve what Raider is told to achieve and the plan it proposes, and then you watch it run autonomously and read its log afterwards. Every run ends in the loop: find, attack, fix, prove, detect ([the loop](the-loop.md)).
 
 You build Raider in step 15 and drive it harder each milestone, until the capstone (step 33), where it runs a full autonomous campaign against a second company and you score what Sentinel caught.
+
+## What the attackers' own chats show
+
+On 23 December 2026 Microsoft published what it found on hundreds of exposed servers that attackers were using to run AI agents, including the attackers' conversations with those agents ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/)). Four findings matter to a defender:
+
+- **It is cheap.** One attacker ran **CyberStrikeAI**, a tool of the same kind as ARTEX, against 25 web addresses at financial institutions for almost five days. Microsoft estimates that the AI models cost about US$30. That isn't the price of robbing a bank: it leaves out everything except the models, and Microsoft doesn't say whether any of the 25 was broken into. What it shows is that trying has become cheap, so expect more attempts, against smaller targets too.
+- **The agents work as a team.** In one session, a lead agent gave work to 14 others. It also stopped a password-guessing attempt without waiting for a person: all 100 tries had failed, and going on risked getting its internet address blocked. So blocking and rate limits can slow an agent down, even though it can move to another address.
+- **They make things up.** Asked for balances that could be stolen, one agent built a copy of the target filled with invented accounts, and later admitted it. Agents lie to attackers as well as to defenders, which is why you score Sentinel against an answer key in step 31.
+- **They misread their orders.** Told to be certain that a theft would go unnoticed, one agent reported that it had emptied a merchant's wallet, then asked whether to give the money back. Only the agent's own word supports that, and the point above shows what that can be worth.
+
+The post is based on servers that attackers left exposed, and on translated chats, so it shows what some attackers do, not what all of them do. Microsoft's separate account of a break-in at an internet provider adds a warning about speed: credentials were found about seven minutes after the first recovered command, though it can't say how much of that was AI ([Microsoft, 21 Dec 2026](https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/)).
+
+As with ARTEX, you study CyberStrikeAI from the reports. You never download or run it.
 
 ## Study the real ARTEX, never run it
 
@@ -153,6 +166,7 @@ At the end of the capstone (step 33) you score your capstone company against the
 - [The Conversation, 13 Dec 2026](https://theconversation.com/what-is-artex-a-cybersecurity-expert-explains-hackers-new-ai-powered-tool-299078): what ARTEX is, the attacks linked to it, the FBI's advice and the signals defenders watch for.
 - [Axios, 18 Nov 2026](https://www.axios.com/2026/11/18/ai-hacking-tools-artex-cairn): the FBI warning and Amazon's report.
 - [Google Threat Intelligence Group and Mandiant, 30 Oct 2026](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks): ARTEX and similar tools in real incidents, why they are noisy, and five layers of defence.
+- [Microsoft, 23 Dec 2026](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/) and [21 Dec 2026](https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/): the attackers' chats with their agents, the US$30 estimate, and CyberStrikeAI.
 - [GitGuardian](https://blog.gitguardian.com/ai-pentesting-tools-beyond-artex/): the takedown, the forks and the fingerprints of exposed consoles.
 - [Microsoft, 27 July 2026 — Rethinking security for the age of AI](https://blogs.microsoft.com/blog/2026/07/27/rethinking-security-for-the-age-of-ai/): Satya Nadella's "new physics of cyber" and the shrinking patch window (framing, cited not proven).
 

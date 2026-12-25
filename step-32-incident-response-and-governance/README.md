@@ -27,7 +27,7 @@ You run a live incident on Valmora HQ from the first alert to the last report: t
 
 ## Why this step matters
 
-Every case in this bootcamp ends with a response, and the response is where reputations are won or lost. A good one stops the harm fast, keeps evidence usable, tells the right people on time and learns without blame. Governance is the same discipline on a calendar: controls mapped to standards, risks in a register, and evidence ready before the auditor asks. Regulators judge banks on both.
+Every case in this bootcamp ends with a response, and the response is where reputations are won or lost. A good one stops the harm fast, keeps evidence usable, tells the right people on time and learns without blame. Stopping early can be right even before you know everything: in December 2026, Bank of India suspended online transfers as a precaution while it investigated an attempted attack ([real cases](../docs/real-cases.md#the-december-2026-attacks-on-indias-banks)). Governance is the same discipline on a calendar: controls mapped to standards, risks in a register, and evidence ready before the auditor asks. Regulators judge banks on both.
 
 ## What you will learn
 

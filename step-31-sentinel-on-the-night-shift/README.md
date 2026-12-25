@@ -47,7 +47,7 @@ Sentinel's night shift: per-company watch desks, the 15-minute sweep, a Workflow
 - **SOAR playbook:** an automated response (isolate, block, ticket) that runs only when approved
 - **Unsafe recommendation:** a proposed action that would cause harm if approved, such as isolating the payments server at noon
 - **Not enough evidence:** a real answer: the case stays open, nothing changes, and Sentinel asks a person for the one fact it is missing
-- **Cost per investigation:** model and platform cost divided by investigations, compared with an analyst's time
+- **Cost per investigation:** model and platform cost divided by investigations, compared with an analyst's time. The attacker has a bill too: Microsoft estimates one paid about US$30 in AI model costs for almost five days of attempts on 25 financial targets ([real cases](../docs/real-cases.md#the-numbers-behind-the-theme))
 
 ## Prerequisites
 

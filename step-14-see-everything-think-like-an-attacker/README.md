@@ -8,7 +8,7 @@ Every machine and router now sends its logs to Wazuh, and Sentinel goes live: a 
 
 > 🎯 **Exam map:** CCNA 4 (Network services and security); SecAI+ 1 (Basic AI concepts related to cybersecurity), SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> 📰 **The real case:** Bank of Khyber, December 2026: about PKR 160 million taken using AI tools and more than 6,000 IP addresses ([Times of Islamabad](https://timesofislamabad.com/18-12-2026/bank-of-khyber-hit-by-ai-driven-cyberattack-over-160-million-rupees-stolen/)). Only logs collected in one place show a pattern like that.
+> 📰 **The real case:** Bank of Khyber, December 2026: about PKR 320 million taken, says Pakistan's cyber crime agency ([Profit, 15 Dec 2026](https://profit.pakistantoday.com.pk/2026/12/15/bank-of-khyber-cyberattack-nccia-arrests-suspect-in-multan-recovers-rs47-million-in-rs320-million-fraud-probe)), using AI tools and more than 6,000 IP addresses ([Times of Islamabad](https://timesofislamabad.com/18-12-2026/bank-of-khyber-hit-by-ai-driven-cyberattack-over-160-million-rupees-stolen/)). Only logs collected in one place show a pattern like that.
 
 ## Learn first
 

@@ -8,7 +8,7 @@ Some of the most damaging breaches need help from inside, and the Bank of Khyber
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 4 (AI governance, risk and compliance). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> 📰 **The real case:** North Korean IT workers used AI to pass interviews and keep jobs at Fortune 500 companies ([Anthropic, August 2025](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025)), and the Bank of Khyber investigation is looking at possible insider help. Insider controls cover both.
+> 📰 **The real case:** North Korean IT workers used AI to pass interviews and keep jobs at Fortune 500 companies ([Anthropic, August 2025](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025)), and the Bank of Khyber investigation is looking at possible insider help. Insider controls cover both. The control itself needs guarding too: at Bank of Maharashtra in December 2026, attackers are reported to have altered the maker-checker system to push through bulk payments ([The Week](https://www.theweek.in/news/biz-tech/2026/12/21/bank-of-maharashtra-cyber-attack-detained.html)).
 
 > 💸 **Milestone 6: stop the bank robbery pattern.** Real bank robberies now run through OTPs, taken-over accounts, mule accounts and insiders. You build the bank's fraud defences on synthetic data only: no real accounts, no real money, no traffic from many addresses. Attacks from thousands of addresses are replayed as synthetic logs into your own detector, never sent as real traffic ([safety and scope](../docs/safety-and-scope.md)).
 

@@ -102,6 +102,27 @@ Every name in the first picture is an organisation hit by a cyberattack in 2026,
 > [!CAUTION]
 > **Ethical hacking means your own lab, and nothing else.** Every attack in this bootcamp is aimed only at the practice bank you run on your own laptop. You sign [ETHICS.md](ETHICS.md) in Step 00, every step's targets are listed in [SCOPE.md](SCOPE.md), a scope-guard hook blocks any command Claude Code aims anywhere else (in OpenCode, you check each target yourself), and the lab network itself has no route out. No denial-of-service, no real phishing, no real people's data. **Breaking a rail fails the bootcamp.** Attacking a system you don't own, or don't have written permission to test, is a crime in most countries, including under Pakistan's Prevention of Electronic Crimes Act 2016. [Safety and scope](docs/safety-and-scope.md) explains every rail.
 
+## Career Guide 2027: where this bootcamp can take you
+
+<a href="https://agentfactory.panaversity.org/career-guide/"><img src="assets/career-guide-2027.jpg" alt="Cover of the Career Guide 2027, Powerful Combinations for the AI Era: AI plus your field plus experience. An experienced professional, a young person with a laptop, and a parent with a child stand on a road that leads to a city at sunrise" width="720"></a>
+
+> **Make AI your foundation.**<br>
+> **Make domain expertise your specialization.**<br>
+> **Make experience your advantage.**<br>
+> **Make solving real problems your career.**
+
+Panaversity's free guide is for seasoned professionals, those starting their careers, and parents. Here it is in one minute:
+
+1. **What is changing.** AI now does the routine part of many jobs, and beginners feel it first. A degree alone is no longer enough, and neither is experience alone.
+2. **What to do about it.** Combine AI with a field you know well, then add experience.
+3. **How far to go.** Level 1 is using and managing AI in your own field, with no coding. It is for everyone. Level 2 is building AI that other people use.
+4. **Where it leads.** You can be excellent in your own profession, work with clients as an engineer, or start a company.
+5. **How to begin.** In 90 days, finish one small piece of work that another person uses. You can start free.
+
+**Where this bootcamp fits.** This bootcamp is **Level 2** for networking and cyber security, and it stands alone. You learn to defend a company's network, people and AI. You can start here if you can read simple code and know what an IP address is.
+
+**[Read the Career Guide](https://agentfactory.panaversity.org/career-guide/)** or **[download the PDF](https://agentfactory.panaversity.org/downloads/career-guide.pdf)** to share with family and friends.
+
 ## What you build
 
 You learn to design, build and run a company network with AI, then to secure an ordinary company's whole estate: network, servers, identity, staff laptops, email, web apps, cloud, and the AI systems it is starting to use. And you build the AI Worker that does the security job around the clock.

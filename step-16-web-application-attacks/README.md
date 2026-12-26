@@ -45,6 +45,7 @@ Findings for injection, broken access control and cross-site scripting on OWASP 
 - **Injection:** untrusted input changing a query or command, as in SQL injection
 - **Broken access control:** a signed-in user reaching data or actions that aren't theirs
 - **Cross-site scripting (XSS):** one user's input running as script in another user's browser
+- **Virtual patch:** a rule that blocks an attack before it reaches the flaw. It buys time while the real fix is made, but it isn't the fix, because the hole is still there
 - **Defence in depth:** fixing the code and adding a firewall rule, so one failing doesn't open the hole
 
 ## Prerequisites
@@ -141,7 +142,7 @@ For the XSS, fix it by encoding output and setting a Content-Security-Policy, no
 **8.** Add a web firewall as the second layer.
 
 ```text
-Add web application firewall rules (for example modsecurity with the OWASP Core Rule Set, or Cloudflare's managed rules for the portal's edge) that would block these attacks even if the code regressed, following my design-call order. Show me each rule blocking its attack, and confirm the code fix is still the primary control.
+Add web application firewall rules (for example modsecurity with the OWASP Core Rule Set, or Cloudflare's managed rules for the portal's edge) that would block these attacks even if the code regressed, following my design-call order. Show me each rule blocking its attack, and confirm the code fix is still the primary control. In NOTES.md, write what each rule protects while the code is still broken, and what could get past it.
 ```
 
 **9. Go further (optional, not graded).** Read a security tool written in Go. Many security tools are written in Go, including ffuf and Nuclei, and so is ARTEX, so a defender should be able to follow Go code even though you write TypeScript. You read ffuf, which you have just run. You don't build it, change it or write any Go, and you never do this with ARTEX's own code or its forks.

@@ -87,6 +87,11 @@ Every name in the first picture is an organisation hit by a cyberattack in 2026,
 - 🔴 **Raider**, your safe practice attacker, the red team, so your drills are truly AI against AI.
 - 🧑‍💻 **You**, on both sides: the person who approves every change and stays in charge.
 
+> [!IMPORTANT]
+> **Why build an attacker to learn defence?** To find out what an attacker could really do to you, says Shahar Peled, co-founder and CEO of Terra Security, you have to **"attack like one, nonstop and at machine speed"** ([Entrepreneur India, December 2026](https://india.entrepreneur.com/business-news/palo-alto-networks-to-acquire-agentic-offensive-security-firm-terra-security)).
+>
+> That is Raider's job. You approve its plan, it attacks only your own lab, and Sentinel has to keep up.
+
 ## At a glance
 
 | | |
@@ -450,8 +455,11 @@ The labs stay on free tools, but you should recognise the commercial ones.
 | Endpoint detection and response | Wazuh agent, auditd | CrowdStrike Falcon, Microsoft Defender for Endpoint, SentinelOne |
 | Firewall | nftables, OPNsense | Cisco, Palo Alto Networks, Fortinet |
 | Vulnerability scanning | nmap scripts, Nuclei (OpenVAS optional) | Tenable Nessus, Qualys |
+| Continuous AI penetration testing | Raider, a small one you build (step 15) | Terra Security, Horizon3.ai NodeZero, Pentera |
 | SOAR | the lab bridge's playbooks (Shuffle optional) | Cortex XSOAR, Splunk SOAR, Tines |
 | AI security model | Claude, or any model you choose, running Sentinel and Raider | Frontier models built for cyber defence, such as Google's [Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) and OpenAI's [GPT-6.2 Cyber](https://openai.com/index/introducing-gpt-6-2-cyber/) (both December 2026), which only vetted partners and selected customers can use |
+
+Big vendors are investing in this kind of work. In December 2026 Palo Alto Networks agreed to buy **Terra Security**, whose AI agents attack a company's own systems all the time, show which weaknesses can really be exploited, block them until they are fixed, and then test again, with people supervising and a kill switch ([press release](https://investors.paloaltonetworks.com/node/21206/pdf), [Entrepreneur India](https://india.entrepreneur.com/business-news/palo-alto-networks-to-acquire-agentic-offensive-security-firm-terra-security)). Those are the companies' own claims, and the deal hasn't closed yet. You build a small version of the same ideas in steps 15 to 18, and aim it only at your own lab.
 
 Models like these will keep changing. What doesn't change is what you build around them: the scope rules, the approvals, the audit trail and the tests. Sentinel is built so that you can swap the model and run the same benchmark again (step 22).
 

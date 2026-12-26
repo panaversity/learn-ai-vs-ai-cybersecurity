@@ -182,15 +182,21 @@ Rerun the check for each finding and mark it closed or still open in the report,
 Write disclosure-letter.md: a template letter reporting a hypothetical flaw found in a system Valmora doesn't own, to its owner and to the national CERT (PKCERT in Pakistan, or the learner's own). Include what to say, what not to say, and how long to wait. Make clear it is a template and is sent to no one.
 ```
 
-**8. AI-closed check.** Given one finding's evidence, write its executive-summary line and its business-impact sentence yourself, with AI closed, then compare. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**8. Go further (optional, not graded).** Test again after every change. A fix can come undone when somebody changes a firewall rule or rebuilds a server, and a yearly test won't notice. So big companies are starting to test all the time. You do the same in your lab, on demand.
 
-**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+```text
+Build a retest that I can run again after every lab change. In raider/retest/, keep a list of the findings I have closed in steps 13 to 17, each with the exact check that proved it closed. This is not a new attack: Raider runs only the checks on that list, plans nothing and tries nothing else. Every check goes through the one function in raider/ that starts tools, with its scope check, limits and stop switch. If a check needs a tool that function doesn't allow, put the finding on a retest-by-hand list; don't add the tool. One command runs the whole list and gives each finding one of three results: still closed, reopened, or couldn't check. A check that failed to run is never still closed. Write a drill plan in NOTES.md with every command and wait for my approval; a new or changed check needs my approval again. Then prove that it works: with my approval, undo one fix in the lab, run the list and show me that finding reopened, put the fix back, and show me it closed. I start every run myself; don't schedule it and don't put it in GitHub's CI, which can't reach my lab.
+```
+
+**9. AI-closed check.** Given one finding's evidence, write its executive-summary line and its business-impact sentence yourself, with AI closed, then compare. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+
+**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-18-write-it-up. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-18-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-18-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Done today when
 

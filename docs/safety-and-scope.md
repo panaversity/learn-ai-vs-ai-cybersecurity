@@ -14,7 +14,7 @@ This bootcamp teaches you to attack, so it is built so that you can't attack the
 
 **Claude's own safety checks** are separate from these rails. They sometimes flag allowed lab work and switch you to an older model ([what to do](when-claude-switches-models.md)). Changing model or agent never changes the rails, and another agent needs them in place and tested first. [OpenCode](set-up-opencode.md) is an equal partner to Claude Code, and the one we recommend for the security work ([why](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)), and you [set its limits and test them](set-up-opencode.md#4-put-your-own-limits-on-opencode) before any lab work. The scope guard (rail 1) works only in Claude Code: in OpenCode, you check every target against SCOPE.md before you approve.
 
-**The emergency stop.** `lab/down.sh` stops the whole lab in seconds. You time it in Step 00. Ask your agent to run it whenever anything looks wrong; from step 14 it also tells Sentinel's lab bridge to stop taking actions.
+**The emergency stop.** `lab/down.sh` stops the whole lab in seconds. You time it in Step 00. Ask your agent to run it whenever anything looks wrong; from step 14 it also tells Sentinel's lab bridge to stop taking actions. Raider also gets its own stop switch in step 15, for when you want to stop the attacker and keep the rest of the lab running.
 
 ## What SCOPE.md allows
 

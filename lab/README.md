@@ -1,6 +1,6 @@
 # lab: Valmora HQ, the practice bank
 
-The bootcamp's lab, ready-made: the devices and the cables of a small bank on your own computer, sealed so it can't reach anything else. You give it its addresses, switching, routing, services and security in Milestone 1, start its servers in step 13 and its security monitoring in step 14. [The practice network](../docs/the-practice-network.md) explains the topology, the addresses and the seal.
+The bootcamp's lab, ready-made: the devices and the cables of a small bank on your own computer, sealed so it can't reach anything else. You give it its addresses, switching, routing, services and security in Milestone 1, start its servers in step 3 and its security monitoring in step 14. [The practice network](../docs/the-practice-network.md) explains the topology, the addresses and the seal.
 
 > [!WARNING]
 > **Status: tested end to end on an Apple Silicon Mac on 20 December 2026.** This exact lab started cleanly, the network seal held (Kali could not reach the internet), a scan flowed from nmap through Suricata to Wazuh, the scope-guard tests passed 18 of 18, and the emergency stop worked. Still to validate before the first cohort: a Windows laptop (WSL2), an Intel Mac, and the minimum-memory target. Report anything that fails in an issue.
@@ -8,7 +8,7 @@ The bootcamp's lab, ready-made: the devices and the cables of a small bank on yo
 | File | What it does | Who changes it |
 | --- | --- | --- |
 | `valmora.clab.yml` | The devices and cables (containerlab) | You add devices in steps 3 and 7, reviewed and committed |
-| `up.sh` | Starts the lab (`--servers` in step 1 and from step 13, `--soc` from step 14, `--with <group>` for a step's tools), or restarts one device and keeps its cables (`--restart <device>`) | Nobody |
+| `up.sh` | Starts the lab (`--servers` in step 1 and from step 3, `--soc` from step 14, `--with <group>` for a step's tools), or restarts one device and keeps its cables (`--restart <device>`) | Nobody |
 | `step-01-setup.sh` | Temporary addresses, DNS and HTTPS for step 1, because the lab starts blank. Never saved | Nobody |
 | `down.sh` | **The emergency stop**: everything down in seconds | Nobody |
 | `status.sh` | What is running, memory, and a warning if anything publishes a port | Nobody |

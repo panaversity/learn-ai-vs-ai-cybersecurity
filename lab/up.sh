@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Start Valmora HQ. Usage: lab/up.sh [--servers] [--soc] [--with <group>]...   or   lab/up.sh --restart <device>
 #   (no flag)   the network: routers, switch, desktops, the edge and Kali
-#   --servers   also dc1, files, web, mail and juice (in step 1, for its web page, and from step 13)
+#   --servers   also dc1, files, web, mail and juice (in step 1, for its web page, and from step 3)
 #   --soc       also Wazuh on the SOC network (from step 14; needs about 4 GB more memory)
 #   --with G    also a tool group, used only in the steps that need it (see lab/tools/run.sh):
 #               netbox, batfish, ids, phish, bloodhound, ir, airt. netbox, batfish, bloodhound and airt don't need the lab running.
@@ -28,7 +28,7 @@ while [ $# -gt 0 ]; do
 done
 if [ -n "$RESTART" ]; then
   clab restart -t valmora.clab.yml --node "$RESTART"
-  [ "$RESTART" != hq-sw1 ] || docker exec clab-valmora-hq-sw1 sh /etc/switch/apply.sh
+  case "$RESTART" in hq-sw*) docker exec "clab-valmora-$RESTART" sh /etc/switch/apply.sh ;; esac
   exit 0
 fi
 # Tools on their own (lab/up.sh --with netbox), or added to a running lab, don't restart the lab.
@@ -46,12 +46,26 @@ fi
 docker network inspect valmora-soc >/dev/null 2>&1 || \
   docker network create --internal --subnet 10.67.0.0/24 valmora-soc >/dev/null
 mkdir -p ../evidence-kali secrets
-FILTER="hq-rtr,hq-sw1,hq-admin,hq-staff1,radius,br1-rtr,br1-staff1,br2-rtr,br2-staff1,br3-rtr,br3-staff1,edge,kali"
-[ "$SERVERS" = 1 ] && FILTER="$FILTER,dc1,files,web,mail,juice"
+# The devices to start come from valmora.clab.yml, by their group label, so a device you add there starts too.
+# "nodes network" and "nodes servers" list a group; "nodes none" lists the devices in neither, which would not start.
+nodes() {
+  awk -v g="$1" -v q="[\"']?" '
+    /^  links:/ { exit } /^  nodes:/ { on = 1; next } !on || /^ *#/ { next }
+    /^    [^ #][^:]*:/ { if (g == "none" && n && !ok) print n; n = $1; gsub(/[:"\r]/, "", n); ok = 0 }
+    n && $0 ~ ("group" q ": *" q "(network|servers)" q "([ ,}\r]|$)") { ok = 1 }
+    n && g != "none" && $0 ~ ("group" q ": *" q g q "([ ,}\r]|$)") { print n }
+    END { if (g == "none" && n && !ok) print n }' valmora.clab.yml | paste -sd, -
+}
+SKIPPED="$(nodes none)"
+[ -z "$SKIPPED" ] || echo "WARNING: not started, because valmora.clab.yml gives them no group label (network or servers): $SKIPPED"
+FILTER="$(nodes network)"
+[ "$SERVERS" = 1 ] && FILTER="$FILTER,$(nodes servers)"
 clab deploy -t valmora.clab.yml --reconfigure --node-filter "$FILTER"
 # Each router reads its saved configuration (lab/configs/<router>/frr.conf, mounted as /etc/frr) when it starts,
-# and vtysh "write file" saves back to the same file. The switch's saved configuration is applied here:
-docker exec clab-valmora-hq-sw1 sh /etc/switch/apply.sh 2>/dev/null || true
+# and vtysh "write file" saves back to the same file. Each switch's saved configuration (lab/configs/<switch>/apply.sh, mounted as /etc/switch) is applied here:
+for s in $(docker ps --filter "label=containerlab=valmora" --filter "label=role=switch" --format '{{.Names}}'); do
+  docker exec "$s" sh /etc/switch/apply.sh || echo "WARNING: $s: its saved configuration (apply.sh) failed"
+done
 # Every router makes its own SSH host keys. With shared keys, whoever copies one could pretend to be any router.
 for r in $(docker ps --filter "label=containerlab=valmora" --filter "label=role=router" --format '{{.Names}}'); do
   docker exec "$r" sh -c 'rm -f /etc/ssh/ssh_host_*; ssh-keygen -A >/dev/null'

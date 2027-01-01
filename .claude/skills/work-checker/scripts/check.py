@@ -35,7 +35,7 @@ SECRET_PATTERNS = [
     ("a Cloudflare API token", r"(?i)cloudflare[_-]?api[_-]?token\s*[:=]\s*['\"]?[A-Za-z0-9_-]{30,}"),
     ("a connection string with a password", r"postgres(?:ql)?://[^:\s/]+:[^@\s]{3,}@"),
     ("a Bearer token", r"(?i)bearer\s+[A-Za-z0-9._-]{30,}"),
-    ("a Wazuh or lab password", r"(?i)(?:wazuh|indexer|api|admin|samba|ldap|radius)_?pass(?:word)?\s*[:=]\s*['\"]?[^\s'\"<$]{6,}"),
+    ("a Wazuh or lab password", r"(?i)(?:wazuh|indexer|api|admin|samba|ldap|radius)_?pass(?:word)?\s*[:=]\s*['\"]?(?!%s)[^\s'\"<$]{6,}"),
     ("a NetBox token", r"(?i)netbox[_-]?token\s*[:=]\s*['\"]?[0-9a-f]{40}"),
     ("an AWS access key", r"\bAKIA[0-9A-Z]{16}\b"),
 ]
@@ -76,10 +76,16 @@ def related(step):
         if n >= start and os.path.isdir(d): out.append(d)
     return out
 
+def git_ignored(folders):
+    """Files that git ignores and doesn't track, such as the keys containerlab makes: they can't reach a commit."""
+    if not os.path.isdir(".git"): return set()
+    return {os.path.normpath(f) for f in git(["ls-files", "-z", "--others", "--ignored", "--exclude-standard", "--", *folders]).split("\0") if f}
+
 def find_secrets(folders):
-    out = []
+    out = []; ignored = git_ignored(folders)
     for folder in folders:
         for p in files_in(folder):
+            if os.path.normpath(p) in ignored: continue
             if os.path.getsize(p) > 2_000_000 or p.endswith((".pcap", ".pcapng", ".png", ".jpg")): continue
             if "/samples/" in p.replace("\\", "/") or "lab/secrets/" in p.replace("\\", "/") or p.endswith(".example"): continue
             for n, line in enumerate(read(p).splitlines(), 1):
@@ -236,6 +242,10 @@ def changed_rails(root=".", hashes=RAIL_HASHES):
             out.append(f"{f}: differs from the bootcamp's copy. The scope guard and settings are bootcamp-owned; never edit them (rails 1 and 2). If you didn't, sync your fork and check again.")
     return out
 
+def notes_late(notes, times):
+    """True if any of the step's work was committed before its NOTES.md. Times are in seconds; None means no such commit."""
+    return bool(notes and any(t and t < notes for t in times))
+
 def check_git(step):
     out = []
     if not os.path.isdir(".git"): return ["git: not a git repository here, so tracked files and history weren't checked."]
@@ -246,12 +256,17 @@ def check_git(step):
         if f.endswith((".pcap", ".pcapng")) and os.path.exists(f) and os.path.getsize(f) > 20_000_000:
             out.append(f"{f}: a capture over 20 MB is committed. Keep a short capture or a summary.")
     out += changed_rails()
-    def first(paths):
-        ts = git(["log", "--reverse", "--format=%ct", "--", *paths]).split()
+    def first(paths, *args):
+        ts = git(["log", "--reverse", "--format=%ct", *args, "--", *paths]).split()
         return int(ts[0]) if ts else None
     notes = first([os.path.join(step, "NOTES.md")])
-    code = first([p for p in related(step)[1:]] + [os.path.join(step, "evidence"), os.path.join(step, "FINDINGS.md")])
-    if code and notes and notes > code and (step_num(step) or 0) in range(1, 34):
+    times = [first([os.path.join(step, "evidence"), os.path.join(step, "FINDINGS.md")])]
+    # The shared folders also hold the bootcamp's own commits and earlier steps' work, so there only the learner's commits
+    # since the previous step's tag count (a sync of the fork is a merge, and --first-parent leaves out what it brought in).
+    before = f"step-{(step_num(step) or 0) - 1:02d}-done"
+    if related(step)[1:] and git(["rev-parse", "--verify", "--quiet", f"refs/tags/{before}"]):
+        times.append(first(related(step)[1:], "--first-parent", "--no-merges", f"{before}..HEAD"))
+    if notes_late(notes, times) and (step_num(step) or 0) in range(1, 34):
         out.append(f"{step}: work was committed before this step's NOTES.md (commit the design call first).")
     return out
 
@@ -339,6 +354,18 @@ def selftest():
         case("an unchanged rail in the fork's history is not reported", changed_rails(root, same) == [])
         w(guard, "// guard\r\n")
         case("Windows line endings are not a change", changed_rails(root, same) == [])
+        key = "-----BEGIN " + "PRIVATE KEY-----\n"
+        w(".gitignore", "lab/clab-*/\n"); w("lab/clab-valmora/ca.key", key); w("lab/left.key", key)
+        w("lab/make.sh", "printf 'WAZUH_API_PASSWORD=%s\\n' \"$A\"\n"); w("lab/real.sh", "WAZUH_API_PASSWORD=Sup3rSecret!\n")
+        c, o = run("secrets", "lab")
+        case("a key that git ignores is not reported, another one is", "clab-valmora" not in o and "lab/left.key, line 1" in o)
+        case("an empty password slot (%s) is not reported, a password is", "lab/make.sh" not in o and "lab/real.sh, line 1" in o)
+        subprocess.run(["git", "add", "-f", "lab/clab-valmora/ca.key"], cwd=root)
+        c, o = run("secrets", "lab")
+        case("an ignored key that is tracked anyway is reported", "lab/clab-valmora/ca.key, line 1" in o)
+        for f in ("lab/clab-valmora/ca.key", "lab/left.key", "lab/make.sh", "lab/real.sh", ".gitignore"): os.remove(os.path.join(root, f))
+        case("work committed after NOTES.md is not reported", not notes_late(300, [None, 400]) and not notes_late(300, [None]))
+        case("work committed before NOTES.md is reported", notes_late(300, [None, 200]) and notes_late(300, [200]))
         w(guard, "// guard\n"); w(".claude/settings.json", json.dumps(good_settings))
         g = "step-13-valmora-hq-start-map-harden"
         w(f"{g}/NOTES.md", "# Step 13 notes\n\nHours: in class 3 · at home 5 · total 8\n\n| Date | Decision | Options | Who decided | Why | Change |\n| --- | --- | --- | --- | --- | --- |\n| 2027-03-01 | patch order | two | Me | risk | new CVE |\n\n## Reflection\n\n- What I learned: how a default password becomes a finding.\n- What was hard, and how I got past it: Lynis output; I read its docs.\n- What I will learn next on my own: CIS benchmarks for Samba.\n")

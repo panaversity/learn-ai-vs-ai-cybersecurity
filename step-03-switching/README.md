@@ -118,19 +118,19 @@ I've written my design call for step 03 in the Decisions table of step-03-switch
 **3.** Add the second HQ switch to the lab and create the VLANs from your plan.
 
 ```text
-Add a second HQ switch to lab/valmora.clab.yml, linked to the first by two cables. Then create the staff, server, ATM, guest, voice and management VLANs from my step 2 plan on both switches, with access ports for each lab host in the right VLAN. Show me the Linux bridge commands and the IOS form beside them in ios/switching.txt (vlan, name, switchport mode access, switchport access vlan).
+Add a second HQ switch, hq-sw2, to lab/valmora.clab.yml, linked to hq-sw1 by two cables, and keep both cables down for now. Connect four small desktops to it, so that every zone has a device to test with: hq-staff2, hq-guest1, hq-atm1 and hq-phone1. Start the lab with lab/up.sh --servers, because the servers are a zone too. Then create the staff, server, ATM, guest, voice and management VLANs from my step 2 plan on both switches, with access ports for each lab host in the right VLAN. Show me the Linux bridge commands and the IOS form beside them in ios/switching.txt (vlan, name, switchport mode access, switchport access vlan).
 ```
 
 **4.** Trunk the switches and tag the frames. Watch the tags in a capture.
 
 ```text
-Make one link between the switches an 802.1Q trunk that allows only our VLANs, with the native VLAN from my design call. Capture on the trunk while a staff desktop pings its gateway and show me the 802.1Q tag. Write the IOS form beside it (switchport mode trunk, switchport trunk allowed vlan, switchport trunk native vlan).
+Make one link between the switches an 802.1Q trunk that allows only our VLANs, with the native VLAN from my design call. Capture on the trunk while hq-staff1 pings hq-staff2 on the other switch, and show me the 802.1Q tag. Write the IOS form beside it (switchport mode trunk, switchport trunk allowed vlan, switchport trunk native vlan).
 ```
 
 **5.** Turn on spanning tree with your chosen root, then make a loop on purpose.
 
 ```text
-Turn on spanning tree (Rapid STP) on both switches with the root and backup root from my design call. Then make a loop by bringing up the second cable without bundling it, and show me which port spanning tree blocks and why, from the bridge IDs and path costs. Add PortFast-style edge settings and BPDU guard on access ports, and the IOS form beside each.
+Turn on spanning tree on both switches with the root and backup root from my design call. The lab's Linux bridge runs classic spanning tree (802.1D), so a port waits 30 seconds before it forwards, and it has no PortFast: tell me how Rapid PVST+ differs. Then make a loop by bringing up the second cable without bundling it, and show me which port spanning tree blocks and why, from the bridge IDs and path costs. Add BPDU guard on access ports, and write the IOS form beside each setting, with PortFast on the access ports.
 ```
 
 **6.** Plug in a rogue switch and watch BPDU guard stop it.
@@ -142,16 +142,16 @@ Attach a small extra bridge container to a staff access port and have it send sp
 **7.** Bundle the two links with LACP and pull one.
 
 ```text
-Replace the two separate links with one LACP bundle (Linux bond in 802.3ad mode). Run a continuous ping from a staff desktop to a server while I tell you to take one link down, and show me how many pings were lost. Write the IOS form (channel-group mode active) in ios/switching.txt.
+Replace the two separate links with one LACP bundle (Linux bond in 802.3ad mode). Run a continuous ping from hq-staff1 to hq-staff2 while I tell you to take one link down, and show me how many pings were lost. Write the IOS form (channel-group mode active) in ios/switching.txt.
 ```
 
 **8.** Prove the zones with a test, not a diagram.
 
 ```text
-Write tests/zones.sh: from one host in each VLAN, try to reach one host in every other VLAN and print a matrix of reached or blocked. At this stage there is no router between VLANs, so every cross-zone cell must be blocked. Run it and save the matrix to evidence/zones.txt.
+First check with lab/status.sh that a server is running. If none is, stop and tell me, because lab/up.sh rebuilds the lab and clears the addresses of its hosts. Then write tests/zones.sh: from one host in each VLAN, try to reach one host in every other VLAN and print a matrix of reached or blocked. At this stage there is no router between VLANs, so every cross-zone cell must be blocked. Different subnets alone would already stop a ping, so try each cell a second time from a spare address in the other zone's subnet, and take that address away afterwards. Also show that each device answers inside its own VLAN. Run it and save the matrix to evidence/zones.txt.
 ```
 
-**9. AI-closed check.** Your agent moves one access port into the wrong VLAN without telling you. With AI closed, find which port and fix it, naming each command. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. AI-closed check.** First ask your agent to list in `ios/switching.txt` the commands that show a port's VLAN, move the port and test the result, with how to read their output. Then your agent moves one access port into the wrong VLAN without telling you. With AI closed, find which port and fix it, naming each command. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 

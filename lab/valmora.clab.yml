@@ -80,7 +80,7 @@ topology:
       labels: { group: network, role: attacker }
       network-mode: none
       binds: [ ../evidence-kali:/work ]
-    # ---------- servers (lab/up.sh --servers, from step 13) ----------
+    # ---------- servers (lab/up.sh --servers, in step 1 and from step 3) ----------
     dc1:
       image: valmora/dc1:2027.03     # Samba Active Directory-compatible directory
       labels: { group: servers, role: server }
